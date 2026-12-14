@@ -8,7 +8,7 @@ function initialEnglish(){
  try{return localStorage.getItem(languageKey)!=='zh'}catch(e){return true}
 }
 const press=$$('[data-open]'), sections=$$('.archive'), keys=sections.map(el=>el.id);
-const zh=sections.map(el=>el.querySelector('h2').textContent), names=['Awards','Projects','Research','Experience','Algorithm Blog','Film & Life','About Me','Contact'];
+const zh=sections.map(el=>el.querySelector('h2').textContent), names=['Awards','Projects','Research','Experience','Algorithm Blog','Life','About Me','Contact'];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let english=false, index=-1, origin=null, pageY=0, closing=false, active=null, historyEntry=false;
 const format=$('#format');
@@ -48,10 +48,10 @@ if(Array.isArray(posts)&&posts.length){
    }
    entry.appendChild(body);column.appendChild(entry);
   });
-  copy.querySelector('.movie').insertAdjacentElement('afterend',column)
+  copy.prepend(column);
  });
  const blurb=$('.life .lede');
- if(blurb){blurb.dataset.en='Watch William’s AI short film and browse his latest photos and notes from WeChat Moments.';blurb.textContent='王籽阳的 AI 短片与朋友圈选刊，记录镜头里外的生活。'}
+ if(blurb){blurb.dataset.en='Basketball, drums and photography, plus selected posts from WeChat Moments.';blurb.textContent='篮球、架子鼓、旅行摄影，还有王籽阳的朋友圈选刊。'}
 }
 
 const translations=$$('[data-en]').map(e=>[e,e.innerHTML]);
@@ -202,6 +202,7 @@ function video(btn,show){
  btn.textContent=show?(en?'Close demo':'关闭演示'):(en?'Play demo':'播放实机演示');
  btn.setAttribute('aria-expanded',String(show));
  if(show){
+  stopFilm();
   const iframe=document.createElement('iframe');
   iframe.src='https://player.bilibili.com/player.html?bvid=BV1HEja6MEjd&autoplay=0&danmaku=0';
   iframe.title=en?'FBTI product demo':'FBTI 实机演示';
@@ -254,6 +255,7 @@ function control(cmd){
 }
 function openDeck(btn){
  if(index!==1||!showcase.hidden||closing)return;
+ stopFilm();
  $$('.demo').forEach(el=>video(el,false));
  sourceButton=btn;restoreScroll=scroller.scrollTop;
  picker.setAttribute("aria-label",say("跳至指定页","Jump to slide"));
@@ -298,6 +300,7 @@ function stopFilm(){
 }
 $$('.cinema').forEach(btn=>btn.onclick=()=>{
  stopFilm();
+ $$('.demo').forEach(el=>video(el,false));
  const frame=document.createElement('iframe'),wrap=btn.nextElementSibling;
  frame.src='https://player.bilibili.com/player.html?bvid=BV1bmCxzEEyE&autoplay=1&danmaku=0';
  frame.allow='autoplay; fullscreen; picture-in-picture';frame.allowFullscreen=true;
@@ -305,7 +308,8 @@ $$('.cinema').forEach(btn=>btn.onclick=()=>{
  frame.referrerPolicy='strict-origin-when-cross-origin';
  const close=document.createElement('button');close.textContent=say('收起播放器','Close player');
  close.onclick=()=>{stopFilm();btn.focus({preventScroll:true})};
- btn.hidden=true;btn.setAttribute('aria-expanded','true');wrap.append(frame,close);close.focus({preventScroll:true})
+ btn.hidden=true;btn.setAttribute('aria-expanded','true');wrap.append(frame,close);close.focus({preventScroll:true});
+ frame.scrollIntoView({block:'nearest'})
 });
 
 // Keep links shared from the earlier portfolio pointing at the right section.
