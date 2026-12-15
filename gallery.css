@@ -1,0 +1,98 @@
+/* Photo spreads */
+.records,.copy article>div{min-width:0}
+.copy .album{margin:1em 0 0;line-height:1.3;position:relative}
+.copy .album a{display:block;position:relative;overflow:hidden;aspect-ratio:3/2;padding:0;margin:0;background:#e8e5dc;cursor:zoom-in}
+.album img{display:block;object-fit:cover;width:100%;height:100%;user-select:none}
+.album a[href*="RoboMaster-2026-11-24-01"] img{object-position:center 70%}
+.album a[href*="Shanghai-2026-07-27-02"] img{object-position:center 27%}
+.album a[href*="Youth-AI-Camp-2026-06-27-01"] img{object-position:center 33%}
+.album a[href*="Shanghai-2026-07-27-04"] img{object-position:center 28%}
+.album .expand{position:absolute;right:12px;top:12px;color:white;background:#111b;display:grid;place-items:center;width:36px;height:36px;font-size:19px}
+.album a:hover .expand{background:#171714}
+.album figcaption{display:flex;align-items:center;gap:12px;min-height:46px;padding-top:5px;font:400 clamp(13px,1.05vw,17px)/1.42 var(--sans);color:var(--gray)}
+.album .caption{margin-right:auto}
+.album .count,.viewer-count{font:600 12px/1 var(--sans);letter-spacing:.1em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.album .count b{color:var(--red)}
+.copy .album button,.viewer button,.sheet button{display:grid;place-items:center;padding:0;margin:0;text-decoration:none;color:inherit;font-size:20px}
+.album .arrows{display:flex;align-items:center}
+.album .arrows button{width:40px;height:40px;color:var(--ink)}
+.album .arrows button:hover,.sheet .see-all:hover{color:var(--red)}
+.album .arrows button+button:before{content:"";height:15px;border-left:1px solid #b8b6ae;position:absolute;transform:translateX(-20px)}
+.album a,.viewer-stage{touch-action:pan-y pinch-zoom;user-select:none}
+.album img,.viewer-stage img{-webkit-user-drag:none}
+@media(min-width:901px){
+ [data-page=competitions] #art{display:none}
+ [data-page=competitions] .folio{position:sticky;max-height:calc(100dvh - 135px);overflow:auto;scrollbar-width:thin}
+}
+.sheet{display:none;border-top:1px solid;padding:15px 0 12px;border-bottom:4px double;margin-top:clamp(24px,4vh,54px)}
+@media(min-width:901px){
+ :lang(zh-CN)[data-page=competitions] .sheet[lang=zh-CN],
+ :lang(en)[data-page=competitions] .sheet[lang=en]{display:block}
+}
+.sheet-heading{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:15px;font:700 12px/1.3 var(--sans);letter-spacing:.1em}
+.sheet-heading strong{font:italic 700 1.6em/1.2 var(--serif);letter-spacing:0}
+.sheet-heading strong:lang(zh-CN){font-style:normal;font-size:1.4em}
+.sheet-heading span{font-size:11px}
+.sheet-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:3px}
+.sheet-grid button:not(.see-all){width:100%;aspect-ratio:3/2;position:relative}
+.sheet-grid img,.viewer-strip img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.sheet-grid [aria-current=true],.sheet-grid button:not(.see-all):hover{outline:2px solid var(--red);outline-offset:2px}
+.sheet-grid button:not(.see-all):hover{outline-color:var(--ink)}
+.sheet .see-all{display:flex;justify-content:end;gap:10px;grid-column:span 3;font:600 13px var(--sans)}
+.sheet .see-all svg{font-size:17px}
+.viewer{padding:0;border:0;max-width:none;max-height:none;width:100%;height:100%;background:#141412;color:var(--paper);overflow:hidden}
+.viewer::backdrop{background:#141412}
+.viewer[open]{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:14px;padding:12px 3vw max(22px,env(safe-area-inset-bottom))}
+.viewer header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-bottom:10px;border-bottom:1px solid #ffffff50}
+.viewer header strong{font:400 clamp(24px,3vw,48px)/1.2 var(--print);letter-spacing:-.02em}
+.viewer header button{justify-self:end}
+.viewer button{width:46px;height:46px;font-size:25px}
+.viewer button:hover{background:#ffffff1c}
+.viewer button:focus-visible{outline-color:#fff}
+.viewer-stage{position:relative;display:grid;grid-template-columns:58px minmax(0,1fr) 58px;align-items:center;grid-template-rows:minmax(0,1fr);gap:10px}
+.viewer-stage img{width:100%;height:100%;object-fit:contain;grid-column:2;grid-row:1}
+.viewer-stage button{justify-self:center}
+.viewer-info{text-align:center;font:400 15px/1.45 var(--sans)}
+.viewer-strip{display:flex;gap:9px;margin:12px auto 0;width:max-content;max-width:100%;padding:4px;overflow-x:auto;scrollbar-width:none}
+.viewer-strip button{position:relative;flex:none;width:clamp(56px,6.5vw,90px);aspect-ratio:3/2;height:auto;opacity:.58}
+.viewer-strip button:is([aria-current=true],:hover,:focus-visible){outline:1px solid white;outline-offset:2px;opacity:1}
+@media(max-width:600px){
+ .album figcaption{gap:7px;font-size:12px}
+ .album .arrows{margin-right:-6px}
+ .album .arrows button{width:36px;height:44px}
+ .album .arrows button+button:before{transform:translateX(-18px)}
+ .album .expand{width:30px;height:30px;font-size:16px;top:8px;right:8px}
+ .viewer[open]{padding-inline:0}
+ .viewer header{padding:0 12px 10px}
+ .viewer header strong{font-size:6.7vw}
+ .viewer-count{font-size:10px}
+ .viewer-stage{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:8px}
+ .viewer-stage img{order:-1;height:calc(100% - 54px)}
+ .viewer-info{padding:0 12px;font-size:13px}
+}
+@media(max-height:480px){
+ .viewer[open]{gap:5px;padding-block:4px}
+ .viewer header{padding-bottom:0}
+ .viewer header strong{font-size:24px}
+ .viewer-strip{display:none}
+}
+.mobile-index{display:none}
+@media(max-width:900px){
+ [data-page=competitions] #cat{display:none}
+ [data-page=competitions] .slug{gap:3px}
+ :lang(zh-CN)[data-page=competitions] .mobile-index[lang=zh-CN],
+ :lang(en)[data-page=competitions] .mobile-index[lang=en]{display:block;color:var(--red);padding:6px 0;font-size:13px}
+}
+@media(max-width:600px){
+ .copy article:has(.album) h3{text-wrap:balance}
+}
+.copy .album a.uncropped img{object-fit:contain}
+.viewer-info,.viewer-stage{min-width:0;min-height:0}
+.viewer-stage img{cursor:zoom-in}
+.viewer-stage.magnified{touch-action:auto}
+.viewer-stage.magnified>img,.viewer-stage.magnified>button{visibility:hidden}
+.viewer-stage .detail{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;touch-action:auto}
+.viewer-stage .detail img{display:block;height:auto;max-width:none;cursor:zoom-out}
+.viewer-info [aria-live]{display:inline}
+.viewer-info .magnify{display:inline-flex;width:auto;height:auto;min-height:32px;padding:4px 9px;margin-left:12px;font:500 13px var(--sans);border:1px solid #fff6}
+@media(max-width:600px){.viewer-info .magnify{min-height:38px;margin-left:6px}}

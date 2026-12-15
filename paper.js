@@ -168,7 +168,7 @@ function validHash(){return /^#ch-/.test(location.hash)}
 function restore(){
  const key=validHash()?location.hash.substring(4):'';
  if(keys.indexOf(key)<0){hide();return}
- if(index!==-1)return;
+ if(index!==-1){if(keys[index]!==key)hide();return}
  historyEntry=!!(history.state&&history.state.wp===key);
  show(key)
 }
@@ -319,3 +319,4 @@ if(keys.includes(legacy)){
 }
 language(initialEnglish());restore()
 }());
+
