@@ -155,6 +155,7 @@ function rectStyle(rect){
 function transition(out,done){
  clean();
  const b=origin.getBoundingClientRect(), w=reader.clientWidth,h=reader.clientHeight;
+ if(document.getElementById('routes')?.open){done();return}
  if(reduced.matches||!reader.animate||b.bottom<=0||b.top>=h||!w||!h||!window.CSS||!CSS.supports('clip-path','inset(2px)')){done();return}
  const start=[b.top,w-b.right,h-b.bottom,b.left];
  const inset=values=>'inset('+values.map(x=>x.toFixed(2)+'px').join(' ')+')';
@@ -195,6 +196,11 @@ function show(key,source){
  const i=keys.indexOf(key);if(i<0||index>=0)return;
  pageY=window.scrollY;origin=source||press.find(b=>b.dataset.open===key);
  index=i;closing=false;
+ const fromMap=document.getElementById('routes')?.open;
+ const pageBack=document.querySelector('#routes.pilot')?(english?'Back to surface':'返回星球'):fromMap?(english?'Star map':'返回星图'):(english?'Front Page':'返回头版');
+ $('#back span:last-child').textContent=pageBack;
+ $('#end span').textContent=fromMap?pageBack:(english?'Back to the front page':'回到头版');
+ $('#close').setAttribute('aria-label',fromMap?pageBack:(english?'Close and return to the front page':'关闭并返回头版'));
  sections.forEach((s,j)=>s.hidden=j!==i);
  title.textContent=english?names[i]:zh[i];
  $('#number').textContent='A'+([2,4,5,6,7,8,3,9][i]);
@@ -321,7 +327,7 @@ function openDeck(btn){
  sourceButton=btn;restoreScroll=scroller.scrollTop;
  picker.setAttribute("aria-label",say("跳至指定页","Jump to slide"));
  $('#toProject').textContent=say('← 返回项目','← Projects');
- $('#toHome').textContent=say('返回头版','Front page');
+ $('#toHome').textContent=document.querySelector('#routes.pilot')?say('返回星球','Back to surface'):document.getElementById('routes')?.open?say('返回星图','Star map'):say('返回头版','Front page');
  $('#older').setAttribute('aria-label',say('上一页','Previous slide'));
  $('#newer').setAttribute('aria-label',say('下一页','Next slide'));
  picker.textContent='';
