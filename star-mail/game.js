@@ -4361,245 +4361,313 @@ window.makeB = function(T, key, root) {
 };
 
 ;
-// SWIFT • a porcelain twin-jet mail courier. Model coordinates: nose -Z, dorsal +Y.
+// ASTER 1015 — original vintage postal biplane, built as real 3D geometry.
+// local axes: nose -Z, upper deck +Y, right wing +X.
 window.buildCourier = function buildCourier(T) {
   'use strict';
-  const root = new T.Group();
-  root.name = 'Swift · postal service';
-  const tau = Math.PI*2, sin=Math.sin, cos=Math.cos;
-  const V=(...v)=>new T.Vector3(...v);
-  const paint=(color,shine=.22,glow=.15)=>new T.MeshStandardMaterial({
-    color,metalness:shine,roughness:.42-shine*.24,emissive:color,emissiveIntensity:glow,
-    side:T.DoubleSide
-  });
-  const lamp=color=>new T.MeshBasicMaterial({color,toneMapped:false,side:T.DoubleSide});
-  const shell=paint(0xf8ead6,.16,.13),ice=paint(0xf8eee2,.18,.19),
-    russet=paint(0xed3022,.18,.29), cherry=paint(0x991721,.18,.18),
-    brass=paint(0xf7b958,.46,.19), dark=paint(0x172944,.33,.12),
-    steel=paint(0x56718c,.45,.14), ocean=paint(0x124478,.36,.18),
-    shadow=paint(0x092344,.34,.22),reflect=paint(0x418dad,.3,.38),
-    pale=lamp(0xeaffff), sky=lamp(0x58ceff),amber=lamp(0xffcf61);
-  // Collect rigid pieces by finish. This lets the game render the whole model in
-  // a few draws without external models, textures or a geometry utility script.
-  const bins = new Map(), flaps=[], flames=[], beacons=[];
-  function fix(g,m,x=0,y=0,z=0) {
-    if(x||y||z)g.translate(x,y,z);
-    if(!bins.has(m))bins.set(m,[]);
-    bins.get(m).push(g);
-  }
-  function moving(p,g,m,x=0,y=0,z=0) {
-    const o=new T.Mesh(g,m);o.position.set(x,y,z);p.add(o);return o;
-  }
-  function ball(m,x,y,z,w,h=w,d=w,detail=12){
-    fix(new T.SphereGeometry(1,detail,Math.max(6,Math.floor(detail*.64))).scale(w,h,d),m,x,y,z);
-  }
-  function strut(m,points,r,n=12) {
-    const c=new T.CatmullRomCurve3(points.map(pt=>V(...pt)));
-    fix(new T.TubeGeometry(c,n,r,6,false),m);
-  }
-  function seam(m,x,y,z,r,t=.014,aspect=1) {
-    fix(new T.TorusGeometry(r,t,6,36).scale(1,aspect,1),m,x,y,z);
-  }
-  function disc(m,x,y,z,r) {
-    fix(new T.CircleGeometry(r,36),m,x,y,z);
-  }
-  function band(verts,n,reverse=false) {
-    const g=new T.BufferGeometry(),index=[];
-    for(let i=n;i<verts.length/3;i++){
-      const a=i-n,b=i%n===n-1?i-2*n+1:a+1,c=b+n;
-      if(reverse)index.push(a,i,b,b,i,c);else index.push(a,b,i,b,c,i);
+  const root=new T.Group();root.name='Aster 1015 / cloth-and-brass mailplane';
+  const PI=Math.PI,tau=2*PI,sin=Math.sin,cos=Math.cos,V=(...v)=>new T.Vector3(...v),clamp=T.MathUtils.clamp;
+  const material=(color,roughness=.64,metalness=0,emissiveIntensity=.035)=>new T.MeshStandardMaterial({color,roughness,metalness,emissive:color,emissiveIntensity,side:T.DoubleSide});
+  const canvas=material(0xf5deb1,.82), cream=material(0xe6bf7c,.81), rib=material(0xc6a474,.86);
+  const ochre=material(0xc47c2b,.62), hull=material(0x2c7b87,.54,.12), darkHull=material(0x184b57,.58,.08);
+  const carmine=material(0x9c362d,.62,.1), brass=material(0xe0ac58,.43,.66), iron=material(0x3e474a,.55,.6);
+  const rubber=material(0x333336,.92), wood=material(0x9b552f,.58), leather=material(0x5d3225,.88),
+    black=material(0x1c2730,.88), ivory=material(0xf8f0d1,.77), steel=material(0xb6c3bf,.46,.64);
+  if(typeof document!=='undefined'){
+    const a=document.createElement('canvas');a.width=a.height=128;const c=a.getContext('2d');
+    const pix=c.createImageData(128,128);let seed=1015;
+    for(let j=0;j<128;j++)for(let k=0;k<128;k++){
+      seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+      const v=clamp(237+(seed%13)-((j%8===0||k%8===0)?8:0),0,255),i=(j*128+k)*4;
+      pix.data.set([v,v,v,255],i);
     }
-    g.setAttribute('position',new T.Float32BufferAttribute(verts,3));
-    g.setIndex(index);g.computeVertexNormals();return g;
+    c.putImageData(pix,0,0);const tex=new T.CanvasTexture(a);tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.repeat.set(3,3);tex.colorSpace=T.SRGBColorSpace;
+    canvas.map=tex;cream.map=tex;canvas.roughnessMap=null;
   }
-  // Elliptical shells, defined by stations [Z, X radius, Y radius, center Y].
-  function tube(m,points,x=0,y=0,n=32) {
-    const p=[];
-    for(const [z,w,h=w,cy=0] of points)for(let i=0;i<n;i++){
-      const a=i*tau/n;p.push(x+w*cos(a),cy+y+h*sin(a),z);
+  const glass=new T.MeshStandardMaterial({color:0xa7d5e3,transparent:true,opacity:.4,roughness:.18,metalness:.18,depthWrite:false,side:T.DoubleSide});
+  const lamp=c=>new T.MeshBasicMaterial({color:c,toneMapped:false});
+  const goldLight=lamp(0xffd58d), redLight=lamp(0xff5e46), mintLight=lamp(0x62ffca);
+  const bins=new Map(), ailerons=[],nav=[];
+  function add(g,m,x=0,y=0,z=0,rot=null,parent=null){
+    if(rot)g.rotateX(rot[0]||0).rotateY(rot[1]||0).rotateZ(rot[2]||0);
+    g.translate(x,y,z);
+    if(parent){const o=new T.Mesh(g,m); parent.add(o);return o}
+    if(!bins.has(m))bins.set(m,[]);bins.get(m).push(g);
+  }
+  function ell(m,x,y,z,a,b=a,c=a,n=18,parent=null){
+    return add(new T.SphereGeometry(1,n,Math.max(8,n>>1)).scale(a,b,c),m,x,y,z,null,parent);
+  }
+  function box(m,x,y,z,w,h,d,rot=null,parent=null){return add(new T.BoxGeometry(w,h,d),m,x,y,z,rot,parent)}
+  function rod(m,a,b,r1,r2=r1,n=10,parent=null){
+    const A=V(...a),B=V(...b),delta=B.clone().sub(A),mid=A.clone().add(B).multiplyScalar(.5);
+    const g=new T.CylinderGeometry(r2,r1,delta.length(),n,1);
+    g.applyQuaternion(new T.Quaternion().setFromUnitVectors(V(0,1,0),delta.normalize()));
+    add(g,m,mid.x,mid.y,mid.z,null,parent);
+  }
+  function tube(m,points,r,n=24,parent=null){
+    const curve=new T.CatmullRomCurve3(points.map(p=>V(...p)));
+    add(new T.TubeGeometry(curve,n,r,8,false),m,0,0,0,null,parent);
+  }
+  function ring(m,x,y,z,r,th=.018,scaleY=1,rot=null,parent=null){
+    return add(new T.TorusGeometry(r,th,8,44).scale(1,scaleY,1),m,x,y,z,rot,parent);
+  }
+  function disc(m,x,y,z,r,rot=null,parent=null){return add(new T.CircleGeometry(r,40),m,x,y,z,rot,parent)}
+  function mesh(pos,idx,uv){
+    const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setIndex(idx);
+    if(uv)g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.computeVertexNormals();return g;
+  }
+  // Oval cross sections taper into a hand-faired wooden tail. Leave a real
+  // opening in the upper decking rather than painting a cockpit on the shell.
+  const frames=[[-2.13,.39,.39,-.025],[-1.91,.44,.44,-.012],[-1.55,.46,.465,0],
+    [-1.08,.475,.47,0],[-.67,.485,.465,0],[-.36,.48,.45,0],[-.03,.47,.425,0],
+    [.35,.435,.37,.005],[.65,.40,.32,.025],[.97,.345,.263,.035],[1.27,.273,.207,.055],
+    [1.54,.207,.155,.065],[1.82,.145,.108,.065],[2.08,.085,.071,.065],[2.32,.018,.026,.055]];
+  const n=52;
+  function shellSegment(rows,material,start=0,end=n){
+    const p=[],i=[],uv=[],cols=end-start+1;
+    for(let k=0;k<rows.length;k++){
+      const [z,w,h,y]=rows[k];
+      for(let u=start;u<=end;u++){
+        const a=u*tau/n;p.push(w*cos(a),y+h*sin(a),z);uv.push(u/n,k/(rows.length-1||1));
+      }
     }
-    fix(band(p,n),m);
-  }
-  // Airfoils are lofted along the span. Separate parts form the red paint bands.
-  function foil(rows,s,vertical=false) {
-    const p=[],n=16;
-    for(const [x,y,front,back,thick] of rows)for(let i=0;i<n;i++){
-      const a=i*tau/n,k=.5-.5*cos(a),v=thick*sin(a)*(1.27-.54*k);
-      p.push((vertical?x+v:x)*s,vertical?y:y+v,front+(back-front)*k);
+    for(let k=0;k<rows.length-1;k++)for(let j=0;j<cols-1;j++){
+      const a=k*cols+j,b=a+1,c=a+cols,d=c+1;i.push(a,b,c,b,d,c);
     }
-    return band(p,n,vertical?s>0:s<0);
+    add(mesh(p,i,uv),material)
   }
-  // Fairing, nose cap and glazing.
-  tube(russet,[[-2.41,.004,.004,-.06],[-2.365,.105,.105,-.054],[-2.18,.249,.223,-.035]]);
-  seam(brass,0,-.035,-2.178,.244,.015,.898);
-  tube(shell,[[-2.18,.247,.222,-.035],[-1.97,.326,.28,-.01],[-1.46,.405,.362],
-    [-.83,.498,.422],[-.24,.531,.446],[.35,.523,.428,.01],[.79,.473,.398,.036],
-    [1.32,.384,.332,.066],[1.76,.316,.258,.114],[1.976,.275,.208,.129],
-    [2.105,.196,.151,.136],[2.145,.105,.103,.133],[2.167,.002,.002,.133]]);
-  tube(dark,[[-1.92,.101,.068,-.22],[-1.51,.224,.11,-.279],[-.41,.338,.164,-.316],
-    [.64,.295,.128,-.281],[1.61,.124,.078,-.112],[1.91,.021,.015,-.072]]);
-  const canopy=[[-1.86,.04,.032,.265],[-1.646,.229,.163,.309],[-1.28,.353,.263,.371],
-    [-.809,.402,.317,.4],[-.48,.362,.275,.41],[-.18,.265,.163,.415],[.027,.084,.055,.412]];
-  tube(ocean,canopy);
-  seam(dark,0,.401,-.788,.404,.021,.796);
-  seam(brass,0,.403,-.788,.404,.01,.797);
-  seam(dark,0,.414,-.189,.268,.021,.612);
-  strut(reflect,[[-.10,.44,-1.62],[-.154,.599,-1.27],[-.162,.694,-.829],
-    [-.144,.666,-.479],[-.101,.558,-.189]],.036,22);
-  strut(ice,[[-.207,.572,-1.29],[-.242,.657,-.825],[-.205,.638,-.466]],.011);
-  strut(shadow,[[.262,.495,-1.38],[.31,.599,-.797],[.259,.599,-.47],[.162,.543,-.2]],.042);
-  // A raised mail hatch carries a recessed red enamel seal.
-  const hatch=new T.Group();
-  hatch.rotation.x=-.85;
-  hatch.position.set(0,.457,1.425);
-  hatch.updateMatrix();
-  function decal(g,m,x,y,z){fix(g.translate(x,y,z).applyMatrix4(hatch.matrix),m)}
-  decal(new T.BoxGeometry(.564,.323,.149),shell,0,0,-.072);
-  decal(new T.BoxGeometry(.584,.392,.035),dark,0,0,-.011);
-  decal(new T.BoxGeometry(.553,.363,.036),brass,0,0,.002);
-  decal(new T.BoxGeometry(.5,.307,.016),russet,0,0,.029);
-  decal(new T.BoxGeometry(.458,.267,.008),ice,0,0,.042);
+  shellSegment(frames.slice(0,4),hull);shellSegment(frames.slice(3,10),hull,20,58);
+  shellSegment(frames.slice(9),hull);
+  shellSegment(frames.slice(3,5),hull,6,20);shellSegment(frames.slice(8,10),hull,6,20);
+  // Close the top around the oval cockpit. Upper decking ends at a stitched
+  // leather coaming. The dark recessed interior is visible from the chase view.
+  const cockpitRim=[];
+  for(let j=0;j<=72;j++){
+    let a=tau*j/72,x=.398*cos(a),z=.015+.76*sin(a),y=.335+.058*sin(a)-.045*Math.abs(cos(a));
+    cockpitRim.push([x,y,z]);
+  }
+  tube(leather,cockpitRim,.044,72);
+  ell(black,0,.13,.035,.423,.196,.735,24);
+  box(leather,0,.048,.19,.53,.12,.53);
+  ell(leather,0,.23,.41,.32,.31,.095,22);
+  box(wood,0,.244,-.532,.63,.22,.059);
+  // Truly modeled instrument faces and needles, readable in close-up.
+  for(let k=0;k<5;k++){
+    const x=(k-2)*.113,y=k===2?.309:.268,z=-.495,r=k===2?.057:.041;
+    disc(black,x,y,z,r);ring(brass,x,y,z+.005,r,.007);
+    rod(ivory,[x,y,z+.015],[x+r*.45,y+r*.55,z+.015],.004,.003,5);
+  }
+  rod(iron,[0,.02,-.03],[0,.232,-.08],.022,.016,8);
+  rod(leather,[-.068,.23,-.08],[.068,.23,-.08],.022);
+  // Curved triplex windscreen in front of the cockpit.
+  const ws=[],wi=[];
+  for(let k=0;k<=24;k++){
+    const q=-1+2*k/24,x=q*.381,z=-.69+.185*q*q;
+    ws.push(x,.348,z,x,.73-.18*q*q,z+.12);if(k<24){let a=2*k;wi.push(a,a+1,a+2,a+1,a+3,a+2)}
+  }
+  add(mesh(ws,wi),glass);
+  tube(brass,Array.from({length:17},(_,k)=>{let q=-1+k/8;return [q*.381,.73-.18*q*q,-.57+.185*q*q]}),.015,30);
+  for(let s of [-1,1])rod(brass,[s*.381,.348,-.505],[s*.381,.55,-.385],.016);
+  // Radial motor and painted cowl. Nose, cylinders, fasteners and copper
+  // pushrods are actual geometry; the propeller rotates on its own hub.
+  shellSegment([[-2.31,.36,.36,-.025],[-2.255,.49,.49,-.025],[-2.05,.526,.526,-.025],[-1.82,.505,.505,-.015],[-1.735,.467,.467,-.008]],ochre);
+  ring(brass,0,-.025,-2.302,.367,.034);disc(black,0,-.025,-2.312,.363);
+  ring(iron,0,-.025,-2.328,.294,.032);
+  for(let k=0;k<9;k++){
+    const a=tau*k/9,dx=cos(a),dy=sin(a);
+    rod(iron,[.12*dx,-.025+.12*dy,-2.337],[.33*dx,-.025+.33*dy,-2.337],.057,.048,10);
+    for(let f=0;f<5;f++)rod(steel,[(.178+f*.029)*dx,-.025+(.178+f*.029)*dy,-2.337],[(.184+f*.029)*dx,-.025+(.184+f*.029)*dy,-2.337],.062,.062,10);
+    rod(brass,[.12*dx,-.025+.12*dy,-2.398],[.306*dx-.03*dy,-.025+.306*dy+.03*dx,-2.398],.009);
+  }
+  ell(iron,0,-.025,-2.36,.135,.135,.13);
+  ring(steel,0,-.025,-2.411,.092,.017);
+  const rotor=new T.Group();rotor.name='Two-blade laminated wooden propeller';rotor.position.set(0,-.025,-2.51);root.add(rotor);
+  function blade(s){
+    const p=[],uv=[],idx=[],N=14;
+    const profile=[[.105,.068,.039,0],[.28,.11,.037,.01],[.49,.132,.032,.033],[.72,.119,.025,.064],[.94,.086,.016,.09],[1.105,.04,.009,.105],[1.15,.003,.003,.108]];
+    for(let k=0;k<profile.length;k++){
+      const [r,chord,th,offset]=profile[k];let a=.51-.31*r;
+      for(let j=0;j<N;j++){
+        const q=tau*j/N,u=chord*cos(q),v=th*sin(q);
+        p.push(s*(offset+u*cos(a)-v*sin(a)),s*r,u*sin(a)+v*cos(a));uv.push(j/N,k/6);
+      }
+    }
+    for(let k=0;k<profile.length-1;k++)for(let j=0;j<N;j++){
+      const a=k*N+j,b=k*N+(j+1)%N,c=a+N,d=b+N;idx.push(a,c,b,b,c,d);
+    }
+    add(mesh(p,idx,uv),wood,0,0,0,null,rotor);
+    // Laminated stripe and ivory tip coating.
+    tube(brass,[[s*.025,s*.22,-.019],[s*.043,s*.46,-.019],[s*.078,s*.69,-.014],[s*.105,s*.96,-.01]],.009,20,rotor);
+    tube(ivory,[[s*.075,s*1.034,-.005],[s*.103,s*1.11,-.006],[s*.11,s*1.147,-.003]],.023,10,rotor);
+  }
+  blade(1);blade(-1);
+  ell(brass,0,0,-.017,.14,.14,.091,24,rotor);
+  ell(steel,0,0,-.096,.061,.061,.035,18,rotor);
+  // Thin fabric airfoils with curved tips, cap strips and separate hinged
+  // control surfaces. Span, taper, sweep and dihedral differ between decks.
+  function foil(rows,s,m,parent=null){
+    const p=[],idx=[],uv=[],N=32;
+    for(let j=0;j<rows.length;j++){
+      const [x,y,f,b,th]=rows[j];
+      for(let k=0;k<N;k++){
+        const a=k*tau/N,q=(1-cos(a))*.5;
+        p.push(s*x,y+sin(a)*th*(1.23-.61*q)+.045*sin(q*PI),f+(b-f)*q);uv.push(j/(rows.length-1),k/N)
+      }
+    }
+    for(let j=0;j<rows.length-1;j++)for(let k=0;k<N;k++){
+      const a=j*N+k,b=j*N+(k+1)%N,c=a+N,d=b+N;
+      if(s>0)idx.push(a,b,c,b,d,c);else idx.push(a,c,b,b,c,d);
+    }
+    add(mesh(p,idx,uv),m,0,0,0,null,parent)
+  }
+  function wing(y,z,span,lower){
+    const rows=[[0,y,z-.65,z+.58,.11],[.42,y,z-.66,z+.58,.106],[span*.33,y+.035,z-.66,z+.60,.096],
+      [span*.64,y+.075,z-.61,z+.59,.087],[span*.84,y+.10,z-.53,z+.51,.07],
+      [span*.93,y+.126,z-.39,z+.38,.052],[span*.98,y+.14,z-.23,z+.24,.035],[span,y+.16,z-.013,z+.018,.005]];
+    function sample(x){
+      let k=1;while(k<rows.length-1&&rows[k][0]<x)k++;
+      const a=rows[k-1],b=rows[k],w=clamp((x-a[0])/(b[0]-a[0]),0,1);
+      return a.map((q,j)=>q+(b[j]-q)*w);
+    }
+    function top(x,z){
+      const [_,y,f,b,th]=sample(Math.abs(x));const q=clamp((z-f)/(b-f),0,1);
+      return y+2*Math.sqrt(q*(1-q))*th*(1.23-.61*q)+.045*sin(q*PI);
+    }
+    const hinges=[.49,.64,.76,.87].map(q=>sample(span*q));
+    for(let s of [-1,1]){
+      for(let k=1;k<rows.length;k++)foil(rows.slice(k-1,k+1),s,k>=6?ochre:canvas);
+      const line=rows.map(([x,h,f])=>[s*x,h,f+.018]);tube(cream,line,.018,40);
+      for(let j=1;j<13;j++){
+        const x=.48+(span-.73)*j/13,[_,h,f,b]=sample(x);
+        // Every fabric rib follows the actual curved airfoil section.
+        const curve=Array.from({length:11},(_,k)=>{const z=f+(b-f)*(.045+.91*k/10);return [s*x,top(x,z)+.002,z]});
+        tube(rib,curve,.0065,16);
+      }
+      // Narrow hinged ailerons follow the actual trailing edge, including
+      // the outer wing taper. They remain attached as the plane banks.
+      const [hx,hy,hf,hb]=hinges[0];
+      const hinge=new T.Group();hinge.position.set(s*hx,hy,hb-.08);root.add(hinge);ailerons.push({hinge,s});
+      foil(hinges.map(([x,y,f,b],i)=>[x-hx,y-hy,b-hb+.025,b-hb+(i===3?.11:.20),i===3?.011:.026]),s,cream,hinge);
+      for(const x of [.10,.52,.94])rod(iron,[s*(hinges[3][0]-hx)*x,0,.01],[s*(hinges[3][0]-hx)*x,0,.055],.014,.014,8,hinge);
+      // Painted wing insignia projected onto the curved upper surface.
+      const cx=s*span*.70,cz=z-.10;
+      // Pad the center and the star slightly to ensure both layers are visible.
+      const markRadius=.20;const pv=[],pi=[],rings=6,segments=40;
+      for(let a=0;a<=rings;a++)for(let j=0;j<=segments;j++){
+        const theta=tau*j/segments,r=markRadius*a/rings,x=cx+r*cos(theta),zz=cz+r*sin(theta);
+        pv.push(x,top(x,zz)+.009,zz);
+      }
+      for(let a=0;a<rings;a++)for(let j=0;j<segments;j++){const k=a*(segments+1)+j;pi.push(k,k+1,k+segments+1,k+1,k+segments+2,k+segments+1)}
+      add(mesh(pv,pi),darkHull);
+      const starp=[],stari=[];
+      for(let a=0;a<=5;a++)for(let j=0;j<=10;j++){
+        const theta=PI/2+j*PI/5,r=(j%2?.069:.149)*a/5,x=cx+r*cos(theta),zz=cz+r*sin(theta);
+        starp.push(x,top(x,zz)+.013,zz);
+      }
+      for(let a=0;a<5;a++)for(let j=0;j<10;j++){let k=11*a+j;stari.push(k,k+1,k+11,k+1,k+12,k+11)}
+      add(mesh(starp,stari),ivory);
+      const bulb=ell(s<0?redLight:mintLight,s*(span-.03),y+.158,z+.002,.05,.027,.06,12,root);nav.push(bulb);
+    }
+    return rows;
+  }
+  wing(.96,-.88,2.99,false);wing(-.225,-.59,2.64,true);
+  // Interplane struts have tapered timber bodies, metal ferrules and taut
+  // cross-braced rigging. Cabane supports hold the upper wing above the cowl.
+  for(let s of [-1,1]){
+    for(let q of [0,1]){
+      const f=q?-.19:-1.23,a=[s*1.91,-.14,f+.17],b=[s*2.09,1.04,f-.21];
+      rod(wood,a,b,.042,.029,12);
+      const A=V(...a),B=V(...b),d=B.clone().sub(A);
+      for(let t of [0,.94]){
+        rod(brass,A.clone().addScaledVector(d,t).toArray(),A.clone().addScaledVector(d,t+.05).toArray(),.049,.043,10)
+      }
+    }
+    rod(iron,[s*.49,-.10,-1.07],[s*2.09,.98,-1.44],.009,.009,6);
+    rod(steel,[s*.49,-.10,-.01],[s*2.09,.98,-.40],.009,.009,6);
+    rod(iron,[s*1.91,-.12,-1.1],[s*.59,.97,-1.4],.008,.008,6);
+    rod(steel,[s*1.91,-.12,-.05],[s*.59,.97,-.39],.008,.008,6);
+    rod(iron,[s*1.91,-.12,-1.1],[s*2.09,.98,-.40],.008,.008,6);
+    rod(steel,[s*1.91,-.12,-.05],[s*2.09,.98,-1.44],.008,.008,6);
+    for(const z of [-1.42,-.78])rod(wood,[s*.33,.35,z],[s*.60,.91,z-.14],.035,.024,10);
+    // Narrow cowling stripe, low exhaust tube and engine vents.
+    tube(brass,[[s*.46,.11,-1.75],[s*.486,.11,-1.14],[s*.48,.1,-.3],[s*.392,.11,.65],[s*.224,.11,1.45]],.015,30);
+    for(let k=0;k<5;k++)box(darkHull,s*.45,.14,-1.65+k*.103,.021,.115,.046,[.3,0,s*.17]);
+    tube(iron,[[s*.379,-.29,-1.81],[s*.505,-.35,-1.58],[s*.477,-.33,-1.27],[s*.425,-.32,-1.06]],.043,14);
+    // Fixed, sprung undercarriage. The wheels have rolled rubber tires,
+    // painted hubs, separate brass center caps and wire spokes.
+    const wc=[s*.78,-.62,-.76];
+    rod(steel,[s*.31,-.265,-1.16],wc,.041,.049,12);
+    rod(wood,[s*.32,-.29,-.23],wc,.052,.043,12);
+    rod(iron,[0,-.60,-.76],wc,.045,.045,10);
+    const wheel=new T.Group();wheel.position.set(...wc);wheel.rotation.y=PI/2;root.add(wheel);
+    ring(rubber,0,0,0,.283,.082,1,null,wheel);
+    rod(carmine,[0,0,-.069],[0,0,.069],.232,.232,32,wheel);
+    // Disc faces sit on a correctly aligned axial hub.
+    disc(cream,0,0,.073,.209,null,wheel);disc(cream,0,0,-.073,.209,null,wheel);
+    for(let k=0;k<10;k++){
+      const a=tau*k/10;rod(iron,[0,0,.084],[.193*cos(a),.193*sin(a),.084],.009,.009,6,wheel);
+    }
+    ell(brass,0,0,.087,.061,.061,.029,16,wheel);ell(brass,0,0,-.087,.061,.061,.029,16,wheel);
+    // Tailplane, fixed stabilizer and gold canvas elevators.
+    foil([[.02,.10,1.35,2.17,.055],[.39,.135,1.49,2.16,.045],[.82,.16,1.66,2.12,.03],[1.04,.185,1.89,2.05,.01],[1.07,.19,2.00,2.01,.003]],s,canvas);
+    rod(brass,[s*.30,.115,1.54],[s*.65,.148,1.74],.013,.01,8);
+  }
+  // Tailfin with cloth-covered ribs and articulated rudder; curved tail skid.
+  const finRows=[[.10,1.39,2.28,.08],[.33,1.49,2.32,.074],[.62,1.65,2.34,.06],[.86,1.83,2.34,.045],[1.015,2.04,2.30,.025],[1.06,2.23,2.26,.003]];
+  const fp=[],fi=[];
+  for(let j=0;j<finRows.length;j++){
+    const [y,f,b,th]=finRows[j];
+    for(let k=0;k<28;k++){const a=k*tau/28;fp.push(th*sin(a),y,f+(b-f)*(.5-.5*cos(a)))}
+  }
+  for(let j=0;j<finRows.length-1;j++)for(let k=0;k<28;k++){let a=j*28+k,b=j*28+(k+1)%28,c=a+28,d=b+28;fi.push(a,c,b,b,c,d)}
+  add(mesh(fp,fi),carmine);
+  tube(cream,finRows.slice(0,-1).map(([y,f,b])=>[0,y,b-.065]),.016,22);
+  rod(steel,[0,-.08,1.92],[0,-.33,2.12],.024);
+  tube(iron,[[0,-.29,2.05],[0,-.39,2.22],[0,-.34,2.34]],.032,10);
+  ell(goldLight,0,.21,2.32,.035,.035,.027,12);
+  // Rivets and a brass mail plaque on both sides, complete with hand-set
+  // numbers made from a small procedural CanvasTexture, not a remote asset.
+  let plaque;
+  if(typeof document!=='undefined'){
+    const art=document.createElement('canvas');art.width=512;art.height=256;const c=art.getContext('2d');
+    c.fillStyle='#244759';c.fillRect(0,0,512,256);c.strokeStyle='#efca80';c.lineWidth=8;c.strokeRect(12,12,488,232);
+    c.textAlign='center';c.fillStyle='#f5dfaf';c.font='bold 74px Georgia';c.fillText('B–1015',256,115);
+    c.font='bold 37px Georgia';c.fillText('STAR MAIL',256,184);const tex=new T.CanvasTexture(art);tex.colorSpace=T.SRGBColorSpace;
+    plaque=new T.MeshStandardMaterial({map:tex,roughness:.66,side:T.DoubleSide});
+  }
   for(const s of [-1,1]){
-    decal(new T.BoxGeometry(.276,.042,.006).rotateZ(s*.575),russet,s*.112,.038,.052);
-    decal(new T.BoxGeometry(.161,.026,.006).rotateZ(-s*.63),russet,s*.162,-.073,.049);
-    decal(new T.SphereGeometry(.013,8,5),ice,s*.254,.151,.023);
-    decal(new T.SphereGeometry(.013,8,5),ice,s*.254,-.151,.023);
+    for(let k=0;k<11;k++){const q=k/10,x=.468-.16*q*q;ell(brass,s*x,-.10,.04+1.12*q,.012,.012,.012,8)}
+    if(plaque)add(new T.PlaneGeometry(.48,.24),plaque,s*.418,.03,.45,[0,s*PI/2+s*.15,0]);
+    // Leather straps on a little postal satchel immediately aft of the seat.
   }
-  // Turbine flame. Its translucent, rippled outer flow and intense core are
-  // independent of ambient illumination and require no post-effects.
-  const jet=new T.ShaderMaterial({
-    transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,
-    toneMapped:false,uniforms:{clock:{value:0},thrust:{value:0},boost:{value:0}},
-    vertexShader:'varying vec2 tex; varying vec3 norm,eye;void main(){tex=uv;norm=normalMatrix*normal;vec4 p=modelViewMatrix*vec4(position,1.);eye=-p.xyz;gl_Position=projectionMatrix*p;}',
-    fragmentShader:[
-      'uniform float clock,thrust,boost;varying vec2 tex; varying vec3 norm,eye;',
-      'void main(){float v=tex.y;float wave=.86+.09*sin(v*29.-clock*23.)+.05*cos(tex.x*44.+clock*16.);',
-      'float edge=smoothstep(0.,.58,abs(dot(normalize(norm),normalize(eye))));float fall=pow(1.-v,1.33);',
-      'vec3 cyan=mix(vec3(.018,.33,1.),vec3(.065,.72,1.),boost);',
-      'vec3 tint=mix(cyan,vec3(.76,1.,1.),pow(1.-v,5.));',
-      'gl_FragColor=vec4(tint,(.62+.31*thrust+.25*boost)*wave*fall*(.10+edge*.83));}'
-    ].join('\n')
-  });
-  jet.forceSinglePass=true;
-  const aura=new T.ShaderMaterial({
-    transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,toneMapped:false,
-    vertexShader:'varying vec2 q;void main(){q=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader:'varying vec2 q;void main(){float d=length(q);gl_FragColor=vec4(.085,.48,1.,pow(max(0.,1.-d),2.)*.95);}'
-  });
-  aura.forceSinglePass=true;
-  for(const s of [-1,1]){
-    strut(russet,[[s*.24,.016,-2.163],[s*.397,.054,-1.438],[s*.522,.062,-.105],
-      [s*.478,.08,.75],[s*.378,.104,1.349],[s*.269,.144,1.991]],.034,28);
-    strut(brass,[[s*.322,.132,-1.815],[s*.452,.188,-.802],[s*.498,.201,.096],
-      [s*.422,.218,.855],[s*.308,.248,1.533]],.011,22);
-    for(let j=0;j<3;j++){
-      ball(dark,s*(.459-.017*j),.246,.151+.182*j,.032,.056,.069);
-      ball(amber,s*(.465-.017*j),.25,.151+.182*j,.025,.039,.046);
-    }
-    // Gull wing, outer postal chevrons and hinged trailing-edge aileron.
-    const w=[
-      [.314,-.018,-1.215,.731,.135],[.708,.016,-.969,.769,.123],
-      [1.28,-.016,-.61,.851,.112],[1.586,-.051,-.344,.99,.098],
-      [2.205,.016,.187,1.245,.079],[2.286,.03,.262,1.273,.075],
-      [2.408,.056,.369,1.314,.071],[2.547,.091,.499,1.36,.065],
-      [2.747,.142,.689,1.424,.058],[2.843,.185,.803,1.446,.049],
-      [2.904,.264,.917,1.441,.044],[2.955,.383,1.084,1.423,.035],
-      [2.99,.475,1.292,1.394,.017],[3,.495,1.376,1.379,.003]
-    ];
-    const paintBands=[shell,shell,shell,ice,brass,ice,russet,ice,russet,russet,russet,russet,russet];
-    for(let i=1;i<w.length;i++)fix(foil([w[i-1],w[i]],s),paintBands[i-1]);
-    strut(russet,w.slice(2,-3).map(([x,y,f])=>[s*x,y,f+.015]),.026,24);
-    const hinge=new T.Group();
-    hinge.position.set(s*1.568,-.051,.925);hinge.rotation.y=-s*.346;
-    root.add(hinge);flaps.push({hinge,s});
-    const tab=foil([[.002,0,-.045,.196,.049],[.159,.023,-.074,.213,.052],[.899,.132,-.059,.189,.048],[1.212,.199,-.065,.147,.046]],s);
-    moving(hinge,tab,steel);
-    moving(hinge,foil([[.06,.019,-.002,.16,.039],[.85,.148,-.005,.145,.038],[1.187,.207,0,.129,.031]],s),shell);
-    // Twin rudders behind the cargo deck.
-    const fin=[
-      [.232,.167,.536,1.85,.081],[.336,.431,.981,2.006,.079],
-      [.498,.826,1.476,2.126,.073],[.557,.939,1.681,2.16,.066],
-      [.603,1.042,1.809,2.168,.046],[.629,1.109,1.933,2.171,.037],[.634,1.115,1.945,2.17,.006]
-    ];
-    for(let i=1;i<fin.length;i++)fix(foil([fin[i-1],fin[i]],s,true),[ice,russet,russet,ice,russet,brass][i-1]);
-    strut(cherry,fin.slice(1,-1).map(([x,y,a,b])=>[s*x,y,b]),.015);
-    fix(foil([[.19,.144,1.323,2.032,.082],[.423,.151,1.523,2.13,.063],[.572,.185,1.811,2.115,.035]],s),ice);
-    fix(foil([[.572,.185,1.811,2.115,.035],[.678,.224,1.985,2.081,.022],[.689,.231,2.051,2.072,.012]],s),russet);
-    // Oversize concentric, enameled engine housings.
-    const x=1.155*s,y=.036;
-    tube(shell,[[-1.213,.338],[-1.055,.408],[-.661,.455],[.031,.462],[.484,.453],[.879,.407],[1.212,.386]],x,y);
-    tube(russet,[[-1.267,.297],[-1.262,.34],[-1.19,.379],[-.923,.435]],x,y);
-    disc(dark,x,y,-1.269,.304);
-    seam(steel,x,y,-1.275,.242,.014);
-    for(let i=0;i<10;i++){
-      const a=tau*i/10;
-      strut(steel,[[x+.091*cos(a),y+.091*sin(a),-1.284],
-        [x+.233*cos(a+.38),y+.233*sin(a+.38),-1.278]],.021,2);
-    }
-    ball(brass,x,y,-1.27,.112,.112,.136);
-    seam(brass,x,y,-1.26,.306,.019);
-    seam(steel,x,y,-.659,.455,.013);
-    seam(brass,x,y,.238,.454,.014);
-    tube(russet,[[.798,.423],[.99,.415],[1.183,.403]],x,y);
-    seam(brass,x,y,.801,.424,.015);
-    tube(dark,[[1.153,.411],[1.242,.415],[1.456,.343]],x,y);
-    seam(steel,x,y,1.242,.416,.022);
-    seam(brass,x,y,1.449,.341,.027);
-    disc(dark,x,y,1.455,.346);
-    for(let j=0;j<12;j++){
-      const a=j*tau/12;
-      strut(steel,[[x+.41*cos(a),y+.41*sin(a),1.236],[x+.35*cos(a),y+.35*sin(a),1.433]],.012,1);
-    }
-    for(const z of [-.287,-.172,-.057]){
-      strut(dark,[-.38,-.21,0,.21,.38].map(a=>[x+.455*sin(a),y+.455*cos(a),z]),.022,9);
-    }
-    seam(sky,x,y,1.483,.285,.025);
-    seam(steel,x,y,1.49,.241,.013);
-    disc(sky,x,y,1.485,.23);
-    disc(pale,x,y,1.492,.17);
-    const flame=new T.Group();flame.position.set(x,y,1.499);root.add(flame);
-    const nozzle=(r,h,end)=>new T.CylinderGeometry(end,r,h,24,1,true).translate(0,h*.5,0).rotateX(Math.PI/2);
-    const outer=moving(flame,nozzle(.279,1,.016),jet);
-    const core=moving(flame,nozzle(.165,.613,.006),jet);
-    const spark=moving(flame,new T.PlaneGeometry(1.45,1.45),aura);
-    spark.position.z=.055;spark.renderOrder=3;
-    flames.push({flame,core,outer,spark,s});
-    const bulb=lamp(s===1?0x51ffeb:0xff463e);
-    ball(bulb,s*2.928,.335,1.404,.044,.058,.062);
-    const b=moving(root,new T.SphereGeometry(.029,9,6),pale,s*2.937,.344,1.455);beacons.push(b);
-  }
-  // Gold-rimmed safety lamp under the tail cone.
-  seam(brass,0,.13,2.14,.096,.018);
-  ball(amber,0,.13,2.155,.072,.072,.04);
-  for(const [material,pieces] of bins){
-    const count=pieces.reduce((n,g)=>n+g.attributes.position.count,0);
-    const p=new Float32Array(count*3),n=new Float32Array(count*3),indices=[];
-    let start=0;
+  box(leather,0,.264,.87,.35,.21,.36);
+  for(let s of [-1,1])box(cream,s*.103,.375,.87,.035,.022,.33);
+  // Merge static geometry by finish to keep mobile draw calls modest.
+  for(const [mat,pieces] of bins){
+    const len=pieces.reduce((n,g)=>n+g.attributes.position.count,0),p=new Float32Array(len*3),nor=new Float32Array(len*3),u=new Float32Array(len*2),idx=[];
+    let k=0;
     for(const g of pieces){
-      p.set(g.attributes.position.array,3*start);
-      n.set(g.attributes.normal.array,3*start);
-      if(g.index)for(const idx of g.index.array)indices.push(idx+start);
-      else for(let j=0;j<g.attributes.position.count;j++)indices.push(start+j);
-      start+=g.attributes.position.count;
+      const l=g.attributes.position.count;p.set(g.attributes.position.array,k*3);nor.set(g.attributes.normal.array,k*3);
+      if(g.attributes.uv)u.set(g.attributes.uv.array,k*2);
+      if(g.index)for(const j of g.index.array)idx.push(j+k);else for(let j=0;j<l;j++)idx.push(j+k);
+      k+=l;g.dispose();
     }
-    const packed=new T.BufferGeometry();
-    packed.setAttribute('position',new T.BufferAttribute(p,3));
-    packed.setAttribute('normal',new T.BufferAttribute(n,3));packed.setIndex(indices);
-    moving(root,packed,material);
+    const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('normal',new T.BufferAttribute(nor,3));g.setAttribute('uv',new T.BufferAttribute(u,2));g.setIndex(idx);
+    const m=new T.Mesh(g,mat);root.add(m);
   }
   bins.clear();
-  function update(timeSeconds=0,throttle=0,boost=0,bank=0){
-    jet.uniforms.clock.value=timeSeconds;
-    jet.uniforms.thrust.value=throttle;jet.uniforms.boost.value=boost;
-    for(const {flame,spark,s} of flames){
-      const flutter=1+.042*sin(timeSeconds*26+s)+.024*cos(timeSeconds*37-s);
-      flame.scale.z=(.193+throttle*1.358+boost*1.23)*flutter;
-      spark.scale.setScalar((.74+throttle*.26+boost*.29)*flutter);
-    }
-    for(const {hinge,s} of flaps)hinge.rotation.x=bank*s*.41+.029*sin(timeSeconds*3.2);
-    for(const bulb of beacons)bulb.scale.setScalar(1+Math.pow(Math.max(0,sin(timeSeconds*4.4)),16)*.72);
+  // Rotor blur at higher RPM, still showing articulated wood blades.
+  const blurmat=new T.MeshBasicMaterial({color:0xf7d69b,transparent:true,opacity:0,depthWrite:false,side:T.DoubleSide});
+  const blur=new T.Mesh(new T.RingGeometry(.17,1.155,64),blurmat);blur.position.set(0,-.025,-2.509);root.add(blur);
+  let spin=.78,prior=null;rotor.rotation.z=spin;
+  function update(time=0,throttle=0,boost=0,bank=0){
+    const dt=prior===null?0:clamp(time-prior,0,.1);prior=time;
+    const rpm=9+clamp(throttle,0,1.3)*28+clamp(boost,0,1)*26;
+    spin=(spin+rpm*dt)%tau;rotor.rotation.z=spin;
+    blurmat.opacity=(.025+.105*clamp(throttle+boost,0,1))*Math.min(1,rpm/30);
+    for(const {hinge,s} of ailerons)hinge.rotation.x=s*bank*.50;
+    for(const b of nav)b.scale.setScalar(1+Math.pow(Math.max(0,sin(time*3.3)),20)*.28);
   }
-  update();
   return {root,update};
 };
 
@@ -9412,7 +9480,7 @@ window.buildLanding=function(T,scene,camera,planets,lights,interact){
     g.position.copy(at);g.quaternion.setFromUnitVectors(Y,normal);g.rotateY(a);
     const obj=id==='plane'?window.buildCourier(T).root:window.makeStation(T,id);
     g.add(obj);root.add(g);
-    if(id==='plane'){obj.position.y=.54;obj.rotation.y+=Math.PI;obj.scale.setScalar(.85)}
+    if(id==='plane'){obj.position.y=.87;obj.rotation.y+=Math.PI;obj.scale.setScalar(.85)}
     shade(g,id==='plane'?2.3:id==='bench'?1.24:.65,id==='bench'?.42:.84);
     return {id,g,at,normal,top:at.clone().addScaledVector(normal,height),range:id==='plane'?3.55:2.26,clearance:id==='plane'?2.05:id==='bench'?1.06:.62};
   });
@@ -10154,6 +10222,6 @@ window.runCosmos=function({ui,planets,t,visited,close,toMap,album,fail,blocked,a
     }catch(err){pause();fail(err);return}
     if(active&&!blocked())raf=requestAnimationFrame(step);
   }
-  return {castReady,resume,pause,release,resize,key,go,escape};
+  return {castReady,resume,pause,release,resize,key,go,escape,showPortrait};
 };
 

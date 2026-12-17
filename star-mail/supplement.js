@@ -3,7 +3,7 @@
  let pending;
  window.ensureStarMail=()=>pending ||= new Promise((resolve,reject)=>{
    const script=document.createElement('script');
-   script.src='star-mail/game.js?v=1';
+   script.src='star-mail/game.js?v=2';
    script.onload=()=>typeof window.runCosmos==='function'?resolve():(pending=null,script.remove(),reject(new Error('3D startup failed')));
    script.onerror=()=>{pending=null;script.remove();reject(new Error('3D engine unavailable'))};
    document.head.append(script);
@@ -611,7 +611,7 @@
     back.textContent = i === 4 ? '↺  ' + l.again : i === 1 ? l.hang : '←  ' + l.prev;
     next.querySelector('svg').toggleAttribute('hidden', i !== 0);
     next.querySelector('span').textContent = [l.pickup, l.next + '  →', l.next + '  →', l.hang, l.travel + '  →'][i];
-    next.hidden = i === 4 && typeof window.openWilliamPlanet !== 'function';
+    next.hidden = i === 4 && typeof window.openAirMailPortrait !== 'function';
     if (dialog.open) {
       if (next.hidden || document.activeElement === el('ring') && i !== 0) {
         (next.hidden ? back : next).focus({ preventScroll: true });
@@ -647,7 +647,7 @@
     if (page < 4) render(page + 1);
     else {
       close();
-      window.openWilliamPlanet?.();
+      window.openAirMailPortrait?.();
     }
   };
   el('back').onclick = () => render(page === 4 ? 1 : page === 1 ? 4 : page - 1);
@@ -737,7 +737,7 @@
   let w=0,h=0,travel=0,dpr=1,flight=null,race=null,landed=null,departure=true,near=null;
   let tick=0,prior=0,paused=false,skipClick=0,held=null,toastTimer,popupMode='',wanted=null,lastStop=null;
   const trail=[],keys=new Set(),sparks=[];
-  let voyage=null,failed=false,loading=false;
+  let voyage=null,failed=false,loading=false,portraitWanted=false;
   const loadingPanel=document.createElement('div');loadingPanel.className='startup';
   loadingPanel.innerHTML='<div>✦</div><strong></strong><span>B-1015　 /　 THE WILLIAM POST</span>';
   loadingPanel.hidden=true;ui.append(loadingPanel);
@@ -790,7 +790,9 @@
           lines.forEach(paragraph);action(t('收好信','Keep the letter'),unsheet,true)
         }
       });
-      voyage.resume();if(p)voyage.go(p);
+      voyage.resume();
+      const portrait=portraitWanted;portraitWanted=false;
+      if(p)voyage.go(p);else if(portrait)voyage.showPortrait();
     }catch(e){fail(e)}
   }
   function localize(){
@@ -1167,13 +1169,15 @@
     }else paragraph(t('这一趟完成了 '+count+' / 8 站。下次试着提前一点转向。',count+' of 8 deliveries made. Try turning a little earlier next time.'));
     action(t('自由飞行','Free flight'),unsheet);action(t('再飞一次','Race again'),startRace,true);
   }
-  function open(){
+  function open(showPrince=false){
     if(ui.open||reader.open||document.querySelector('dialog[open]'))return;
+    portraitWanted=showPrince===true||location.hash==='#prince';
     localize();ui.showModal();document.documentElement.classList.add('in-flight');
     release();setHome();resize();setHome();sync();draw(performance.now());
     map.setAttribute('tabindex','-1');map.focus({preventScroll:true});if(!failed)showFlight()
   }
   function close(){
+    portraitWanted=false;
     if(panel.open)panel.close();
     voyage?.pause();ui.classList.remove('pilot');stop();race=null;paused=false;near=null;flight=null;landed=null;wanted=null;lastStop=null;toast('');
     ui.close();document.documentElement.classList.remove('in-flight');
@@ -1204,7 +1208,8 @@
   $('.help').onclick=help;$('.home').onclick=close;$('.book').onclick=album;
   $('.lang').onclick=()=>{document.getElementById('lang').click();localize();resize()};
   $('.return-star').onclick=()=>{close();window.openWilliamPlanet()};
-  start.onclick=open;window.openAirMail=open;
+  start.onclick=()=>open();window.openAirMail=()=>open();
+  window.openAirMailPortrait=()=>open(true);
   window.addEventListener('blur',()=>{release();voyage?.release();if(race)pauseRace()});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){voyage?.pause();stop();if(race)pauseRace()}else wake()});
   let pending=0;
