@@ -74,9 +74,70 @@ $('#lang').onclick=()=>{
 };
 press.forEach(b=>{b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls','reader')});
 $$('.box svg').forEach(svg=>svg.setAttribute('aria-hidden','true'));
+let awardRows = [];
+function showAwards(container) {
+ const entries = [...document.querySelectorAll('#competitions .copy:not([hidden]) article')];
+ const menu = document.createElement('details');
+ menu.className = 'award-menu';
+ menu.open = matchMedia('(min-width:901px)').matches;
+ const summary = document.createElement('summary');
+ summary.textContent = english ? 'All awards' : '全部奖项';
+ const nav = document.createElement('nav');
+ nav.setAttribute('aria-label',summary.textContent);
+ menu.append(summary,nav);
+ container.append(menu);
+ awardRows = [];
+ for (const article of entries) {
+  const result = article.querySelector('p');
+  if (!result) continue;
+  const heading = article.querySelector('h3');
+  const date = article.querySelector('small').textContent;
+  const prize = result.firstChild.textContent.trim().split(' · ')[0];
+  const row = document.createElement('button');
+  row.type = 'button';
+  row.title = heading.textContent;
+  row.setAttribute('aria-label',[date,heading.textContent,prize].join(' · '));
+  for (const value of [date,heading.dataset.short || heading.textContent,prize]) {
+   const cell = document.createElement('span');
+   cell.textContent = value;
+   row.append(cell);
+  }
+  row.onclick = () => {
+   if (matchMedia('(max-width:900px)').matches) menu.open = false;
+   heading.tabIndex = -1;
+   heading.focus({preventScroll:true});
+   article.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
+   if (!reduced.matches) article.animate([{backgroundColor:'#9e261d12'},{backgroundColor:'transparent'}],1000);
+  };
+  nav.append(row);
+  awardRows.push({article,row});
+ }
+ requestAnimationFrame(highlightAward);
+}
+function highlightAward() {
+ if (index !== 0 || !awardRows.length) return;
+ const line = scroller.getBoundingClientRect().top + 48;
+ let current = awardRows[0];
+ for (const item of awardRows) {
+  if (item.article.getBoundingClientRect().top <= line) current = item;
+ }
+ if (scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2) {
+  const focused = awardRows.find(item=>item.article.contains(document.activeElement));
+  if (focused) current = focused;
+ }
+ for (const item of awardRows) {
+  if (item === current) item.row.setAttribute('aria-current','location');
+  else item.row.removeAttribute('aria-current');
+ }
+}
+scroller.addEventListener('scroll',highlightAward,{passive:true});
+matchMedia('(min-width:901px)').addEventListener('change',event=>{
+ const menu = document.querySelector('.award-menu');
+ if (menu) menu.open = event.matches;
+});
 function art(i){
  const art=$('#art');art.textContent='';
- if(i===0){art.innerHTML='<span class="red-ink">AI for<br>Health</span>';return}
+ if(i===0){showAwards(art);return}
  if(i===6){art.appendChild($('.photo img').cloneNode(true));return}
  art.innerHTML='<svg aria-hidden="true"><use href="#'+['','bowl','pulse','case','graph','ball','','earth'][i]+'"></use></svg>';
 }
