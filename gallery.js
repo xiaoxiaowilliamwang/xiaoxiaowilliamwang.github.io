@@ -1,15 +1,12 @@
 (() => {
   'use strict';
-  const reader = document.querySelector('#reader');
-  const scroll = reader.querySelector('.scroll');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const pad = number => String(number).padStart(2, '0');
   const icons = {
     prev: 'M21 12H3m7-7-7 7 7 7',
     next: 'M3 12h18m-7-7 7 7-7 7',
     expand: 'M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5',
-    close: 'M4 4l16 16M4 20 20 4',
-    launch: 'M5 19 19 5M6 5h13v13'
+    close: 'M4 4l16 16M4 20 20 4'
   };
   const icon = key => '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[key]+'" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function button(name, action, symbol) {
@@ -147,11 +144,9 @@
     const figures = [...copy.querySelectorAll('figure.album')];
     if (!figures.length) return;
     const say = (zh,en) => copy.lang === 'en' ? en : zh;
-    const all = [];
-    const albums = figures.map(figure => {
+    figures.forEach(figure => {
       const links = [...figure.querySelectorAll('a')];
       const items = links.map(a => ({src:a.href, alt:a.querySelector('img').alt}));
-      const article = figure.closest('article');
       const caption = document.createElement('figcaption');
       caption.innerHTML = '<span class="caption" aria-live="polite"></span>';
       const counter = document.createElement('span');
@@ -163,7 +158,6 @@
         caption.firstChild.textContent = items[at].alt;
         counter.innerHTML = '<b>'+pad(at+1)+'</b> / '+pad(items.length);
         animate(links[at].querySelector('img'),dir);
-        mark();
       }
       const step = dir => select(at+dir,dir);
       caption.addEventListener('keydown', e => {
@@ -195,49 +189,9 @@
           step(dir);
           if (focused) links[at].focus({preventScroll:true});
         });
-        all.push({...items[i], jump() {
-          select(i,0);
-          article.scrollIntoView({block:'start',behavior:reduce.matches?'instant':'smooth'});
-          links[i].focus({preventScroll:true});
-        }});
       });
       figure.append(caption);
-      const offset = all.length - items.length;
-      return {article, select, active:()=>offset+at};
+      select(0,0);
     });
-    let grid;
-    function mark() {
-      if (!grid || copy.hidden || copy.closest('.archive').hidden || !reader.open) return;
-      const line = scroll.getBoundingClientRect().top + scroll.clientHeight*.38;
-      let active = albums[0];
-      for (const album of albums) {
-        if (album.article.getBoundingClientRect().top <= line) active = album;
-      }
-      [...grid.children].forEach((b,i) => b.setAttribute('aria-current',i === active.active()));
-    }
-    if (copy.closest('#competitions')) {
-      const sheet = document.createElement('div');
-      sheet.className = 'sheet';
-      sheet.lang = copy.lang;
-      sheet.innerHTML = '<div class="sheet-heading"><strong>'+say('影像索引','Photo Index')+'</strong><span>'+say('PHOTO INDEX',all.length+' PHOTOS')+'</span></div><div class="sheet-grid"></div>';
-      grid = sheet.lastChild;
-      grid.append(...all.map(item => thumbnail(item,item.jump)));
-      const see = say('查看全部 '+all.length+' 张','View all '+all.length);
-      const launch = button(see,()=>open(all,0,say),'launch');
-      launch.prepend(see);
-      launch.className = 'see-all';
-      grid.append(launch);
-      reader.querySelector('.folio').append(sheet);
-      const mobile = button(see,()=>open(all,0,say));
-      mobile.className = 'mobile-index';
-      mobile.lang = copy.lang;
-      mobile.textContent = say('全部照片','All photos')+' ('+all.length+') ↗';
-      reader.querySelector('.slug').append(mobile);
-      grid.firstChild.setAttribute('aria-current','true');
-      scroll.addEventListener('scroll', mark, {passive:true});
-      window.addEventListener('resize',mark);
-      new MutationObserver(mark).observe(reader,{attributes:true,attributeFilter:['open']});
-    }
-    albums.forEach(album=>album.select(0,0));
   });
 })();
