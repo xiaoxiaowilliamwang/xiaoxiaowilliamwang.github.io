@@ -56,18 +56,35 @@ if(Array.isArray(posts)&&posts.length){
 
 const translations=$$('[data-en]').map(e=>[e,e.innerHTML]);
 function language(en){
- if(index!==-1)return;
  english=en;
  document.documentElement.lang=en?'en':'zh-CN';
  translations.forEach(([node,html])=>{node.innerHTML=en?node.dataset.en:html});
  $('#lang').textContent=en?'中文版':'English';
  $('#lang').lang=en?'zh-CN':'en';formatLabel();
+ $('#reader-lang').lang=$('#lang').lang;
+ $('#reader-lang').textContent=$('#lang').textContent;
+ $('#reader-lang').setAttribute('aria-label',en?'切换至中文版':'Switch to English');
  $('#lang').setAttribute('aria-label',en?'切换至中文版':'Switch to English');
  $('.photo img').alt=en?'An ink portrait of William Wang holding a telephone receiver':'王籽阳拿起电话听筒的版画肖像';
  $('#front').setAttribute('aria-label',en?'William Wang · Front page':'王籽阳 · 个人主页');
  $('#close').setAttribute('aria-label',en?'Close and return to the front page':'关闭并返回头版');
  $$('.copy').forEach(n=>n.hidden=n.lang!==document.documentElement.lang);
 }
+$('#reader-lang').onclick=()=> {
+ if(index<0 || closing || !showcase.hidden) return;
+ const anchor=scroller.getBoundingClientRect().top+24;
+ const rows=[...sections[index].querySelectorAll('.copy:not([hidden]) article')];
+ const position=rows.findIndex(row=>row.getBoundingClientRect().bottom>anchor+12);
+ const rect=rows[position]?.getBoundingClientRect();
+ const progress=rect?Math.max(0,(anchor-rect.top)/rect.height):0;
+ const atTop=scroller.scrollTop<2;
+ stopFilm();
+ $$('.demo').forEach(btn=>video(btn,false));
+ $('#lang').click();
+ renderHeading(index);
+ if(!atTop&&position>=0)scrollToItem(position,progress);
+ else scroller.scrollTop=0;
+};
 $('#lang').onclick=()=>{
  language(!english);
  try{localStorage.setItem(languageKey, english?'en':'zh')}catch(e){}
@@ -156,7 +173,7 @@ function transition(out,done){
  clean();
  const b=origin.getBoundingClientRect(), w=reader.clientWidth,h=reader.clientHeight;
  if(document.getElementById('routes')?.open){done();return}
- if(reduced.matches||!reader.animate||b.bottom<=0||b.top>=h||!w||!h||!window.CSS||!CSS.supports('clip-path','inset(2px)')){done();return}
+ if(!b.width||!b.height||reduced.matches||!reader.animate||b.bottom<=0||b.top>=h||!w||!h||!window.CSS||!CSS.supports('clip-path','inset(2px)')){done();return}
  const start=[b.top,w-b.right,h-b.bottom,b.left];
  const inset=values=>'inset('+values.map(x=>x.toFixed(2)+'px').join(' ')+')';
  const rect=([top,right,bottom,left])=>rectStyle({left,top,width:w-left-right,height:h-top-bottom});
@@ -172,7 +189,7 @@ function transition(out,done){
  const ease='cubic-bezier(.65,0,.13,1)',soft='cubic-bezier(.2,.7,.26,1)';
  let all=[];active=all;
  function play(target,steps){
-  const a=target.animate(steps,{duration:out?475:680,fill:'both',direction:out?'reverse':'normal'});
+  const a=target.animate(steps,{duration:out?315:440,fill:'both',direction:out?'reverse':'normal'});
   all.push(a);return a
  }
  try{
@@ -192,6 +209,32 @@ function transition(out,done){
   mask.onfinish=finish;all.watchdog=setTimeout(finish,out?790:995);
  }catch(e){clean();done()}
 }
+function renderHeading(i) {
+ const key=keys[i];
+ title.textContent=english?names[i]:zh[i];
+ $('#number').textContent='A'+([2,4,5,6,7,8,3,9][i]);
+ $('#cat').textContent=english?['COMPETITIONS','PORTFOLIO','FIELD NOTES','WORK','GRAPH THEORY','OFF CAMPUS','PROFILE','LETTERS'][i]:names[i].toUpperCase();
+ reader.dataset.page=key;
+ document.title=title.textContent+' · The William Post';
+ art(i);
+
+ const next=$('#next-section');
+ next.hidden=!!document.getElementById('routes')?.open;
+ $('#reader-lang').hidden=next.hidden;
+ const j=(i+1)%keys.length;
+ next.textContent=(english?names[j]:zh[j])+'  →';
+ next.onclick=()=>{
+   if(closing)return;
+   history.replaceState(historyEntry?{...history.state,wp:keys[j]}:null,'','#ch-'+keys[j]);
+   restore();
+ };
+}
+function scrollToItem(position,progress=0){
+ const item=sections[index].querySelectorAll('.copy:not([hidden]) article')[position];
+ if(!item)return;
+ const rect=item.getBoundingClientRect();
+ scroller.scrollTop+=rect.top+progress*rect.height-scroller.getBoundingClientRect().top-24;
+}
 function show(key,source){
  const i=keys.indexOf(key);if(i<0||index>=0)return;
  pageY=window.scrollY;origin=source||press.find(b=>b.dataset.open===key);
@@ -202,16 +245,12 @@ function show(key,source){
  $('#end span').textContent=fromMap?pageBack:(english?'Back to the front page':'回到头版');
  $('#close').setAttribute('aria-label',fromMap?pageBack:(english?'Close and return to the front page':'关闭并返回头版'));
  sections.forEach((s,j)=>s.hidden=j!==i);
- title.textContent=english?names[i]:zh[i];
- $('#number').textContent='A'+([2,4,5,6,7,8,3,9][i]);
- $('#cat').textContent=english?['COMPETITIONS','PORTFOLIO','FIELD NOTES','WORK','GRAPH THEORY','OFF CAMPUS','PROFILE','LETTERS'][i]:names[i].toUpperCase();
- reader.dataset.page=key;
- document.title=title.textContent+' · The William Post';
- art(i);
+ renderHeading(i);
  document.documentElement.classList.add('locked');
  if(reader.showModal)reader.showModal();
  else{reader.setAttribute('open','');paper.setAttribute('inert','');paper.setAttribute('aria-hidden','true')}
  scroller.scrollTop=0;
+ if(source?.dataset.target && Number(source.dataset.target)>0)scrollToItem(Number(source.dataset.target));
  title.focus({preventScroll:true});
  transition(false,()=>{});
 }

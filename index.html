@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#faf9f5">
+<meta name="theme-color" content="#f7f6f2">
 <meta name="description" content="William Wang (王籽阳) studies mechanical engineering at Shanghai Jiao Tong University. Explore his campus dining app FBTI, programming contests, research notes and films.">
 <title>The William Post — William Wang · 王籽阳</title>
 <meta name="author" content="William Wang · 王籽阳">
@@ -17,9 +17,10 @@
 <link rel="icon" type="image/png" sizes="48x48" href="assets/images/ww-favicon-48.png">
 <link rel="apple-touch-icon" href="assets/images/ww-touch-icon.png">
 <link rel="preload" href="assets/font-0.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="paper.css?v=projects2">
+<link rel="stylesheet" href="paper.css?v=folio1">
 <link rel="stylesheet" href="gallery.css?v=gamepreviews1">
 <link rel="stylesheet" href="star-mail/supplement.css?v=1">
+<link rel="stylesheet" href="edition.css?v=folio1">
 </head>
 <body>
 <svg class="library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -105,22 +106,85 @@
 
 <main id="front">
 <header>
- <div class="mast">
-  <div class="motto" data-en="“Stay curious.&lt;br&gt;Make things happen.”">「保持好奇，动手创造。」</div>
-  <h1 lang="en">The William Post</h1>
-  <div class="tools">
-   <b data-en="Shanghai Edition">上海版</b>
-   <button id="compact" data-en="Compact view">精简版面</button>
-   <div><button id="lang" lang="zh-CN">中文版</button><span> · </span><button data-open="contact" class="letter" data-en="Contact">联系我</button></div>
+  <div class="mast">
+    <div class="edition"><span class="sun" aria-hidden="true"></span><div><b data-en="Shanghai Edition">上海版</b><span data-en="December 15, 2026">2026 年 12 月 15 日</span></div></div>
+    <h1 lang="en">The William Post</h1>
+    <div class="tools">
+      <button id="lang" lang="zh-CN">中文版</button>
+      <button data-open="contact" class="letter"><span data-en="Contact">联系我</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
   </div>
- </div>
- <div class="strap">
-  <span data-en="Vol. I . . . . No. 1">第一卷　第一期</span>
-  <span><span class="city" data-en="Shanghai, ">上海　</span><span data-en="Tuesday, December 15, 2026">2026 年 12 月 15 日　星期二</span></span>
-  <span class="planet-edition"><button id="airmail" data-en="Star Mail" aria-haspopup="dialog" aria-controls="routes">星际投递</button><button type="button" id="orbit-entry" aria-haspopup="dialog" aria-controls="orbit" aria-label="B-1015"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M17 1Q19 15 33 17Q19 19 17 33Q15 19 1 17Q15 15 17 1Z" fill="currentColor"/><path d="M29 1L30 5L34 6L30 7L29 11L28 7L24 6L28 5Z" fill="currentColor"/></svg></button></span>
- </div>
+  <div class="section-bar">
+    <nav class="contents" aria-label="Sections · 栏目">
+      <button data-open="about" data-en="About">关于我</button>
+      <button data-open="projects" data-en="Projects">项目作品</button>
+      <button data-open="competitions" data-en="Awards">竞赛获奖</button>
+      <button data-open="research" data-en="Research">科研探索</button>
+      <button data-open="experience" data-en="Experience">实习与创业</button>
+      <button data-open="blog" data-en="Algorithm Blog">算法博客</button>
+      <button data-open="life" data-en="Life">生活随笔</button>
+    </nav>
+    <span class="planet-edition"><button id="airmail" data-en="Star Mail" aria-haspopup="dialog" aria-controls="routes">星际投递</button><button type="button" id="orbit-entry" aria-haspopup="dialog" aria-controls="orbit" aria-label="B-1015"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M17 1Q19 15 33 17Q19 19 17 33Q15 19 1 17Q15 15 17 1Z" fill="currentColor"/><path d="M29 1L30 5L34 6L30 7L29 11L28 7L24 6L28 5Z" fill="currentColor"/></svg></button></span>
+  </div>
 </header>
 <div class="layout">
+  <div class="intro">
+    <p class="name-other" data-en="王籽阳">William Wang</p>
+    <h2 class="name" data-en="William&lt;br&gt;Wang&lt;i&gt;.&lt;/i&gt;">王籽阳<i>。</i></h2>
+    <div class="bio" data-en="I study mechanical engineering at Shanghai Jiao Tong University. I build AI tools, make films and turn campus life into games.">我在上海交通大学学机械，做 AI 产品、拍短片，也把每天走过的校园做成游戏。</div>
+    <button class="text-link" data-open="about"><span data-en="More about me">认识我</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+  </div>
+  <button class="box portrait" data-open="about">
+    <span class="photo"><img src="assets/portrait.webp" alt="王籽阳拿起电话听筒的版画肖像" width="1254" height="1254" fetchpriority="high"></span>
+  </button>
+  <section class="highlights">
+    <h2 class="kicker"><span data-en="Highlights">近期动态</span></h2>
+    <button class="story" data-open="competitions" data-target="0">
+      <span class="metadata" data-en="Dec 2026 &nbsp; / &nbsp; Awards">2026.12　/　竞赛获奖</span>
+      <strong data-en="First prize for FBTI in the AI for Health Challenge">交我吃获 AI for Health 创意挑战一等奖</strong>
+      <svg aria-hidden="true"><use href="#arrow"/></svg>
+    </button>
+    <button class="story" data-open="experience" data-target="0">
+      <span class="metadata" data-en="Nov 2026 &nbsp; / &nbsp; Experience">2026.11　/　实习与创业</span>
+      <strong data-en="Joining AI Builder School at Super J Incubator">入选超级交子孵化器 AI Builder School</strong>
+      <svg aria-hidden="true"><use href="#arrow"/></svg>
+    </button>
+    <button class="story" data-open="competitions" data-target="2">
+      <span class="metadata" data-en="Oct 2026 &nbsp; / &nbsp; Awards">2026.10　/　竞赛获奖</span>
+      <strong data-en="CCPC medals in Shanghai and Changchun">CCPC 赛场上的上海银牌与长春铜牌</strong>
+      <svg aria-hidden="true"><use href="#arrow"/></svg>
+    </button>
+  </section>
+</div>
+<section class="selected">
+  <div class="section-head"><h2 data-en="Selected projects">精选作品</h2>
+    <button class="text-link" data-open="projects"><span data-en="All projects">全部项目</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+  </div>
+  <div class="covers">
+    <button class="teaser" data-open="projects" data-target="0">
+      <span class="cover rings"><svg viewBox="0 0 720 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#saturn"/></svg><span class="runtime">▶　04:22</span></span>
+      <strong><span data-en="Have You Seen Saturn’s Rings?">你见过土星环吗？</span><svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <small data-en="AI short film">AI 短片</small>
+    </button>
+    <button class="teaser" data-open="projects" data-target="1">
+      <span class="cover meal"><img src="assets/fbti/11bb48508af4.webp" alt=""></span>
+      <strong><span>FBTI · 交我吃</span><svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <small data-en="Campus dining assistant">校园饮食助手</small>
+    </button>
+    <button class="teaser" data-open="projects" data-target="2">
+      <span class="cover"><img src="assets/images/sjtu-cover.webp" alt=""></span>
+      <strong><span data-en="SJTU GTA">交大 GTA · 漫游交大</span><svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <small data-en="3D campus exploration">三维校园漫游</small>
+    </button>
+    <button class="teaser" data-open="projects" data-target="3">
+      <span class="cover"><img src="assets/images/8AM-Simulator-Dorm.jpg" alt=""></span>
+      <strong><span data-en="8 AM Simulator">早八模拟器：闵行</span><svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+      <small data-en="Browser game">校园通勤游戏</small>
+    </button>
+  </div>
+</section>
+<div class="digest">
+
  <button class="box lead" data-open="competitions">
   <span class="label"><span data-en="Awards">竞赛获奖</span><small data-en="Page A2">第 2 版</small></span>
   <strong class="headline" data-en="AI for Health &lt;br&gt;Team Wins &lt;br&gt;First Prize">AI for Health<br>创意挑战一等奖</strong>
@@ -137,8 +201,8 @@
    <i class="jump" data-en="All awards, Page A2">全部奖项，转第 2 版</i>
   </span>
  </button>
- <button class="box portrait" data-open="about">
-  <span class="photo"><img src="assets/portrait.webp" alt="Ink portrait of William Wang holding a telephone receiver · 王籽阳手持听筒的版画肖像" width="1254" height="1254" fetchpriority="high"></span>
+ <button class="box author" data-open="about">
+  
   <span class="cutline"><span data-en="William Wang &lt;span class=keep&gt;on the Line&lt;/span&gt;">电话那头的王籽阳</span><small data-en="Profile · A3">人物 · 第 3 版</small></span>
   <span class="lede" data-en="William Wang studies mechanical engineering at Shanghai Jiao Tong University. He got his start in programming contests and studied medical imaging before switching majors.">王籽阳，上海交通大学机械与动力工程学院本科生。高中时参加信息学竞赛，大学从医学影像技术转向机械工程。</span>
   <span class="extra" data-en="After years of trying to pass every test case, he has a new question. Will anyone use his app again tomorrow?">从解一道算法题到做一款校园产品，他想知道，同学们明天还会打开它吗？</span>
@@ -147,7 +211,7 @@
   <span class="label"><span data-en="Projects">项目作品</span><small data-en="Page A4">第 4 版</small></span>
   <strong class="paperheadline" data-en="From Lunch to Saturn">从食堂到土星环</strong>
   <span class="paperdeck" data-en="AI film, campus dining and open-world games">AI 短片、校园饮食与开放世界游戏</span>
-  <span class="illustration"><svg class="bowl" aria-hidden="true"><use href="#bowl"/></svg>
+  <span class="illustration">
   <span class="projectfoot" data-en="Also featured · SJTU GTA and 8 AM Simulator">新作 · 交大 GTA、早八模拟器</span></span>
   <span class="projectBody"><strong class="screenhead" data-en="From Lunch to Saturn">从食堂到土星环</strong>
   <span class="lede" data-en="Watch &lt;i&gt;Have You Seen Saturn’s Rings?&lt;/i&gt; and try FBTI, a campus dining app.">观看短片《你见过土星环吗？》，体验校园饮食助手「交我吃」。</span>
@@ -181,13 +245,20 @@
   <span class="lede" data-en="Away from his desk, Wang plays basketball and drums. On the road, he takes a camera.">王籽阳打篮球、敲架子鼓，旅行时喜欢带上相机。</span>
   <span class="extra" data-en="He also plays tennis and badminton and recently took up Frisbee. He spent a brief spell on the medical school debate team.">他也打网球和羽毛球，最近又开始玩飞盘。还在医学院时，他曾短暂加入辩论队。</span>
  </button>
+ <button class="box correspondence" data-open="contact">
+  <span class="label"><span data-en="Contact">联系我</span><small data-en="Page A9">第 9 版</small></span>
+  <strong data-en="Letters to William">写给王籽阳</strong>
+  <span class="lede" data-en="Have an idea for a project, need a teammate, or just want to play basketball? Drop me a line.">想找人组队参赛、一起做个项目，或者约一场球？欢迎来信。</span>
+  <span class="jump" data-en="Get in touch →">查看联系方式 →</span>
+ </button>
 </div>
 <div class="paperfoot"><i data-en="Letters to the Editor">读者来信</i><span data-en="William Wang &nbsp; · &nbsp; Shanghai Jiao Tong University">王籽阳　上海交通大学</span><a href="mailto:wllw07@sjtu.edu.cn">wllw07@sjtu.edu.cn</a></div>
 <footer>
  <span class="imprint" data-en="© 2026 William Wang">© 2026 王籽阳</span>
- <span class="guide" data-en="Select a story to open its section.">点开任一栏目，阅读内页。</span>
- <button class="folio-no" id="format" aria-pressed="false" data-en="Broadsheet view">整版阅读</button>
- <span class="printline">Shanghai · Front Page &nbsp; A1</span>
+ <span class="motto" data-en="Stay curious. Make things happen.">保持好奇，动手创造。</span>
+ <button id="format" aria-pressed="false">整版阅读</button>
+ <button id="compact" data-en="Compact view">精简版面</button>
+ <span class="printline" data-en="Vol. I &nbsp; / &nbsp; No. 1">第一卷　第一期</span>
 </footer>
 </main>
 <dialog id="reader" aria-labelledby="title">
@@ -195,7 +266,7 @@
  <div class="rail">
   <button id="back"><span aria-hidden="true">←</span> <span data-en="Front Page">返回头版</span></button>
   <span class="brand" lang="en">The William Post</span>
-  <button id="close" aria-label="关闭并返回头版"><small>ESC</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3L21 21M21 3L3 21" stroke="currentColor" stroke-width="2"/></svg></button>
+  <div class="rail-actions"><button id="reader-lang">中文版</button><button id="close" aria-label="关闭并返回头版"><small>ESC</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3L21 21M21 3L3 21" stroke="currentColor" stroke-width="1.65"/></svg></button></div>
  </div>
  <div class="scroll" tabindex="0" role="region" aria-labelledby="title">
   <div class="spread">
@@ -203,18 +274,18 @@
    <div class="records">
 <section class="archive" id="competitions"><aside><small>CH.01   /   AWARDS</small><h2>竞赛获奖</h2></aside><div class="copy" lang="zh-CN">
 
-<article><small>2026.12</small><div><h3 data-short="AI for Health">上海交通大学医学院 AI for Health 创意挑战</h3><p>一等奖 · FBTI 交我吃 <em>产品与创新</em></p><figure class="album">
+<article class="illustrated"><small>2026.12</small><div><h3 data-short="AI for Health">上海交通大学医学院 AI for Health 创意挑战</h3><p>一等奖 · FBTI 交我吃 <em>产品与创新</em></p><figure class="album">
   <a href="assets/images/AI-for-Health-2026-12-05-02.jpg"><img loading="lazy" src="assets/images/AI-for-Health-2026-12-05-02.jpg" alt="AI for Health · 一等奖领奖现场"></a>
   <a href="assets/images/AI-for-Health-2026-12-05-01.jpg"><img loading="lazy" src="assets/images/AI-for-Health-2026-12-05-01.jpg" alt="AI for Health · 获奖团队合影"></a>
   <a href="assets/images/AI-for-Health-2026-12-05-03.jpg"><img loading="lazy" src="assets/images/AI-for-Health-2026-12-05-03.jpg" alt="交我吃 · 现场答辩"></a>
 </figure></div></article>
 
-<article><small>2026.11</small><div><h3 data-short="RoboMaster 校内赛">上海交通大学 RoboMaster 校内赛</h3><p>三等奖（十六强） <em>机器人</em></p><figure class="album">
+<article class="illustrated"><small>2026.11</small><div><h3 data-short="RoboMaster 校内赛">上海交通大学 RoboMaster 校内赛</h3><p>三等奖（十六强） <em>机器人</em></p><figure class="album">
   <a href="assets/images/RoboMaster-2026-11-24-01.jpg"><img loading="lazy" src="assets/images/RoboMaster-2026-11-24-01.jpg" alt="RoboMaster · 赛后合影"></a>
   <a href="assets/images/RoboMaster-2026-11-24-02.jpg"><img loading="lazy" src="assets/images/RoboMaster-2026-11-24-02.jpg" alt="RoboMaster · 两代参赛机器人"></a>
 </figure></div></article>
 
-<article><small>2026.10</small><div><h3 data-short="CCPC 长春站">中国大学生程序设计竞赛（CCPC）· 长春站</h3><p>铜牌 <em>算法与程序设计</em></p><figure class="album" data-event="changchun">
+<article class="illustrated"><small>2026.10</small><div><h3 data-short="CCPC 长春站">中国大学生程序设计竞赛（CCPC）· 长春站</h3><p>铜牌 <em>算法与程序设计</em></p><figure class="album" data-event="changchun">
   <a href="assets/images/CCPC-Changchun-2026-10-19-02.jpg"><img loading="lazy" src="assets/images/CCPC-Changchun-2026-10-19-02.jpg" alt="CCPC 长春站 · A28 比赛现场"></a>
   <a href="assets/images/CCPC-Changchun-2026-10-19-01.jpg"><img loading="lazy" src="assets/images/CCPC-Changchun-2026-10-19-01.jpg" alt="CCPC 长春站 · 队伍合影"></a>
   <a href="assets/images/CCPC-Changchun-2026-10-19-04.jpg"><img loading="lazy" src="assets/images/CCPC-Changchun-2026-10-19-04.jpg" alt="CCPC 长春站 · 体育馆前合影"></a>
@@ -223,18 +294,18 @@
   <a href="assets/images/CCPC-Changchun-2026-10-19-05.jpg" class="uncropped"><img loading="lazy" src="assets/images/CCPC-Changchun-2026-10-19-05.jpg" alt="CCPC 长春站 · 赛场内外与长春秋色"></a>
 </figure></div></article>
 
-<article><small>2026.07</small><div><h3 data-short="CCPC 上海市赛">中国大学生程序设计竞赛（CCPC）· 上海市赛</h3><p>银牌 <em>算法与程序设计</em></p><figure class="album">
+<article class="illustrated"><small>2026.07</small><div><h3 data-short="CCPC 上海市赛">中国大学生程序设计竞赛（CCPC）· 上海市赛</h3><p>银牌 <em>算法与程序设计</em></p><figure class="album">
   <a href="assets/images/CCPC-Shanghai-2026-07-27-01.jpg"><img loading="lazy" src="assets/images/CCPC-Shanghai-2026-07-27-01.jpg" alt="CCPC 上海市赛 · 比赛现场"></a>
   <a href="assets/images/CCPC-Shanghai-2026-07-27-02.jpg"><img loading="lazy" src="assets/images/CCPC-Shanghai-2026-07-27-02.jpg" alt="CCPC 上海市赛 · 颁奖现场"></a>
   <a href="assets/images/CCPC-Shanghai-2026-07-27-03.jpg"><img loading="lazy" src="assets/images/CCPC-Shanghai-2026-07-27-03.jpg" alt="CCPC 上海市赛 · 队友合影"></a>
   <a href="assets/images/CCPC-Shanghai-2026-07-27-04.jpg"><img loading="lazy" src="assets/images/CCPC-Shanghai-2026-07-27-04.jpg" alt="CCPC 上海市赛 · 参赛席位"></a>
 </figure></div></article>
 
-<article><small>2026.06</small><div><h3 data-short="浦东 AI 医疗健康">浦东新区 AI 创新应用竞赛医疗健康专场训练营</h3><p>二等奖 <em>产品与创新</em></p><figure class="album">
+<article class="illustrated"><small>2026.06</small><div><h3 data-short="浦东 AI 医疗健康">浦东新区 AI 创新应用竞赛医疗健康专场训练营</h3><p>二等奖 <em>产品与创新</em></p><figure class="album">
   <a href="assets/images/Pudong-AI-Health-2026-06-27-Certificate.webp" class="uncropped"><img loading="lazy" src="assets/images/Pudong-AI-Health-2026-06-27-Certificate.webp" width="1600" height="1132" alt="浦东 AI 医疗健康专场训练营 · 二等奖证书（2026 年 6 月 27 日）"></a>
 </figure></div></article>
 
-<article><small>2026.06</small><div><h3 data-short="青年 AI 创业者训练营">上海交大工研院青年 AI 创业者训练营（第三期）</h3><p>一等奖（冠军） <em>产品与创新</em></p><figure class="album" data-event="camp">
+<article class="illustrated"><small>2026.06</small><div><h3 data-short="青年 AI 创业者训练营">上海交大工研院青年 AI 创业者训练营（第三期）</h3><p>一等奖（冠军） <em>产品与创新</em></p><figure class="album" data-event="camp">
   <a href="assets/images/FBTI-Youth-AI-Camp-2026-06-27-04.jpg"><img loading="lazy" src="assets/images/FBTI-Youth-AI-Camp-2026-06-27-04.jpg" alt="交我吃 · 现场演示与交流"></a>
   <a href="assets/images/FBTI-Youth-AI-Camp-2026-06-27-03.jpg"><img loading="lazy" src="assets/images/FBTI-Youth-AI-Camp-2026-06-27-03.jpg" alt="青年 AI 创业者训练营 · 项目介绍"></a>
   <a href="assets/images/FBTI-Youth-AI-Camp-2026-06-27-02.jpg"><img loading="lazy" src="assets/images/FBTI-Youth-AI-Camp-2026-06-27-02.jpg" alt="青年 AI 创业者训练营 · 路演"></a>
@@ -244,11 +315,11 @@
 
 <article><small>2026.02</small><div><h3 data-short="MCM/ICM 美赛">美国大学生数学建模竞赛（MCM/ICM）</h3><p>三等奖 <em>数学建模与竞赛</em></p></div></article>
 
-<article><small>2026.01</small><div><h3 data-short="AI Hackathon Tour">AI Hackathon Tour 高校联赛</h3><p>复赛入围奖 <em>产品与创新</em></p><figure class="album">
+<article class="illustrated"><small>2026.01</small><div><h3 data-short="AI Hackathon Tour">AI Hackathon Tour 高校联赛</h3><p>复赛入围奖 <em>产品与创新</em></p><figure class="album">
   <a href="assets/images/AI-Hackathon-Tour-SJTU-2026-03-15-01.jpg"><img loading="lazy" src="assets/images/AI-Hackathon-Tour-SJTU-2026-03-15-01.jpg" alt="AI Hackathon Tour · 颁奖合影"></a>
 </figure></div></article>
 
-<article><small>2026</small><div><h3 data-short="RoboCup SRC">上海交通大学 RoboCup SRC 暑期集训暨校内技术挑战赛</h3><p>团队季军 <em>机器人</em></p><figure class="album">
+<article class="illustrated"><small>2026</small><div><h3 data-short="RoboCup SRC">上海交通大学 RoboCup SRC 暑期集训暨校内技术挑战赛</h3><p>团队季军 <em>机器人</em></p><figure class="album">
   <a href="assets/images/RoboCup-SRC-2026-Trophy.webp" class="uncropped"><img loading="lazy" src="assets/images/RoboCup-SRC-2026-Trophy.webp" width="2048" height="1152" alt="上海交通大学 RoboCup SRC 校内技术挑战赛 · 季军奖杯"></a>
 </figure></div></article>
 
@@ -270,18 +341,18 @@
 
 <article><small>2025.09</small><div><h3>HPC 高性能计算比赛</h3></div></article></div><div class="copy" lang="en" hidden>
 
-<article><small>2026.12</small><div><h3 data-short="AI for Health">SJTU School of Medicine · AI for Health Challenge</h3><p>First Prize · FBTI <em>Products &amp; Innovation</em></p><figure class="album">
+<article class="illustrated"><small>2026.12</small><div><h3 data-short="AI for Health">SJTU School of Medicine · AI for Health Challenge</h3><p>First Prize · FBTI <em>Products &amp; Innovation</em></p><figure class="album">
   <a href="assets/images/AI-for-Health-2026-12-05-02.jpg"><img loading="lazy" src="assets/images/AI-for-Health-2026-12-05-02.jpg" alt="AI for Health · First prize"></a>
   <a href="assets/images/AI-for-Health-2026-12-05-01.jpg"><img loading="lazy" src="assets/images/AI-for-Health-2026-12-05-01.jpg" alt="AI for Health · Award recipients"></a>
   <a href="assets/images/AI-for-Health-2026-12-05-03.jpg"><img loading="lazy" src="assets/images/AI-for-Health-2026-12-05-03.jpg" alt="FBTI · Project presentation"></a>
 </figure></div></article>
 
-<article><small>2026.11</small><div><h3 data-short="RoboMaster">SJTU RoboMaster Campus Competition</h3><p>Third Prize (Top 16) <em>Robotics</em></p><figure class="album">
+<article class="illustrated"><small>2026.11</small><div><h3 data-short="RoboMaster">SJTU RoboMaster Campus Competition</h3><p>Third Prize (Top 16) <em>Robotics</em></p><figure class="album">
   <a href="assets/images/RoboMaster-2026-11-24-01.jpg"><img loading="lazy" src="assets/images/RoboMaster-2026-11-24-01.jpg" alt="RoboMaster · Team photo"></a>
   <a href="assets/images/RoboMaster-2026-11-24-02.jpg"><img loading="lazy" src="assets/images/RoboMaster-2026-11-24-02.jpg" alt="RoboMaster · Two generations of robots"></a>
 </figure></div></article>
 
-<article><small>2026.10</small><div><h3 data-short="CCPC Changchun">China Collegiate Programming Contest · Changchun Regional</h3><p>Bronze Medal <em>Algorithms &amp; Programming</em></p><figure class="album" data-event="changchun">
+<article class="illustrated"><small>2026.10</small><div><h3 data-short="CCPC Changchun">China Collegiate Programming Contest · Changchun Regional</h3><p>Bronze Medal <em>Algorithms &amp; Programming</em></p><figure class="album" data-event="changchun">
   <a href="assets/images/CCPC-Changchun-2026-10-19-02.jpg"><img loading="lazy" src="assets/images/CCPC-Changchun-2026-10-19-02.jpg" alt="CCPC Changchun · At workstation A28"></a>
   <a href="assets/images/CCPC-Changchun-2026-10-19-01.jpg"><img loading="lazy" src="assets/images/CCPC-Changchun-2026-10-19-01.jpg" alt="CCPC Changchun · Our team"></a>
   <a href="assets/images/CCPC-Changchun-2026-10-19-04.jpg"><img loading="lazy" src="assets/images/CCPC-Changchun-2026-10-19-04.jpg" alt="CCPC Changchun · Outside the arena"></a>
@@ -290,18 +361,18 @@
   <a href="assets/images/CCPC-Changchun-2026-10-19-05.jpg" class="uncropped"><img loading="lazy" src="assets/images/CCPC-Changchun-2026-10-19-05.jpg" alt="CCPC Changchun · Competition days and autumn in Changchun"></a>
 </figure></div></article>
 
-<article><small>2026.07</small><div><h3 data-short="CCPC Shanghai">China Collegiate Programming Contest · Shanghai</h3><p>Silver Medal <em>Algorithms &amp; Programming</em></p><figure class="album">
+<article class="illustrated"><small>2026.07</small><div><h3 data-short="CCPC Shanghai">China Collegiate Programming Contest · Shanghai</h3><p>Silver Medal <em>Algorithms &amp; Programming</em></p><figure class="album">
   <a href="assets/images/CCPC-Shanghai-2026-07-27-01.jpg"><img loading="lazy" src="assets/images/CCPC-Shanghai-2026-07-27-01.jpg" alt="CCPC Shanghai · During the contest"></a>
   <a href="assets/images/CCPC-Shanghai-2026-07-27-02.jpg"><img loading="lazy" src="assets/images/CCPC-Shanghai-2026-07-27-02.jpg" alt="CCPC Shanghai · Award ceremony"></a>
   <a href="assets/images/CCPC-Shanghai-2026-07-27-03.jpg"><img loading="lazy" src="assets/images/CCPC-Shanghai-2026-07-27-03.jpg" alt="CCPC Shanghai · Our team"></a>
   <a href="assets/images/CCPC-Shanghai-2026-07-27-04.jpg"><img loading="lazy" src="assets/images/CCPC-Shanghai-2026-07-27-04.jpg" alt="CCPC Shanghai · Team workstation"></a>
 </figure></div></article>
 
-<article><small>2026.06</small><div><h3 data-short="Pudong AI Health">Pudong AI Innovation Application Competition (Healthcare)</h3><p>Second Prize <em>Products &amp; Innovation</em></p><figure class="album">
+<article class="illustrated"><small>2026.06</small><div><h3 data-short="Pudong AI Health">Pudong AI Innovation Application Competition (Healthcare)</h3><p>Second Prize <em>Products &amp; Innovation</em></p><figure class="album">
   <a href="assets/images/Pudong-AI-Health-2026-06-27-Certificate.webp" class="uncropped"><img loading="lazy" src="assets/images/Pudong-AI-Health-2026-06-27-Certificate.webp" width="1600" height="1132" alt="Pudong AI Healthcare Training Camp · Second prize certificate (June 27, 2026)"></a>
 </figure></div></article>
 
-<article><small>2026.06</small><div><h3 data-short="Youth AI Camp">Youth AI Entrepreneurship Camp (Cohort III)</h3><p>First Prize (Champion) <em>Products &amp; Innovation</em></p><figure class="album" data-event="camp">
+<article class="illustrated"><small>2026.06</small><div><h3 data-short="Youth AI Camp">Youth AI Entrepreneurship Camp (Cohort III)</h3><p>First Prize (Champion) <em>Products &amp; Innovation</em></p><figure class="album" data-event="camp">
   <a href="assets/images/FBTI-Youth-AI-Camp-2026-06-27-04.jpg"><img loading="lazy" src="assets/images/FBTI-Youth-AI-Camp-2026-06-27-04.jpg" alt="FBTI · Live demo and discussion"></a>
   <a href="assets/images/FBTI-Youth-AI-Camp-2026-06-27-03.jpg"><img loading="lazy" src="assets/images/FBTI-Youth-AI-Camp-2026-06-27-03.jpg" alt="Youth AI Camp · Introducing the project"></a>
   <a href="assets/images/FBTI-Youth-AI-Camp-2026-06-27-02.jpg"><img loading="lazy" src="assets/images/FBTI-Youth-AI-Camp-2026-06-27-02.jpg" alt="Youth AI Camp · Pitch presentation"></a>
@@ -311,11 +382,11 @@
 
 <article><small>2026.02</small><div><h3 data-short="MCM/ICM">COMAP Mathematical / Interdisciplinary Contest in Modeling (MCM/ICM)</h3><p>Third Prize <em>Mathematics</em></p></div></article>
 
-<article><small>2026.01</small><div><h3 data-short="AI Hackathon Tour">AI Hackathon Tour University League</h3><p>Second-Round Selection <em>Products &amp; Innovation</em></p><figure class="album">
+<article class="illustrated"><small>2026.01</small><div><h3 data-short="AI Hackathon Tour">AI Hackathon Tour University League</h3><p>Second-Round Selection <em>Products &amp; Innovation</em></p><figure class="album">
   <a href="assets/images/AI-Hackathon-Tour-SJTU-2026-03-15-01.jpg"><img loading="lazy" src="assets/images/AI-Hackathon-Tour-SJTU-2026-03-15-01.jpg" alt="AI Hackathon Tour · Award ceremony"></a>
 </figure></div></article>
 
-<article><small>2026</small><div><h3 data-short="RoboCup SRC">Shanghai Jiao Tong University RoboCup SRC Summer Technical Challenge</h3><p>Team 3rd Place <em>Robotics</em></p><figure class="album">
+<article class="illustrated"><small>2026</small><div><h3 data-short="RoboCup SRC">Shanghai Jiao Tong University RoboCup SRC Summer Technical Challenge</h3><p>Team 3rd Place <em>Robotics</em></p><figure class="album">
   <a href="assets/images/RoboCup-SRC-2026-Trophy.webp" class="uncropped"><img loading="lazy" src="assets/images/RoboCup-SRC-2026-Trophy.webp" width="2048" height="1152" alt="SJTU RoboCup SRC Campus Technical Challenge · Third-place trophy"></a>
 </figure></div></article>
 
@@ -339,76 +410,76 @@
 
 <section class="archive" id="projects"><aside><small>CH.02   /   PROJECTS</small><h2>项目作品</h2></aside><div class="copy" lang="zh-CN">
 
-<article class="movie"><small>PRJ / 01</small><div><h3>你见过土星环吗？</h3><div class="role">AI 短片 · 2026 年 12 月 11 日</div><button class="cinema" aria-expanded="false" aria-label="播放短片 · 你见过土星环吗？"><svg aria-hidden="true" viewBox="0 0 720 240" preserveAspectRatio="xMidYMid slice"><use href="#saturn"></use></svg><span>▶　播放短片</span><time>04:22</time></button><div class="screening"></div><a href="https://www.bilibili.com/video/BV1bmCxzEEyE/" target="_blank" rel="noopener noreferrer">前往哔哩哔哩观看 →</a></div></article>
+<article data-exhibits="projects-0" class="movie"><small>PRJ / 01</small><div><h3>你见过土星环吗？</h3><div class="role">AI 短片 · 2026 年 12 月 11 日</div><a href="https://www.bilibili.com/video/BV1bmCxzEEyE/" target="_blank" rel="noopener noreferrer">前往哔哩哔哩观看 →</a></div><div class="film-content"><button class="cinema" aria-expanded="false" aria-label="播放短片 · 你见过土星环吗？"><svg aria-hidden="true" viewBox="0 0 720 240" preserveAspectRatio="xMidYMid slice"><use href="#saturn"></use></svg><span>▶　播放短片</span><time>04:22</time></button><div class="screening"></div></div></article>
 
-<article class="dining"><small>PRJ / 02</small><div><h3>FBTI · 交我吃</h3><div class="role">校园饮食助手 · 初版独立开发，校园版负责技术与算法</div><button class="pitch" aria-controls="showcase"><span>体验交我吃 · 13 页互动演示</span> <span aria-hidden="true">→</span></button><div class="explain">AI for Health 终评演示 · 可选餐、调整份量和记餐</div><p>「下午有课，想吃清淡一点，最好离教室近。」同样是选午饭，今天赶不赶时间，往往比平时爱吃什么更重要。</p><p>我独立开发了初版「今日饭运」，从写前端、接入大模型到部署上线，根据口味、预算、距离和天气推荐餐食。后来我和队友做了校园版「交我吃」，我负责技术与算法。</p><p>这版演示收录了 779 道校园菜品。你可以试着选一道菜、修改份量，再一键记餐。食堂营业状态和拥挤度用的是历史示例。</p><p>初版获上海交大工研院青年 AI 创业者训练营一等奖，校园版获上海交通大学医学院 AI for Health 创意挑战一等奖。我还带着项目参加了第六届「海聚英才」路演和美团 NoCode 黑客松。</p><div class="tags"><span>个性化推荐</span><span>校园菜单</span><span>一键记餐</span></div><a href="https://fbtieat.pages.dev/" target="_blank" rel="noopener noreferrer">体验 V2.0 →</a><a href="https://fbtiv2.pages.dev/" target="_blank" rel="noopener noreferrer">体验 V1.0 →</a><button class="demo" data-lang="zh">播放实机演示</button><a class="video-link" href="https://www.bilibili.com/video/BV1HEja6MEjd/" target="_blank" rel="noopener noreferrer">在 Bilibili 观看 →</a><figure class="album">
+<article data-exhibits="projects-1" class="dining"><small>PRJ / 02</small><div><h3>FBTI · 交我吃</h3><div class="role">校园饮食助手 · 初版独立开发，校园版负责技术与算法</div><div class="demo-tools"><button class="pitch" aria-controls="showcase"><span>体验交我吃 · 13 页互动演示</span> <span aria-hidden="true">→</span></button><div class="explain">AI for Health 终评演示 · 可选餐、调整份量和记餐</div></div><p>「下午有课，想吃清淡一点，最好离教室近。」同样是选午饭，今天赶不赶时间，往往比平时爱吃什么更重要。</p><p>我独立开发了初版「今日饭运」，从写前端、接入大模型到部署上线，根据口味、预算、距离和天气推荐餐食。后来我和队友做了校园版「交我吃」，我负责技术与算法。</p><p>这版演示收录了 779 道校园菜品。你可以试着选一道菜、修改份量，再一键记餐。食堂营业状态和拥挤度用的是历史示例。</p><p>初版获上海交大工研院青年 AI 创业者训练营一等奖，校园版获上海交通大学医学院 AI for Health 创意挑战一等奖。我还带着项目参加了第六届「海聚英才」路演和美团 NoCode 黑客松。</p><div class="tags"><span>个性化推荐</span><span>校园菜单</span><span>一键记餐</span></div><a href="https://fbtieat.pages.dev/" target="_blank" rel="noopener noreferrer">体验 V2.0 →</a><a href="https://fbtiv2.pages.dev/" target="_blank" rel="noopener noreferrer">体验 V1.0 →</a><button class="demo" data-lang="zh">播放实机演示</button><a class="video-link" href="https://www.bilibili.com/video/BV1HEja6MEjd/" target="_blank" rel="noopener noreferrer">在 Bilibili 观看 →</a></div><figure class="album">
   <a href="assets/images/AI-for-Health-2026-12-05-02.jpg"><img loading="lazy" src="assets/images/AI-for-Health-2026-12-05-02.jpg" alt="AI for Health · 一等奖领奖现场"></a>
   <a href="assets/images/AI-for-Health-2026-12-05-01.jpg"><img loading="lazy" src="assets/images/AI-for-Health-2026-12-05-01.jpg" alt="AI for Health · 获奖团队合影"></a>
   <a href="assets/images/AI-for-Health-2026-12-05-03.jpg"><img loading="lazy" src="assets/images/AI-for-Health-2026-12-05-03.jpg" alt="交我吃 · 现场答辩"></a>
-</figure></div></article>
+</figure></article>
 
-<article class="campus-game"><small>PRJ / 03</small><div><h3>交大 GTA · 漫游交大</h3><div class="role">三维校园漫游 · WebGL 开放世界</div><p>以上海交通大学闵行校区为原型，构建可探索的三维校园：从思源门、思源湖到图书馆和食堂。可以步行、骑行、驾车或飞行，也可以邀请好友一起漫游。</p><p>项目包含校园三维模型、实时渲染与导航系统，并开放源码和模型。项目展示全网浏览量超过 2 万次。</p><div class="tags"><span>三维建模</span><span>WebGL 2</span><span>多人联机</span></div><a href="https://xiaoxiaowilliamwang.github.io/SJTU-Minhang/" target="_blank" rel="noopener noreferrer">在线漫游 →</a><a href="https://github.com/xiaoxiaowilliamwang/SJTU-Minhang" target="_blank" rel="noopener noreferrer">GitHub 源码 →</a><figure class="album game-preview">
+<article class="campus-game"><small>PRJ / 03</small><div><h3>交大 GTA · 漫游交大</h3><div class="role">三维校园漫游 · WebGL 开放世界</div><p>以上海交通大学闵行校区为原型，构建可探索的三维校园：从思源门、思源湖到图书馆和食堂。可以步行、骑行、驾车或飞行，也可以邀请好友一起漫游。</p><p>项目包含校园三维模型、实时渲染与导航系统，并开放源码和模型。项目展示全网浏览量超过 2 万次。</p><div class="tags"><span>三维建模</span><span>WebGL 2</span><span>多人联机</span></div><a href="https://xiaoxiaowilliamwang.github.io/SJTU-Minhang/" target="_blank" rel="noopener noreferrer">在线漫游 →</a><a href="https://github.com/xiaoxiaowilliamwang/SJTU-Minhang" target="_blank" rel="noopener noreferrer">GitHub 源码 →</a></div><figure class="album game-preview">
   <a href="assets/images/SJTU-GTA-Siyuan-Gate.jpg" class="uncropped"><img loading="lazy" src="assets/images/SJTU-GTA-Siyuan-Gate.jpg" alt="交大 GTA · 思源门实机漫游" width="1728" height="906"></a>
   <a href="assets/images/SJTU-GTA-Main-Library.jpg" class="uncropped"><img loading="lazy" src="assets/images/SJTU-GTA-Main-Library.jpg" alt="交大 GTA · 主图书馆三维模型离线渲染" width="900" height="400"></a>
-</figure></div></article>
+</figure></article>
 
-<article class="morning-game"><small>PRJ / 04</small><div><h3>早八模拟器：闵行</h3><div class="role">校园通勤竞速 · 独立游戏</div><p>早上 7:20 出门，目标是 8:00 前赶到教室。玩家在校园里规划路线、管理体力、应对路上的突发事件，在有限的时间里完成打卡。</p><div class="tags"><span>校园模拟</span><span>限时挑战</span><span>网页游戏</span></div><a href="https://zbmnq.pages.dev/" target="_blank" rel="noopener noreferrer">开始游戏 →</a><figure class="album game-preview">
+<article class="morning-game"><small>PRJ / 04</small><div><h3>早八模拟器：闵行</h3><div class="role">校园通勤竞速 · 独立游戏</div><p>早上 7:20 出门，目标是 8:00 前赶到教室。玩家在校园里规划路线、管理体力、应对路上的突发事件，在有限的时间里完成打卡。</p><div class="tags"><span>校园模拟</span><span>限时挑战</span><span>网页游戏</span></div><a href="https://zbmnq.pages.dev/" target="_blank" rel="noopener noreferrer">开始游戏 →</a></div><figure class="album game-preview">
   <a href="assets/images/8AM-Simulator-Dorm.jpg" class="uncropped"><img loading="lazy" src="assets/images/8AM-Simulator-Dorm.jpg" alt="早八模拟器 · 清晨的 403 宿舍" width="1728" height="906"></a>
   <a href="assets/images/8AM-Simulator-Cycling.jpg" class="uncropped"><img loading="lazy" src="assets/images/8AM-Simulator-Cycling.jpg" alt="早八模拟器 · 校园骑行实机画面" width="1728" height="906"></a>
-</figure></div></article>
+</figure></article>
 
-<article class="contest"><small>PRJ / 05</small><div><h3>交我赛 · 找比赛，也找队友</h3><div class="role">团队项目 · 原型开发中</div><p>比赛通知散在不同的公众号里。好不容易看到一场想参加的比赛，离报名截止只剩几天，队友还没找齐。</p><p>我们把赛事信息和组队需求放在同一个原型里，正在完善比赛推荐、截止提醒和队友招募功能。</p></div></article>
+<article data-exhibits="projects-2" class="contest"><small>PRJ / 05</small><div><h3>交我赛 · 找比赛，也找队友</h3><div class="role">团队项目 · 原型开发中</div><p>比赛通知散在不同的公众号里。好不容易看到一场想参加的比赛，离报名截止只剩几天，队友还没找齐。</p><p>我们把赛事信息和组队需求放在同一个原型里，正在完善比赛推荐、截止提醒和队友招募功能。</p></div></article>
 
-<article><small>PRJ / 06</small><div><h3>Summary Pilot</h3><div class="role">高考英语练习 · 独立开发</div><p>英语主观题拿到一个分数之后，下一稿该怎么改？我找高中英语老师和学生聊了聊他们批改和订正的过程，并做了一个 AI 辅助批改小程序原型。</p><p>我想验证两件事。同一份答案重复提交，评分是否稳定？学生看完反馈，能否自己写出更好的一稿？</p><div class="tags"><span>教师与学生访谈</span><span>AI 辅助批改</span><span>原型</span></div></div></article>
+<article data-exhibits="projects-3"><small>PRJ / 06</small><div><h3>Summary Pilot</h3><div class="role">高考英语练习 · 独立开发</div><p>英语主观题拿到一个分数之后，下一稿该怎么改？我找高中英语老师和学生聊了聊他们批改和订正的过程，并做了一个 AI 辅助批改小程序原型。</p><p>我想验证两件事。同一份答案重复提交，评分是否稳定？学生看完反馈，能否自己写出更好的一稿？</p><div class="tags"><span>教师与学生访谈</span><span>AI 辅助批改</span><span>原型</span></div></div></article>
 
-<article><small>PRJ / 07</small><div><h3>HBTI · 医院人格测试</h3><div class="role">趣味问卷 · 网站独立开发</div><p>如果把医院里的日常情境做成一份人格测试，你会怎么选？我借鉴 MBTI 的互动形式，独立搭建了 HBTI 网站，做了后续问卷、答题数据存储和摘要导出。</p><p>这项工作是我在医疗健康创业团队中的一次产品实践。相关项目获浦东新区 AI 创新应用竞赛医疗健康专场训练营二等奖。</p><div class="tags"><span>情境选择</span><span>互动问卷</span><span>摘要导出</span></div><a href="https://hbti.pages.dev/" target="_blank" rel="noopener noreferrer">查看项目 →</a></div></article>
+<article data-exhibits="projects-4"><small>PRJ / 07</small><div><h3>HBTI · 医院人格测试</h3><div class="role">趣味问卷 · 网站独立开发</div><p>如果把医院里的日常情境做成一份人格测试，你会怎么选？我借鉴 MBTI 的互动形式，独立搭建了 HBTI 网站，做了后续问卷、答题数据存储和摘要导出。</p><p>这项工作是我在医疗健康创业团队中的一次产品实践。相关项目获浦东新区 AI 创新应用竞赛医疗健康专场训练营二等奖。</p><div class="tags"><span>情境选择</span><span>互动问卷</span><span>摘要导出</span></div><a href="https://hbti.pages.dev/" target="_blank" rel="noopener noreferrer">查看项目 →</a></div></article>
 
-<article><small>PRJ / 08</small><div><h3>NBATI · 你是哪位 NBA 球星？</h3><div class="role">篮球趣味测试 · 独立开发</div><p>打球时，你和朋友眼中的你，球风一样吗？我把对篮球的兴趣写成了 32 道题。答完就能得到一位匹配的 NBA 球星，拿给队友看看，听听他们认不认同。</p><div class="tags"><span>篮球</span><span>32 道题</span><span>已上线</span></div><a href="https://nbati.pages.dev/" target="_blank" rel="noopener noreferrer">查看项目 →</a></div></article>
+<article data-exhibits="projects-5"><small>PRJ / 08</small><div><h3>NBATI · 你是哪位 NBA 球星？</h3><div class="role">篮球趣味测试 · 独立开发</div><p>打球时，你和朋友眼中的你，球风一样吗？我把对篮球的兴趣写成了 32 道题。答完就能得到一位匹配的 NBA 球星，拿给队友看看，听听他们认不认同。</p><div class="tags"><span>篮球</span><span>32 道题</span><span>已上线</span></div><a href="https://nbati.pages.dev/" target="_blank" rel="noopener noreferrer">查看项目 →</a></div></article>
 
-<article><small>PRJ / 09</small><div><h3>肝癌预测技术的应用探索</h3><div class="role">上海市青少年明日科技之星</div><p>在瑞金医院老师的指导下，我参与了肝癌预测技术的应用探索，并参加上海市青少年明日科技之星比赛。这是我早期接触医学与计算交叉问题的一次经历。</p><div class="tags"><span>医学与计算</span><span>预测模型</span></div></div></article>
+<article data-exhibits="projects-6"><small>PRJ / 09</small><div><h3>肝癌预测技术的应用探索</h3><div class="role">上海市青少年明日科技之星</div><p>在瑞金医院老师的指导下，我参与了肝癌预测技术的应用探索，并参加上海市青少年明日科技之星比赛。这是我早期接触医学与计算交叉问题的一次经历。</p><div class="tags"><span>医学与计算</span><span>预测模型</span></div></div></article>
 
-<article><small>PRJ / 10</small><div><h3>RoboCup SRC 技术挑战赛</h3><div class="role">机器人软件 · 团队项目</div><p>我负责机器人的程序设计、开发和调试。程序跑通之后，还要和队友一起看机器人的实际动作，再回到代码里找原因。我们在 2026 年上海交通大学 RoboCup SRC 暑期集训暨校内技术挑战赛中获得季军。</p><div class="tags"><span>程序设计</span><span>调试</span><span>团队季军</span></div></div></article></div><div class="copy" lang="en" hidden>
+<article data-exhibits="projects-7"><small>PRJ / 10</small><div><h3>RoboCup SRC 技术挑战赛</h3><div class="role">机器人软件 · 团队项目</div><p>我负责机器人的程序设计、开发和调试。程序跑通之后，还要和队友一起看机器人的实际动作，再回到代码里找原因。我们在 2026 年上海交通大学 RoboCup SRC 暑期集训暨校内技术挑战赛中获得季军。</p><div class="tags"><span>程序设计</span><span>调试</span><span>团队季军</span></div></div></article></div><div class="copy" lang="en" hidden>
 
-<article class="movie"><small>PRJ / 01</small><div><h3>Have You Seen Saturn’s Rings?</h3><div class="role">你见过土星环吗？  ·  AI short film  ·  Dec. 11, 2026</div><button class="cinema" aria-expanded="false" aria-label="Play film · Have You Seen Saturn’s Rings?"><svg aria-hidden="true" viewBox="0 0 720 240" preserveAspectRatio="xMidYMid slice"><use href="#saturn"></use></svg><span>▶　Play film</span><time>04:22</time></button><div class="screening"></div><a href="https://www.bilibili.com/video/BV1bmCxzEEyE/" target="_blank" rel="noopener noreferrer">Watch on Bilibili →</a></div></article>
+<article data-exhibits="projects-0" class="movie"><small>PRJ / 01</small><div><h3>Have You Seen Saturn’s Rings?</h3><div class="role">你见过土星环吗？  ·  AI short film  ·  Dec. 11, 2026</div><a href="https://www.bilibili.com/video/BV1bmCxzEEyE/" target="_blank" rel="noopener noreferrer">Watch on Bilibili →</a></div><div class="film-content"><button class="cinema" aria-expanded="false" aria-label="Play film · Have You Seen Saturn’s Rings?"><svg aria-hidden="true" viewBox="0 0 720 240" preserveAspectRatio="xMidYMid slice"><use href="#saturn"></use></svg><span>▶　Play film</span><time>04:22</time></button><div class="screening"></div></div></article>
 
-<article class="dining"><small>PRJ / 02</small><div><h3>FBTI · 交我吃</h3><div class="role">Campus dining · Solo prototype and team-built app</div><button class="pitch" aria-controls="showcase"><span>Try the interactive demo</span> <span aria-hidden="true">→</span></button><div class="explain">AI for Health finals · 13 slides in Chinese with English captions</div><p>“I have class soon. What’s light and close by?” Lunch depends as much on the next hour as it does on what you usually like.</p><p>I built and launched the first version, Food Fortune, using a language model to weigh taste, budget, distance and weather. A teammate and I then adapted it for SJTU dining halls. I led the technical work and designed the recommendation logic.</p><p>The demo draws on 779 campus dishes. Try a sample recommendation, adjust the portion and log your meal. Hours and crowd levels are examples from past visits.</p><p>The original won first prize at SJTU’s Youth AI Entrepreneurship Camp. The campus edition won first prize in the School of Medicine’s AI for Health Challenge. I also presented FBTI at the sixth Haiju Yingcai competition and took part in the Meituan NoCode Hackathon.</p><div class="tags"><span>Recommendations</span><span>Campus menus</span><span>Meal logging</span></div><a href="https://fbtieat.pages.dev/" target="_blank" rel="noopener noreferrer">Try V2.0 →</a><a href="https://fbtiv2.pages.dev/" target="_blank" rel="noopener noreferrer">Try V1.0 →</a><button class="demo" data-lang="en">Play demo</button><a class="video-link" href="https://www.bilibili.com/video/BV1HEja6MEjd/" target="_blank" rel="noopener noreferrer">Watch on Bilibili →</a><figure class="album">
+<article data-exhibits="projects-1" class="dining"><small>PRJ / 02</small><div><h3>FBTI · 交我吃</h3><div class="role">Campus dining · Solo prototype and team-built app</div><div class="demo-tools"><button class="pitch" aria-controls="showcase"><span>Try the interactive demo</span> <span aria-hidden="true">→</span></button><div class="explain">AI for Health finals · 13 slides in Chinese with English captions</div></div><p>“I have class soon. What’s light and close by?” Lunch depends as much on the next hour as it does on what you usually like.</p><p>I built and launched the first version, Food Fortune, using a language model to weigh taste, budget, distance and weather. A teammate and I then adapted it for SJTU dining halls. I led the technical work and designed the recommendation logic.</p><p>The demo draws on 779 campus dishes. Try a sample recommendation, adjust the portion and log your meal. Hours and crowd levels are examples from past visits.</p><p>The original won first prize at SJTU’s Youth AI Entrepreneurship Camp. The campus edition won first prize in the School of Medicine’s AI for Health Challenge. I also presented FBTI at the sixth Haiju Yingcai competition and took part in the Meituan NoCode Hackathon.</p><div class="tags"><span>Recommendations</span><span>Campus menus</span><span>Meal logging</span></div><a href="https://fbtieat.pages.dev/" target="_blank" rel="noopener noreferrer">Try V2.0 →</a><a href="https://fbtiv2.pages.dev/" target="_blank" rel="noopener noreferrer">Try V1.0 →</a><button class="demo" data-lang="en">Play demo</button><a class="video-link" href="https://www.bilibili.com/video/BV1HEja6MEjd/" target="_blank" rel="noopener noreferrer">Watch on Bilibili →</a></div><figure class="album">
   <a href="assets/images/AI-for-Health-2026-12-05-02.jpg"><img loading="lazy" src="assets/images/AI-for-Health-2026-12-05-02.jpg" alt="AI for Health · First prize"></a>
   <a href="assets/images/AI-for-Health-2026-12-05-01.jpg"><img loading="lazy" src="assets/images/AI-for-Health-2026-12-05-01.jpg" alt="AI for Health · Award recipients"></a>
   <a href="assets/images/AI-for-Health-2026-12-05-03.jpg"><img loading="lazy" src="assets/images/AI-for-Health-2026-12-05-03.jpg" alt="FBTI · Project presentation"></a>
-</figure></div></article>
+</figure></article>
 
-<article class="campus-game"><small>PRJ / 03</small><div><h3>SJTU GTA · Campus Roaming</h3><div class="role">3D campus exploration · WebGL open world</div><p>An explorable 3D recreation of SJTU’s Minhang campus, from Siyuan Gate and the lake to the library and dining halls. Visitors can walk, cycle, drive, fly or explore together with friends.</p><p>The project combines 3D campus models, real-time rendering and navigation, with open-source code and downloadable models. Project showcases have received over 20,000 views across platforms.</p><div class="tags"><span>3D modeling</span><span>WebGL 2</span><span>Multiplayer</span></div><a href="https://xiaoxiaowilliamwang.github.io/SJTU-Minhang/" target="_blank" rel="noopener noreferrer">Explore online →</a><a href="https://github.com/xiaoxiaowilliamwang/SJTU-Minhang" target="_blank" rel="noopener noreferrer">GitHub source →</a><figure class="album game-preview">
+<article class="campus-game"><small>PRJ / 03</small><div><h3>SJTU GTA · Campus Roaming</h3><div class="role">3D campus exploration · WebGL open world</div><p>An explorable 3D recreation of SJTU’s Minhang campus, from Siyuan Gate and the lake to the library and dining halls. Visitors can walk, cycle, drive, fly or explore together with friends.</p><p>The project combines 3D campus models, real-time rendering and navigation, with open-source code and downloadable models. Project showcases have received over 20,000 views across platforms.</p><div class="tags"><span>3D modeling</span><span>WebGL 2</span><span>Multiplayer</span></div><a href="https://xiaoxiaowilliamwang.github.io/SJTU-Minhang/" target="_blank" rel="noopener noreferrer">Explore online →</a><a href="https://github.com/xiaoxiaowilliamwang/SJTU-Minhang" target="_blank" rel="noopener noreferrer">GitHub source →</a></div><figure class="album game-preview">
   <a href="assets/images/SJTU-GTA-Siyuan-Gate.jpg" class="uncropped"><img loading="lazy" src="assets/images/SJTU-GTA-Siyuan-Gate.jpg" alt="SJTU GTA · In-game view near Siyuan Gate" width="1728" height="906"></a>
   <a href="assets/images/SJTU-GTA-Main-Library.jpg" class="uncropped"><img loading="lazy" src="assets/images/SJTU-GTA-Main-Library.jpg" alt="SJTU GTA · Offline render of the Main Library model" width="900" height="400"></a>
-</figure></div></article>
+</figure></article>
 
-<article class="morning-game"><small>PRJ / 04</small><div><h3>8 AM Simulator: Minhang</h3><div class="role">Campus commute challenge · Independent game</div><p>Leave home at 7:20 AM and reach class before 8:00 AM. Plan a route across campus, manage stamina and handle unexpected events along the way in this race against the clock.</p><div class="tags"><span>Campus simulation</span><span>Time challenge</span><span>Browser game</span></div><a href="https://zbmnq.pages.dev/" target="_blank" rel="noopener noreferrer">Play now →</a><figure class="album game-preview">
+<article class="morning-game"><small>PRJ / 04</small><div><h3>8 AM Simulator: Minhang</h3><div class="role">Campus commute challenge · Independent game</div><p>Leave home at 7:20 AM and reach class before 8:00 AM. Plan a route across campus, manage stamina and handle unexpected events along the way in this race against the clock.</p><div class="tags"><span>Campus simulation</span><span>Time challenge</span><span>Browser game</span></div><a href="https://zbmnq.pages.dev/" target="_blank" rel="noopener noreferrer">Play now →</a></div><figure class="album game-preview">
   <a href="assets/images/8AM-Simulator-Dorm.jpg" class="uncropped"><img loading="lazy" src="assets/images/8AM-Simulator-Dorm.jpg" alt="8 AM Simulator · Dorm room 403 at sunrise" width="1728" height="906"></a>
   <a href="assets/images/8AM-Simulator-Cycling.jpg" class="uncropped"><img loading="lazy" src="assets/images/8AM-Simulator-Cycling.jpg" alt="8 AM Simulator · In-game campus cycling" width="1728" height="906"></a>
-</figure></div></article>
+</figure></article>
 
-<article class="contest"><small>PRJ / 05</small><div><h3>交我赛 · Contests and Teammates</h3><div class="role">Team project · Prototype</div><p>By the time you spot a competition in one of several WeChat feeds, registration may be closing and you still need a team.</p><p>Our prototype puts listings and team recruitment in one place. We’re working on contest recommendations, deadline reminders and a board for finding teammates.</p></div></article>
+<article data-exhibits="projects-2" class="contest"><small>PRJ / 05</small><div><h3>交我赛 · Contests and Teammates</h3><div class="role">Team project · Prototype</div><p>By the time you spot a competition in one of several WeChat feeds, registration may be closing and you still need a team.</p><p>Our prototype puts listings and team recruitment in one place. We’re working on contest recommendations, deadline reminders and a board for finding teammates.</p></div></article>
 
-<article><small>PRJ / 06</small><div><h3>Summary Pilot</h3><div class="role">English exam practice · Independent project</div><p>After you get a score on a writing exercise, what do you change in the next draft? I interviewed high school English teachers and students and built a prototype that gives feedback on written exam answers.</p><p>I’m testing whether the same answer receives a consistent score and whether students can use the feedback to revise on their own.</p><div class="tags"><span>Interviews</span><span>AI feedback</span><span>Prototype</span></div></div></article>
+<article data-exhibits="projects-3"><small>PRJ / 06</small><div><h3>Summary Pilot</h3><div class="role">English exam practice · Independent project</div><p>After you get a score on a writing exercise, what do you change in the next draft? I interviewed high school English teachers and students and built a prototype that gives feedback on written exam answers.</p><p>I’m testing whether the same answer receives a consistent score and whether students can use the feedback to revise on their own.</p><div class="tags"><span>Interviews</span><span>AI feedback</span><span>Prototype</span></div></div></article>
 
-<article><small>PRJ / 07</small><div><h3>HBTI · Hospital Personas</h3><div class="role">Interactive quiz · Sole web developer</div><p>How would you respond to everyday situations in a hospital? I built this personality quiz, including a follow-up questionnaire, response storage and an exportable summary.</p><p>I developed the site as part of my work with a healthcare startup. The related project won second prize in the healthcare track of Pudong’s AI innovation training camp.</p><div class="tags"><span>Scenarios</span><span>Follow-up quiz</span><span>Summary export</span></div><a href="https://hbti.pages.dev/" target="_blank" rel="noopener noreferrer">Visit project →</a></div></article>
+<article data-exhibits="projects-4"><small>PRJ / 07</small><div><h3>HBTI · Hospital Personas</h3><div class="role">Interactive quiz · Sole web developer</div><p>How would you respond to everyday situations in a hospital? I built this personality quiz, including a follow-up questionnaire, response storage and an exportable summary.</p><p>I developed the site as part of my work with a healthcare startup. The related project won second prize in the healthcare track of Pudong’s AI innovation training camp.</p><div class="tags"><span>Scenarios</span><span>Follow-up quiz</span><span>Summary export</span></div><a href="https://hbti.pages.dev/" target="_blank" rel="noopener noreferrer">Visit project →</a></div></article>
 
-<article><small>PRJ / 08</small><div><h3>NBATI · Which NBA Player Are You?</h3><div class="role">Basketball quiz · Independent project</div><p>Do your teammates see your game the way you do? I turned my love of basketball into a 32-question quiz. Get your NBA player match and see if the people you play with agree.</p><div class="tags"><span>Basketball</span><span>32 questions</span><span>Live</span></div><a href="https://nbati.pages.dev/" target="_blank" rel="noopener noreferrer">Visit project →</a></div></article>
+<article data-exhibits="projects-5"><small>PRJ / 08</small><div><h3>NBATI · Which NBA Player Are You?</h3><div class="role">Basketball quiz · Independent project</div><p>Do your teammates see your game the way you do? I turned my love of basketball into a 32-question quiz. Get your NBA player match and see if the people you play with agree.</p><div class="tags"><span>Basketball</span><span>32 questions</span><span>Live</span></div><a href="https://nbati.pages.dev/" target="_blank" rel="noopener noreferrer">Visit project →</a></div></article>
 
-<article><small>PRJ / 09</small><div><h3>Exploring Liver Cancer Prediction</h3><div class="role">Shanghai Tomorrow’s Science Star competition</div><p>With guidance from a mentor at Ruijin Hospital, I explored applications of liver cancer prediction technology and entered Shanghai’s Tomorrow’s Science Star competition. This was one of my first encounters with computing in medicine.</p><div class="tags"><span>Medical computing</span><span>Prediction models</span></div></div></article>
+<article data-exhibits="projects-6"><small>PRJ / 09</small><div><h3>Exploring Liver Cancer Prediction</h3><div class="role">Shanghai Tomorrow’s Science Star competition</div><p>With guidance from a mentor at Ruijin Hospital, I explored applications of liver cancer prediction technology and entered Shanghai’s Tomorrow’s Science Star competition. This was one of my first encounters with computing in medicine.</p><div class="tags"><span>Medical computing</span><span>Prediction models</span></div></div></article>
 
-<article><small>PRJ / 10</small><div><h3>RoboCup SRC Challenge</h3><div class="role">Robot software · Team project</div><p>I wrote and debugged the robot’s software. Once the code ran, my teammates and I watched how the robot moved and traced unexpected behavior back to the program. We placed third in SJTU’s 2026 RoboCup SRC summer challenge.</p><div class="tags"><span>Programming</span><span>Debugging</span><span>Third place</span></div></div></article></div></section>
+<article data-exhibits="projects-7"><small>PRJ / 10</small><div><h3>RoboCup SRC Challenge</h3><div class="role">Robot software · Team project</div><p>I wrote and debugged the robot’s software. Once the code ran, my teammates and I watched how the robot moved and traced unexpected behavior back to the program. We placed third in SJTU’s 2026 RoboCup SRC summer challenge.</p><div class="tags"><span>Programming</span><span>Debugging</span><span>Third place</span></div></div></article></div></section>
 
 <section class="archive" id="research"><aside><small>CH.03   /   RESEARCH</small><h2>科研探索</h2></aside><div class="copy" lang="zh-CN">
 
-<article><small>LAB / 01</small><div><h3>MIRA · 如何公平地测试诊断助手？</h3><p>如果让 AI 模拟初诊，病历里却附着出院小结，模型很可能已经读到了答案。</p><p>在导师指导下，我研读 MIRA 相关论文、整理文献并做汇报。我最关注的是诊疗的时间顺序。医生在这个时点知道什么？哪些检查结果要到下一步才会出现？</p></div></article>
+<article><small>LAB / 01</small><div><h3>MIRA · 如何公平地测试诊断助手？</h3><p>如果让 AI 模拟初诊，病历里却附着出院小结，模型很可能已经读到了答案。</p><p>在导师指导下，我研读 MIRA 相关论文、整理文献并做汇报。我最关注的是诊疗的时间顺序。医生在这个时点知道什么？哪些检查结果要到下一步才会出现？</p></div><div class="study-art" aria-hidden="true"><svg viewBox="0 0 150 48"><use href="#pulse"/></svg></div></article>
 
 <article><small>LAB / 02</small><div><h3>医学影像 · 换一家医院，模型还准吗？</h3><p>学医学影像技术时，我开始关注不同医院的影像数据。假如训练和测试用的片子来自不同设备，模型的表现会怎样变化？我想弄清楚，怎样把这种差异反映在评估里。</p></div></article>
 
 <article><small>LAB / 03</small><div><h3>机器人 · 从程序到动作</h3><p>在 RoboCup SRC 调试程序时，我得把代码和机器人实际做出的动作对照起来看。现在我想进一步了解，机器人怎样根据传感器的反馈，及时修正下一步动作。</p></div></article>
 </div><div class="copy" lang="en" hidden>
 
-<article><small>LAB / 01</small><div><h3>MIRA · What makes a fair test?</h3><p>Ask an AI to simulate a first visit and give it the discharge summary, and it may already have the answer.</p><p>I read and present papers on MIRA with guidance from my mentor. I focus on the timeline of a visit. What could the clinician know at each step? Which test results would only be available later?</p></div></article>
+<article><small>LAB / 01</small><div><h3>MIRA · What makes a fair test?</h3><p>Ask an AI to simulate a first visit and give it the discharge summary, and it may already have the answer.</p><p>I read and present papers on MIRA with guidance from my mentor. I focus on the timeline of a visit. What could the clinician know at each step? Which test results would only be available later?</p></div><div class="study-art" aria-hidden="true"><svg viewBox="0 0 150 48"><use href="#pulse"/></svg></div></article>
 
 <article><small>LAB / 02</small><div><h3>Medical imaging · A different hospital</h3><p>Studying medical imaging got me curious about how models travel between hospitals. If the test images come from a different scanner, how does performance change? How should we measure that change?</p></div></article>
 
@@ -417,17 +488,17 @@
 
 <section class="archive" id="experience"><aside><small>CH.04   /   EXPERIENCE</small><h2>实习与创业</h2></aside><div class="copy" lang="zh-CN">
 
-<article><small>2026.11</small><div><h3>AI Builder School</h3><div class="role">超级交子孵化器 · 入选学员</div><p>在这里，我遇到了好多有趣又厉害的人。和大家一起聊想法，真的很开心。</p><figure class="album">
+<article class="feature"><small>2026.11</small><div><h3>AI Builder School</h3><div class="role">超级交子孵化器 · 入选学员</div><p>在这里，我遇到了好多有趣又厉害的人。和大家一起聊想法，真的很开心。</p></div><figure class="album">
   <a href="assets/images/AI-Builder-School-2026-11-09-01.jpg"><img loading="lazy" src="assets/images/AI-Builder-School-2026-11-09-01.jpg" alt="AI Builder School · 活动合影"></a>
-</figure></div></article>
+</figure></article>
 
 <article><small>EXP / 02</small><div><h3>心路探索（上海）有限公司</h3><div class="role">产品开发实习生</div><p>我参与了一款 AI 心理健康应用的功能开发，从梳理需求、编写代码，到测试和根据反馈修改功能。</p></div></article>
 
 <article><small>EXP / 03</small><div><h3>医疗健康初创企业</h3><div class="role">合伙人 · 技术团队成员</div><p>我和团队一起打磨 HBTI 等产品，独立完成了 HBTI 网站的开发，负责问卷交互和结果摘要导出。</p></div></article></div><div class="copy" lang="en" hidden>
 
-<article><small>2026.11</small><div><h3>AI Builder School</h3><div class="role">Super J Incubator · Selected participant</div><p>I met so many interesting, talented people here. I really enjoyed trading ideas with everyone.</p><figure class="album">
+<article class="feature"><small>2026.11</small><div><h3>AI Builder School</h3><div class="role">Super J Incubator · Selected participant</div><p>I met so many interesting, talented people here. I really enjoyed trading ideas with everyone.</p></div><figure class="album">
   <a href="assets/images/AI-Builder-School-2026-11-09-01.jpg"><img loading="lazy" src="assets/images/AI-Builder-School-2026-11-09-01.jpg" alt="AI Builder School · Group photo"></a>
-</figure></div></article>
+</figure></article>
 
 <article><small>EXP / 02</small><div><h3>Xinlu Exploration (Shanghai) Co., Ltd.</h3><div class="role">Product development intern</div><p>I helped develop a mental health app that uses AI, working through requirements, testing features and revising them based on feedback.</p></div></article>
 
@@ -435,40 +506,144 @@
 
 <section class="archive" id="blog"><aside><small>CH.05  /  ALGORITHM NOTES</small><h2>算法博客</h2></aside><div class="copy" lang="zh-CN">
 
-<article><small>GRAPH 01</small><div><h3>浅谈 Tarjan 算法</h3><p>沿着深度优先搜索树往回看，一个点最早能回到哪位祖先？从这个问题出发，梳理桥、割点和强连通分量的求法。</p><a href="https://blog.csdn.net/weixin_73113801/article/details/130911664" target="_blank" rel="noopener noreferrer">阅读这篇文章 →</a></div></article>
+<article><small>GRAPH 01</small><div><h3>浅谈 Tarjan 算法</h3><p>沿着深度优先搜索树往回看，一个点最早能回到哪位祖先？从这个问题出发，梳理桥、割点和强连通分量的求法。</p><a href="https://blog.csdn.net/weixin_73113801/article/details/130911664" target="_blank" rel="noopener noreferrer">阅读这篇文章 →</a></div><figure class="graph-plate bridges">
+  <svg viewBox="0 0 630 252" aria-hidden="true" focusable="false">
+    <g class="edges">
+      <path d="M45 100 137 34 226 126 160 218 48 190Z M45 100 124 127 137 34 M226 126 124 127 160 218 M124 127 48 190"/>
+      <path d="M404 126 470 34 582 62 585 152 493 218Z M404 126 506 125 470 34 M582 62 506 125 585 152 M506 125 493 218"/>
+      <path class="signal" d="M226 126H404" stroke-width="9"/>
+    </g>
+    <g fill="currentColor">
+      <circle cx="45" cy="100" r="14"/><circle cx="137" cy="34" r="14"/><circle cx="160" cy="218" r="14"/>
+      <circle cx="48" cy="190" r="14"/><circle cx="124" cy="127" r="14"/>
+      <circle cx="470" cy="34" r="14"/><circle cx="582" cy="62" r="14"/><circle cx="585" cy="152" r="14"/>
+      <circle cx="493" cy="218" r="14"/><circle cx="506" cy="125" r="14"/>
+    </g>
+    <g class="highlight">
+      <circle cx="226" cy="126" r="25"/><circle cx="404" cy="126" r="25"/>
+    </g>
+    <g class="letters">
+      <text x="226" y="135">u</text><text x="404" y="135">v</text>
+    </g>
+    <g class="highlight">
+      <text class="zh" x="315" y="102">桥</text>
+      <text class="en" x="315" y="102">Bridge</text>
+    </g>
+  </svg>
+  <figcaption><span class="zh">移除桥 uv，图就分成两个连通分量。</span><span class="en">Removing bridge uv splits the graph into two connected components.</span></figcaption>
+</figure></article>
 
-<article><small>GRAPH 02</small><div><h3>网络流学习笔记</h3><p>每条边都有容量上限，从源点到汇点最多能送出多少流量？这篇笔记从这个问题讲起。</p><a href="https://blog.csdn.net/weixin_73113801/article/details/131732305" target="_blank" rel="noopener noreferrer">阅读这篇文章 →</a></div></article><p>更多图论笔记和竞赛题解收录在我的 CSDN 博客。</p><a href="https://blog.csdn.net/weixin_73113801" target="_blank" rel="noopener noreferrer">访问我的博客 →</a></div><div class="copy" lang="en" hidden>
+<article><small>GRAPH 02</small><div><h3>网络流学习笔记</h3><p>每条边都有容量上限，从源点到汇点最多能送出多少流量？这篇笔记从这个问题讲起。</p><a href="https://blog.csdn.net/weixin_73113801/article/details/131732305" target="_blank" rel="noopener noreferrer">阅读这篇文章 →</a></div><figure class="graph-plate flows">
+  <svg viewBox="0 0 630 252" aria-hidden="true" focusable="false">
+    <g class="edges">
+      <path class="signal" stroke-width="5" d="M48 126 210 58 M48 126 210 194"/>
+      <path d="M224 52H392 M224 200H392 M224 52 395 191 M406 52 550 113 M406 200 550 139"/>
+    </g>
+    <g class="highlight">
+      <path d="M210 58 196 75 188 56Z M210 194 188 196 196 177Z"/>
+    </g>
+    <g fill="currentColor">
+      <path d="M392 52 373 43V61Z M392 200 373 191V209Z M395 191 374 186 386 172Z M550 113 529 114 536 97Z M550 139 536 155 529 138Z"/>
+      <circle cx="48" cy="126" r="26"/><circle cx="582" cy="126" r="26"/>
+      <circle cx="224" cy="52" r="12"/><circle cx="224" cy="200" r="12"/>
+      <circle cx="406" cy="52" r="12"/><circle cx="406" cy="200" r="12"/>
+    </g>
+    <g class="letters">
+      <text x="48" y="135">s</text><text x="582" y="135">t</text>
+    </g>
+    <g class="highlight">
+      <text x="116" y="70">5/5</text><text x="116" y="201">3/3</text>
+    </g>
+    <g fill="currentColor">
+      <text x="315" y="36">4/6</text><text x="315" y="237">3/4</text>
+      <text x="362" y="122">1/2</text><text x="514" y="70">4/4</text><text x="514" y="201">4/5</text>
+    </g>
+  </svg>
+  <figcaption><span class="zh">流量 / 容量</span><span class="en">Flow / capacity</span><b class="zh">最大流 = 5 + 3 = 8</b><b class="en">Max flow = 5 + 3 = 8</b></figcaption>
+</figure></article><p>更多图论笔记和竞赛题解收录在我的 CSDN 博客。</p><a href="https://blog.csdn.net/weixin_73113801" target="_blank" rel="noopener noreferrer">访问我的博客 →</a></div><div class="copy" lang="en" hidden>
 
-<article><small>GRAPH 01</small><div><h3>A Closer Look at Tarjan’s Algorithm</h3><p>How far up a depth-first search tree can you reach? I use that question to explain bridges, articulation points and strongly connected components.</p><a href="https://blog.csdn.net/weixin_73113801/article/details/130911664" target="_blank" rel="noopener noreferrer">Read in Chinese →</a></div></article>
+<article><small>GRAPH 01</small><div><h3>A Closer Look at Tarjan’s Algorithm</h3><p>How far up a depth-first search tree can you reach? I use that question to explain bridges, articulation points and strongly connected components.</p><a href="https://blog.csdn.net/weixin_73113801/article/details/130911664" target="_blank" rel="noopener noreferrer">Read in Chinese →</a></div><figure class="graph-plate bridges">
+  <svg viewBox="0 0 630 252" aria-hidden="true" focusable="false">
+    <g class="edges">
+      <path d="M45 100 137 34 226 126 160 218 48 190Z M45 100 124 127 137 34 M226 126 124 127 160 218 M124 127 48 190"/>
+      <path d="M404 126 470 34 582 62 585 152 493 218Z M404 126 506 125 470 34 M582 62 506 125 585 152 M506 125 493 218"/>
+      <path class="signal" d="M226 126H404" stroke-width="9"/>
+    </g>
+    <g fill="currentColor">
+      <circle cx="45" cy="100" r="14"/><circle cx="137" cy="34" r="14"/><circle cx="160" cy="218" r="14"/>
+      <circle cx="48" cy="190" r="14"/><circle cx="124" cy="127" r="14"/>
+      <circle cx="470" cy="34" r="14"/><circle cx="582" cy="62" r="14"/><circle cx="585" cy="152" r="14"/>
+      <circle cx="493" cy="218" r="14"/><circle cx="506" cy="125" r="14"/>
+    </g>
+    <g class="highlight">
+      <circle cx="226" cy="126" r="25"/><circle cx="404" cy="126" r="25"/>
+    </g>
+    <g class="letters">
+      <text x="226" y="135">u</text><text x="404" y="135">v</text>
+    </g>
+    <g class="highlight">
+      <text class="zh" x="315" y="102">桥</text>
+      <text class="en" x="315" y="102">Bridge</text>
+    </g>
+  </svg>
+  <figcaption><span class="zh">移除桥 uv，图就分成两个连通分量。</span><span class="en">Removing bridge uv splits the graph into two connected components.</span></figcaption>
+</figure></article>
 
-<article><small>GRAPH 02</small><div><h3>Network Flow Notes</h3><p>Each edge can carry only so much. How much flow can the whole network send from source to sink?</p><a href="https://blog.csdn.net/weixin_73113801/article/details/131732305" target="_blank" rel="noopener noreferrer">Read in Chinese →</a></div></article><p>I publish my algorithm notes and contest write-ups in Chinese on CSDN.</p><a href="https://blog.csdn.net/weixin_73113801" target="_blank" rel="noopener noreferrer">Explore my blog →</a></div></section>
+<article><small>GRAPH 02</small><div><h3>Network Flow Notes</h3><p>Each edge can carry only so much. How much flow can the whole network send from source to sink?</p><a href="https://blog.csdn.net/weixin_73113801/article/details/131732305" target="_blank" rel="noopener noreferrer">Read in Chinese →</a></div><figure class="graph-plate flows">
+  <svg viewBox="0 0 630 252" aria-hidden="true" focusable="false">
+    <g class="edges">
+      <path class="signal" stroke-width="5" d="M48 126 210 58 M48 126 210 194"/>
+      <path d="M224 52H392 M224 200H392 M224 52 395 191 M406 52 550 113 M406 200 550 139"/>
+    </g>
+    <g class="highlight">
+      <path d="M210 58 196 75 188 56Z M210 194 188 196 196 177Z"/>
+    </g>
+    <g fill="currentColor">
+      <path d="M392 52 373 43V61Z M392 200 373 191V209Z M395 191 374 186 386 172Z M550 113 529 114 536 97Z M550 139 536 155 529 138Z"/>
+      <circle cx="48" cy="126" r="26"/><circle cx="582" cy="126" r="26"/>
+      <circle cx="224" cy="52" r="12"/><circle cx="224" cy="200" r="12"/>
+      <circle cx="406" cy="52" r="12"/><circle cx="406" cy="200" r="12"/>
+    </g>
+    <g class="letters">
+      <text x="48" y="135">s</text><text x="582" y="135">t</text>
+    </g>
+    <g class="highlight">
+      <text x="116" y="70">5/5</text><text x="116" y="201">3/3</text>
+    </g>
+    <g fill="currentColor">
+      <text x="315" y="36">4/6</text><text x="315" y="237">3/4</text>
+      <text x="362" y="122">1/2</text><text x="514" y="70">4/4</text><text x="514" y="201">4/5</text>
+    </g>
+  </svg>
+  <figcaption><span class="zh">流量 / 容量</span><span class="en">Flow / capacity</span><b class="zh">最大流 = 5 + 3 = 8</b><b class="en">Max flow = 5 + 3 = 8</b></figcaption>
+</figure></article><p>I publish my algorithm notes and contest write-ups in Chinese on CSDN.</p><a href="https://blog.csdn.net/weixin_73113801" target="_blank" rel="noopener noreferrer">Explore my blog →</a></div></section>
 
 <section class="archive" id="life"><aside><small>CH.06   /   LIFE</small><h2>生活随笔</h2></aside><div class="copy" lang="zh-CN">
 
-<article><small>01</small><div><h3>球场见</h3><p>我打篮球、羽毛球和网球，也跑步。最近又开始玩飞盘。如果你也在交大，欢迎约一场。</p><figure class="album">
+<article><small>01</small><div><h3>球场见</h3><p>我打篮球、羽毛球和网球，也跑步。最近又开始玩飞盘。如果你也在交大，欢迎约一场。</p></div><figure class="album">
   <a href="assets/images/Life-Basketball.webp" class="uncropped"><img src="assets/images/Life-Basketball.webp" loading="lazy" alt="篮球 · 球场上的 23 号" width="749" height="617"></a>
-</figure></div></article>
+</figure></article>
 
 <article><small>02</small><div><h3>听听另一边怎么说</h3><p>我在医学院时短暂参加过辩论队。我喜欢和观点不同的人聊天，尤其想知道，我们是从哪一步开始想得不一样的。</p></div></article>
 
 <article><small>03</small><div><h3>带着相机去旅行</h3><p>旅行时，我喜欢用照片记下第一次见到的风景。回头再看，常常会注意到拍照时没留意的细节。</p></div></article>
 
-<article><small>04</small><div><h3>鼓槌和画笔</h3><p>听到喜欢的音乐，我会想试试那段鼓点怎么打。想慢下来时，我也喜欢画画。</p><figure class="album">
+<article><small>04</small><div><h3>鼓槌和画笔</h3><p>听到喜欢的音乐，我会想试试那段鼓点怎么打。想慢下来时，我也喜欢画画。</p></div><figure class="album">
   <a href="assets/images/Life-Drums.webp" class="uncropped"><img src="assets/images/Life-Drums.webp" loading="lazy" alt="架子鼓 · 练习时光" width="2048" height="1152"></a>
-</figure></div></article>
+</figure></article>
 </div><div class="copy" lang="en" hidden>
 
-<article><small>01</small><div><h3>See you on the court</h3><p>I play basketball, badminton and tennis. I also run and recently took up Frisbee. If you’re at SJTU, I’m always up for a game.</p><figure class="album">
+<article><small>01</small><div><h3>See you on the court</h3><p>I play basketball, badminton and tennis. I also run and recently took up Frisbee. If you’re at SJTU, I’m always up for a game.</p></div><figure class="album">
   <a href="assets/images/Life-Basketball.webp" class="uncropped"><img src="assets/images/Life-Basketball.webp" loading="lazy" alt="Basketball · Number 23 on the court" width="749" height="617"></a>
-</figure></div></article>
+</figure></article>
 
 <article><small>02</small><div><h3>The other side of an argument</h3><p>I briefly joined the debate team at the School of Medicine. When someone disagrees with me, I like finding the point where we started thinking differently.</p></div></article>
 
 <article><small>03</small><div><h3>Travels with a camera</h3><p>I like taking pictures of places I’m seeing for the first time. Looking back at a photo, I often notice details I missed when I took it.</p></div></article>
 
-<article><small>04</small><div><h3>Drumsticks and pencils</h3><p>When a beat catches my ear, I want to try it on the drums. When I feel like slowing down, I draw.</p><figure class="album">
+<article><small>04</small><div><h3>Drumsticks and pencils</h3><p>When a beat catches my ear, I want to try it on the drums. When I feel like slowing down, I draw.</p></div><figure class="album">
   <a href="assets/images/Life-Drums.webp" class="uncropped"><img src="assets/images/Life-Drums.webp" loading="lazy" alt="Drums · Practice session" width="2048" height="1152"></a>
-</figure></div></article>
+</figure></article>
 </div></section>
 
 <section class="archive" id="about"><aside><small>CH.07   /   ABOUT</small><h2>关于我</h2></aside><div class="copy" lang="zh-CN">
@@ -491,18 +666,18 @@
 
 <section class="archive" id="contact"><aside><small>DIRECT / CONTACT</small><h2>联系我</h2></aside><div class="copy" lang="zh-CN">
 
-<article><small>EMAIL</small><div><h3>给王籽阳写信</h3><p>欢迎聊聊算法、机器人和校园产品。用过「交我吃」的话，我也很想听听你上一次是怎么选午饭的。</p><a href="mailto:wllw07@sjtu.edu.cn" rel="noopener noreferrer">wllw07@sjtu.edu.cn →</a><button class="copy-email">复制邮箱</button></div></article>
+<article data-exhibits="contact-0"><small>EMAIL</small><div><h3>给王籽阳写信</h3><p>欢迎聊聊算法、机器人和校园产品。用过「交我吃」的话，我也很想听听你上一次是怎么选午饭的。</p><div class="address"><a href="mailto:wllw07@sjtu.edu.cn" rel="noopener noreferrer">wllw07@sjtu.edu.cn →</a><button class="copy-email">复制邮箱</button></div></div></article>
 
-<article><small>WECHAT</small><div><h3>微信</h3><p><span class="wechat-id">WWLLW_</span></p><button class="copy-wechat" data-copy-text="WWLLW_">复制微信号</button></div></article>
+<article><small>WECHAT</small><div><h3>微信</h3><div class="address"><p><span class="wechat-id">WWLLW_</span></p><button class="copy-wechat" data-copy-text="WWLLW_">复制微信号</button></div></div></article>
 
-<article><small>ONLINE</small><div><h3>在其他平台找到我</h3><a href="https://github.com/xiaoxiaowilliamwang" target="_blank" rel="noopener noreferrer">GitHub →</a><a href="https://blog.csdn.net/weixin_73113801" target="_blank" rel="noopener noreferrer">CSDN →</a><a href="https://www.xiaohongshu.com/user/profile/6634f4f100000000030309d6" target="_blank" rel="noopener noreferrer">小红书 →</a><a href="https://space.bilibili.com/480509015" target="_blank" rel="noopener noreferrer">B 站 →</a></div></article></div><div class="copy" lang="en" hidden>
+<article data-exhibits="contact-1 contact-2"><small>ONLINE</small><div><h3>在其他平台找到我</h3><div class="networks"><a href="https://github.com/xiaoxiaowilliamwang" target="_blank" rel="noopener noreferrer"><span>GitHub</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://blog.csdn.net/weixin_73113801" target="_blank" rel="noopener noreferrer"><span>CSDN</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://www.xiaohongshu.com/user/profile/6634f4f100000000030309d6" target="_blank" rel="noopener noreferrer"><span>小红书</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://space.bilibili.com/480509015" target="_blank" rel="noopener noreferrer"><span>B 站</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></div></div></article></div><div class="copy" lang="en" hidden>
 
-<article><small>EMAIL</small><div><h3>Write to William</h3><p>I’d love to hear from you about algorithms, robotics or campus projects. If you’ve tried FBTI, tell me how you picked your last lunch.</p><a href="mailto:wllw07@sjtu.edu.cn" rel="noopener noreferrer">wllw07@sjtu.edu.cn →</a><button class="copy-email">Copy email</button></div></article>
+<article data-exhibits="contact-0"><small>EMAIL</small><div><h3>Write to William</h3><p>I’d love to hear from you about algorithms, robotics or campus projects. If you’ve tried FBTI, tell me how you picked your last lunch.</p><div class="address"><a href="mailto:wllw07@sjtu.edu.cn" rel="noopener noreferrer">wllw07@sjtu.edu.cn →</a><button class="copy-email">Copy email</button></div></div></article>
 
-<article><small>WECHAT</small><div><h3>WeChat</h3><p><span class="wechat-id">WWLLW_</span></p><button class="copy-wechat" data-copy-text="WWLLW_">Copy WeChat ID</button></div></article>
+<article><small>WECHAT</small><div><h3>WeChat</h3><div class="address"><p><span class="wechat-id">WWLLW_</span></p><button class="copy-wechat" data-copy-text="WWLLW_">Copy WeChat ID</button></div></div></article>
 
-<article><small>ONLINE</small><div><h3>Other platforms</h3><a href="https://github.com/xiaoxiaowilliamwang" target="_blank" rel="noopener noreferrer">GitHub →</a><a href="https://blog.csdn.net/weixin_73113801" target="_blank" rel="noopener noreferrer">CSDN →</a><a href="https://www.xiaohongshu.com/user/profile/6634f4f100000000030309d6" target="_blank" rel="noopener noreferrer">Xiaohongshu →</a><a href="https://space.bilibili.com/480509015" target="_blank" rel="noopener noreferrer">Bilibili →</a></div></article></div></section>
-    <button id="end"><span data-en="Back to the front page">回到头版</span> ↑</button>
+<article data-exhibits="contact-1 contact-2"><small>ONLINE</small><div><h3>Other platforms</h3><div class="networks"><a href="https://github.com/xiaoxiaowilliamwang" target="_blank" rel="noopener noreferrer"><span>GitHub</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://blog.csdn.net/weixin_73113801" target="_blank" rel="noopener noreferrer"><span>CSDN</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://www.xiaohongshu.com/user/profile/6634f4f100000000030309d6" target="_blank" rel="noopener noreferrer"><span>Xiaohongshu</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://space.bilibili.com/480509015" target="_blank" rel="noopener noreferrer"><span>Bilibili</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></div></div></article></div></section>
+    <div class="turn-page"><button id="end"><span data-en="Back to the front page">回到头版</span> ↑</button><button id="next-section"></button></div>
    </div>
   </div>
  </div>
@@ -514,9 +689,9 @@
 </dialog>
 
 <script src="moments.js"></script>
-<script src="paper.js?v=contacts1"></script>
+<script src="paper.js?v=folio1"></script>
 <script src="gallery.js?v=2"></script>
-<script src="star-mail/supplement.js?v=2"></script>
+<script src="star-mail/supplement.js?v=folio1"></script>
 </body><!--
 Copyright (c) 2018, Fredrick R. Brennan (<copypaste@kittens.ph>),
 
