@@ -139,7 +139,11 @@ function art(i){
  const art=$('#art');art.textContent='';
  if(i===0){showAwards(art);return}
  if(i===6){art.appendChild($('.photo img').cloneNode(true));return}
- art.innerHTML='<svg aria-hidden="true"><use href="#'+['','bowl','pulse','case','graph','ball','','earth'][i]+'"></use></svg>';
+ const illustration=new Image();
+ illustration.className='spot';
+ illustration.alt='';
+ illustration.src='assets/illustrations/'+keys[i]+'.webp';
+ art.append(illustration);
 }
 function clean(){
  if(active){

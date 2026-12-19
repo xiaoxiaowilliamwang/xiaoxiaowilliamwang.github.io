@@ -81,7 +81,7 @@ strong{font-weight:700}
 .cutline{display:flex;font-size:calc(2.51 * var(--unit));font-weight:700;font-style:italic;letter-spacing:-.032em;line-height:1.1;margin:calc(.63 * var(--unit)) 0 calc(.26 * var(--unit))}
 .cutline small{font:700 max(10px,calc(.795 * var(--unit))) var(--sans);letter-spacing:.09em;text-transform:uppercase}
 .portrait .lede{font-size:max(15px,calc(1.218 * var(--unit)));line-height:1.16}
-.bowl{flex:1;min-height:0;width:100%;margin:calc(.55 * var(--unit)) 0 calc(.84 * var(--unit))}
+.bowl{display:block;object-fit:contain;flex:1;min-height:0;width:100%;margin:calc(.55 * var(--unit)) 0 calc(.84 * var(--unit))}
 .project strong{font-size:calc(2.48 * var(--unit));font-style:italic;text-align:center}
 .project .lede{margin-top:calc(.52 * var(--unit))}
 .research strong{font-size:calc(2.29 * var(--unit));line-height:1.015}
@@ -124,9 +124,9 @@ footer{border-top:3px double;padding:calc(.61 * var(--unit)) 0 calc(.77 * var(--
 html[lang=en] #title{font-size:min(5.1vw,96px);overflow-wrap:anywhere}
 html[lang=zh-CN] [data-page=experience] #title{font-size:min(5.2vw,102px)}
 #art{margin-top:5vh}
-#art>svg{width:66%;height:min(17vw,31vh);margin:0 auto}
 #art .red-ink{font:italic 700 min(6.2vw,121px)/1.02 var(--serif);letter-spacing:-.06em;color:var(--red);border-top:1px solid var(--ink);border-bottom:4px double var(--ink);padding:.23em 0 .36em;display:block}
 #art img{display:block;object-fit:cover;object-position:center 17%;width:100%;height:auto;max-height:47vh}
+#art .spot{object-fit:contain;object-position:center;aspect-ratio:3/2;max-height:34vh;margin:auto}
 .records{border-left:var(--rule);padding:0 1.4vw 0 3.2vw}
 .copy{font-size:clamp(16px,1.24vw,22px);line-height:1.85;overflow-wrap:anywhere}
 .copy article{display:grid;grid-template-columns:19% 1fr;align-items:baseline;padding:1.12em 0 1.29em;border-bottom:1px solid #a19c90}
@@ -157,14 +157,13 @@ html[lang=zh-CN] [data-page=experience] #title{font-size:min(5.2vw,102px)}
 }
 @media(max-width:900px){ .rail{min-height:66px}
  .spread{display:block;width:90%;padding-top:24px}
- .folio{position:static;display:flex;align-items:center;justify-content:space-between;border-bottom:3px double;padding:0 0 20px;margin-bottom:24px}
+ .folio{position:static;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;border-bottom:3px double;padding:0 0 20px;margin-bottom:24px}
  #title,html[lang=en] #title,html[lang=zh-CN] [data-page=experience] #title{font-size:6.9vw;margin:0}
  .slug{order:1;gap:0;display:flex;flex-direction:column;align-items:end;border:0;font-size:13px;padding:0}
  #cat{margin-top:6px;font-size:clamp(10px,2.55vw,13px);white-space:nowrap}
- #art{display:none}
- [data-page=about] .folio{flex-wrap:wrap}
- [data-page=about] #art{display:block;order:2;width:100%;margin-top:20px}
- #art img{max-height:47vh}
+ #art{order:2;width:100%;margin-top:12px}
+ [data-page=about] #art{margin-top:20px}
+ #art .spot{width:min(64vw,300px);max-height:19svh}
  .records{border:none;padding:0}
  .copy iframe{height:39vw}
 }
@@ -281,7 +280,7 @@ html[lang=zh-CN] .copy h3{line-height:1.3}
  .cutline{flex-direction:column;align-items:flex-start;font-size:3.8vw;margin:.95vw 0 .6vw}
  .cutline small{order:-1;margin:0 0 .5vw;font-size:1.5vw}
  .project strong{font-size:3.72vw}
- .project .bowl{height:12vw;flex:none}
+ .project .bowl{height:16vw;flex:none}
  .research strong{font-size:4.12vw}
  .research .lede{font-size:2.45vw}
  html[lang=zh-CN] .lede,html[lang=zh-CN] .extra{font-size:1.86vw}
@@ -325,7 +324,7 @@ html[lang=zh-CN] .copy h3{line-height:1.3}
  .cutline{font-size:4.94vw;line-height:.98;margin:1.55vw 0 0;letter-spacing:-.04em}
  .cutline small{font-size:2.45vw;margin-bottom:1vw}
  .portrait .lede{display:none}
- .project .bowl{margin:1.2vw 0 1.46vw;height:14.4vw}
+ .project .bowl{margin:1.2vw 0 1.46vw;height:20vw}
  .project strong{font-size:4.86vw}
  .lede,.research .lede{font-size:max(12.5px,3.33vw)}
  .project .lede{margin-top:1.42vw}
@@ -503,7 +502,9 @@ html[lang=zh-CN] .copy h3{line-height:1.3}
 }
 
 .photo img,#art img{filter:grayscale(1);mix-blend-mode:multiply}
-#art{background:var(--paper)}
+/* Let the paper show through the white margins of the ink drawings. */
+#art .spot,.bowl{filter:grayscale(1) contrast(1.06);mix-blend-mode:multiply}
+#art,.project{background:var(--paper)}
 #projects .copy .pitch{display:inline-flex;align-items:center;background:var(--ink);color:var(--paper);text-decoration:none;min-height:44px;padding:.5em 1em;margin:0 0 .25em;gap:1em}
 #projects .pitch span+span{padding-left:.8em}
 #projects .copy .pitch:hover{background:var(--red)}
