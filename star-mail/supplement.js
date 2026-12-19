@@ -4,20 +4,7 @@
  window.ensureStarMail=()=>pending ||= new Promise((resolve,reject)=>{
    const script=document.createElement('script');
    script.src='star-mail/game.js?v=2';
-   script.onload=()=>{
-     if(typeof window.runCosmos!=='function'){
-       pending=null;script.remove();reject(new Error('3D startup failed'));return;
-     }
-     // Bind exhibits by stable ids so new stories don't change their destinations.
-     for(const key of ['projects','contact']){
-       const stories=Array.from(document.querySelectorAll('#'+key+' .copy[lang="en"] article'));
-       for(const exhibit of window.artifacts?.[key]||[]){
-         const index=stories.findIndex(item=>item.dataset.exhibits?.split(' ').includes(exhibit.id));
-         if(index>=0)exhibit.articleIndex=index;
-       }
-     }
-     resolve();
-   };
+   script.onload=()=>typeof window.runCosmos==='function'?resolve():(pending=null,script.remove(),reject(new Error('3D startup failed')));
    script.onerror=()=>{pending=null;script.remove();reject(new Error('3D engine unavailable'))};
    document.head.append(script);
  });
