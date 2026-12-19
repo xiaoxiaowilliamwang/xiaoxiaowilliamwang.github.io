@@ -109,3 +109,7 @@
  .award-menu button{min-height:44px;align-items:center}
  .award-menu nav{border-bottom:0}
 }
+
+/* Project screenshots use a wider, uncropped landscape spread. */
+#projects .copy .game-preview{width:100%;max-width:640px}
+#projects .copy .game-preview a{aspect-ratio:16/9}

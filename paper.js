@@ -278,17 +278,19 @@ function video(btn,show){
  }
 }
 $$('.demo').forEach(btn=>btn.onclick=()=>video(btn,!btn.parentNode.querySelector('iframe')));
-$$('.copy-email').forEach(btn=>{
+$$('.copy-email,.copy-wechat').forEach(btn=>{
+ const wechat=btn.classList.contains('copy-wechat');
+ const value=btn.dataset.copyText||'wllw07@sjtu.edu.cn';
  const orig=btn.textContent;let delay;
  btn.setAttribute('aria-live','polite');
  btn.onclick=async()=>{
-  try{await navigator.clipboard.writeText('wllw07@sjtu.edu.cn');btn.textContent=english?'Copied':'已复制'}
+  try{await navigator.clipboard.writeText(value);btn.textContent=english?'Copied':'已复制'}
   catch(e){
-   const a=btn.parentNode.querySelector('[href^="mailto"]'),range=document.createRange();
-   range.setStart(a.firstChild,0);range.setEnd(a.firstChild,'wllw07@sjtu.edu.cn'.length);
+   const a=btn.parentNode.querySelector(wechat?'.wechat-id':'[href^="mailto"]'),range=document.createRange();
+   range.setStart(a.firstChild,0);range.setEnd(a.firstChild,value.length);
    const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
    let copied=false;try{copied=document.execCommand('copy')}catch(e){}
-   btn.textContent=copied?(english?'Copied':'已复制'):(english?'Email selected':'已选中邮箱，请复制')
+   btn.textContent=copied?(english?'Copied':'已复制'):(wechat?(english?'WeChat ID selected':'已选中微信号，请复制'):(english?'Email selected':'已选中邮箱，请复制'))
   }
   clearTimeout(delay);delay=setTimeout(()=>btn.textContent=orig,2000)
  }
