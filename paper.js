@@ -278,21 +278,35 @@ function video(btn,show){
  }
 }
 $$('.demo').forEach(btn=>btn.onclick=()=>video(btn,!btn.parentNode.querySelector('iframe')));
-$$('.copy-email,.copy-wechat').forEach(btn=>{
- const wechat=btn.classList.contains('copy-wechat');
- const value=btn.dataset.copyText||'wllw07@sjtu.edu.cn';
- const orig=btn.textContent;let delay;
- btn.setAttribute('aria-live','polite');
+const copyStatus=$('#contact .copy-status');
+let copyDelay;
+reader.addEventListener('close',()=>{
+ clearTimeout(copyDelay);
+ copyStatus.textContent='';
+ const selection=window.getSelection();
+ if($('#contact').contains(selection.anchorNode))selection.removeAllRanges();
+});
+$$('#contact [data-copy]').forEach(btn=>{
  btn.onclick=async()=>{
-  try{await navigator.clipboard.writeText(value);btn.textContent=english?'Copied':'已复制'}
-  catch(e){
-   const a=btn.parentNode.querySelector(wechat?'.wechat-id':'[href^="mailto"]'),range=document.createRange();
-   range.setStart(a.firstChild,0);range.setEnd(a.firstChild,value.length);
-   const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
-   let copied=false;try{copied=document.execCommand('copy')}catch(e){}
-   btn.textContent=copied?(english?'Copied':'已复制'):(wechat?(english?'WeChat ID selected':'已选中微信号，请复制'):(english?'Email selected':'已选中邮箱，请复制'))
+  const target=document.getElementById(btn.dataset.copy);
+  const value=target.textContent;
+  let copied=false;
+  try{
+   await navigator.clipboard.writeText(value);
+   copied=true;
+  }catch(e){
+   const range=document.createRange(),selection=window.getSelection();
+   range.selectNodeContents(target);
+   selection.removeAllRanges();
+   selection.addRange(range);
+   try{copied=document.execCommand('copy')}catch(e){}
+   if(copied)selection.removeAllRanges();
   }
-  clearTimeout(delay);delay=setTimeout(()=>btn.textContent=orig,2000)
+  clearTimeout(copyDelay);
+  copyStatus.textContent=copied
+   ? (english?'Copied: ':'已复制：')+value
+   : (english?'Text selected. Copy it manually.':'已选中文本，请手动复制。');
+  copyDelay=setTimeout(()=>copyStatus.textContent='',2200);
  }
 });
 if('scrollRestoration' in history)history.scrollRestoration='manual';

@@ -568,3 +568,55 @@ html[lang=zh-CN] .copy h3{line-height:1.3}
 }
 #front:focus{outline:none}
 @media(prefers-reduced-motion:reduce){.box,.box strong,.cutline>span{transition:none}}
+
+/* Contact */
+#contact .copy p{text-wrap:balance}
+.contact-links{
+ display:grid;grid-template-columns:repeat(6,minmax(0,1fr));row-gap:24px;
+ margin:clamp(32px,4vw,68px) auto;
+ font:400 clamp(14px,1.3vw,22px)/1.35 var(--sans)
+}
+.contact-links>*{
+ display:flex;flex-direction:column;align-items:center;gap:.8em;
+ text-decoration:none;color:#56647e;text-align:center
+}
+.contact-icon{
+ width:clamp(56px,6.1vw,104px);aspect-ratio:1;border-radius:50%;
+ display:grid;place-items:center;fill:currentColor;color:white;
+ transition:transform .18s ease
+}
+.contact-icon svg{width:49%;height:49%}
+.contact-icon.email{background:white;color:#207de5;box-shadow:inset 0 0 0 1.5px #dde3ee}
+.contact-icon.wechat{background:#07c160}
+.contact-icon.github{background:#24292f}
+.contact-icon.github svg{width:55%;height:55%}
+.contact-icon.csdn{background:#fc5531}
+.contact-icon.xiaohongshu{background:#ff2442}
+.contact-icon.csdn svg,.contact-icon.xiaohongshu svg{width:71%;height:71%}
+.contact-icon.bilibili{background:#f46184}
+.contact-links>:is(:hover,:focus-visible){color:var(--ink)}
+.contact-links>:is(:hover,:focus-visible) .contact-icon{transform:translateY(-3px)}
+.contact-links>:active .contact-icon{transform:scale(.96)}
+.contact-details{
+ display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;
+ gap:0 1.5em;border-block:1px solid #a19c90;padding:.7em 0;
+ font:700 clamp(18px,1.38vw,24px)/1.4 var(--serif)
+}
+.contact-details>div,.contact-details button{display:flex;align-items:center}
+.contact-details>div{gap:.8em}
+.contact-details a{color:inherit;text-decoration:none}
+.contact-details button{min-height:44px;gap:.35em;font:400 clamp(13px,.98vw,16px)/1.3 var(--sans);color:var(--gray)}
+.contact-details svg{width:1.1em;height:1.1em}
+.contact-details :is(a,button):hover{color:var(--red)}
+.copy-status{
+ position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+ width:max-content;max-width:90%;pointer-events:none;font:400 14px/1.4 var(--sans);
+ background:var(--ink);color:var(--paper)
+}
+.copy-status:not(:empty){padding:.75em 1.2em}
+@media(max-width:700px){
+ .contact-links{grid-template-columns:repeat(3,minmax(0,1fr));font-size:clamp(13px,3.6vw,16px)}
+ .contact-icon{width:clamp(52px,15vw,72px)}
+ .contact-details{display:block;padding-block:.35em}
+ .contact-details>div{justify-content:space-between;gap:.25em}
+}
