@@ -522,23 +522,23 @@ html[lang=zh-CN] .copy h3{line-height:1.3}
 .deckLine button:disabled{color:#aaa;cursor:default}
 .deckLine select{padding:.33em;border:1px solid #777;background:var(--paper);font:600 15px var(--sans);color:var(--ink);width:min(360px,64vw);min-height:36px}
 #slideCaption{text-align:center;font-size:18px;line-height:1.35;padding:0 3% 13px}
-.movie .cinema{width:100%;display:block;padding:0;position:relative;background:#161716;overflow:hidden;text-decoration:none;color:#faf7ef;margin:.68em 0 .12em}
-.movie .cinema svg{width:100%;height:auto;display:block}
+.movie .cinema{width:100%;display:block;padding:0;position:relative;background:var(--paper);border-block:1px solid var(--ink);overflow:hidden;text-decoration:none;color:var(--ink);margin:.68em 0 .12em}
+.movie .cinema img{width:100%;aspect-ratio:3/1;object-fit:contain;display:block;mix-blend-mode:multiply;margin:10px 0 42px}
 #projects .movie>div{min-width:0}
 #projects .movie .role,#projects .dining .role{font-style:normal}
-.movie .cinema span,.movie .cinema time{position:absolute;left:4%;bottom:9%;font:400 clamp(14px,1.15vw,21px) var(--sans);color:#fff}
-.movie .cinema span{background:var(--paper);color:var(--ink);padding:.56em .78em;font-weight:700}
-.movie .cinema:hover span{background:#fff;text-decoration:underline}
-.movie .cinema time{right:4%;left:auto;letter-spacing:.07em}
+.movie .cinema span,.movie .cinema time{position:absolute;left:0;bottom:7px;font:400 clamp(14px,1.15vw,21px) var(--sans);color:var(--ink)}
+.movie .cinema span{background:var(--ink);color:var(--paper);padding:.56em .78em;font-weight:700}
+.movie .cinema:hover span{background:var(--red);text-decoration:underline}
+.movie .cinema time{right:0;bottom:14px;left:auto;letter-spacing:.07em}
 .movie .screening iframe{width:100%;height:auto;aspect-ratio:16/9;min-height:180px}
-#art .saturn{height:auto;width:100%;aspect-ratio:3/1}
+
 
 @media(max-width:650px) and (orientation:portrait){
  #showcase{grid-template-rows:auto auto auto 1fr}
  #deckHost{height:56.25vw}
  #slideCaption{font-size:19px;text-align:left;margin:8px 5%}
  .pitchbar button{font-size:14px}
- .movie .cinema svg{height:155px}
+ .movie .cinema img{height:155px}
  .movie .cinema span{font-size:13px}
 }
 @media(max-height:520px) and (orientation:landscape){

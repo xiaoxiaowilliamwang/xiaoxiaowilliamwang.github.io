@@ -142,7 +142,7 @@ function art(i){
  const illustration=new Image();
  illustration.className='spot';
  illustration.alt='';
- illustration.src='assets/illustrations/'+keys[i]+'.webp';
+ illustration.src='assets/illustrations/'+keys[i]+'.webp?v=woodcut1';
  art.append(illustration);
 }
 function clean(){
