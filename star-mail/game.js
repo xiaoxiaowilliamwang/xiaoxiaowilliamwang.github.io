@@ -9603,6 +9603,13 @@ window.buildLanding=function(T,scene,camera,planets,lights,interact){
     if(pos.distanceTo(item.at)>item.range+.22){goto(item.id);return}
     target=null;wave=1;interact(item.id,item);
   }
+  let firstPerson=true;
+  function changeView(){
+    firstPerson=!firstPerson;
+    closePose=0;
+    viewTimer=0;
+    lean=0;
+  }
   let closePose=0;
   function recall(){closePose=0;foxStart=true;frame.identity();target=null;pan=lean=face=0;viewTimer=0}
   function portraitPose(){closePose=1;target=null;walk=0;viewTimer=0;face=Math.PI;wave=1;pan=0;lean=0}
@@ -9681,11 +9688,18 @@ window.buildLanding=function(T,scene,camera,planets,lights,interact){
       const x=({research:4,about:4,experience:3.5,contact:2.6})[style]||0;
       forward.lerp(vec(x,style==='contact'?25:23.15,-15.5),show);
     }
+    const eyeView=firstPerson && !closePose && !show;
+    actor.visible=!eyeView;
+    if(eyeView){
+      const eyeHeight=R+1.58;
+      camera.position.set(0,eyeHeight,0).applyQuaternion(frame);
+      forward.set(0,eyeHeight+lean*5.35-.27,-3).applyQuaternion(frame);
+    }
     if(closePose){
       camera.position.set(.39,R+1.3,portrait?3.05:2.68).applyQuaternion(frame);
       forward.set(.12,R+.91,0).applyQuaternion(frame);
     }
-    camera.lookAt(forward);camera.fov=closePose?56:(portrait?68:59)+show*(portrait?19:5);camera.updateProjectionMatrix();camera.updateMatrixWorld();
+    camera.lookAt(forward);camera.fov=eyeView?(portrait?85:74):closePose?56:(portrait?68:59)+show*(portrait?19:5);camera.updateProjectionMatrix();camera.updateMatrixWorld();
     sundown.position.copy(camera.position);
     // Hide tall objects when they lie between lens and pilot.
     for(const o of stations){
@@ -9696,7 +9710,7 @@ window.buildLanding=function(T,scene,camera,planets,lights,interact){
     const q=v.copy(landmark.parent.position).applyQuaternion(increment.copy(frame).invert());
     landmark.visible=!(q.z>1.3&&q.z<far+4.4&&Math.abs(q.x)<3.4);
   }
-  return {refreshRig(){resetPalette=true},original,fox,examine,equip,get custom(){return walker===original?null:walker},get inspecting(){return inspecting},visible(on){root.visible=on},enter,leave,draw,portraitPose,stations,goto,toggle,sundial,recall,triggerAt,frame,pos,
+  return {changeView,get firstPerson(){return firstPerson},refreshRig(){resetPalette=true},original,fox,examine,equip,get custom(){return walker===original?null:walker},get inspecting(){return inspecting},visible(on){root.visible=on},enter,leave,draw,portraitPose,stations,goto,toggle,sundial,recall,triggerAt,frame,pos,
     get posing(){return !!closePose},stopPose(){closePose=0;face=0;wave=0},get showcasing(){return viewTimer>.2},get world(){return world},get near(){return nearest},get active(){return !!world?.activated},get target(){return target},cancel(){target=null}};
 };
 
@@ -9822,7 +9836,7 @@ window.runCosmos=function({ui,planets,t,visited,close,toMap,album,fail,blocked,a
   const studio=window.createPortrait({T,box,film,ground,t,renderer,chime,release,uiText,onFly:()=>{if(!ground.world)go(planets[1])},savePhoto});
   function showPortrait(){if(!changing&&!viewScope&&!cabinet.open){msg('');studio.enter()}}
   $('.actor-card').onclick=showPortrait;
-  if(location.hash!=='#star-mail')showPortrait();
+
   const titleOf=o=>o.art?o.data.title(t):o.id==='beacon'?t(...names[ground.world.id]):t(...props[o.id]);
   function surfaceTags(){
     for(const v of tags.filter(v=>!v.isWorld))v.btn.remove();
@@ -9969,7 +9983,7 @@ window.runCosmos=function({ui,planets,t,visited,close,toMap,album,fail,blocked,a
     const lines=[
       ['W 增加推力，S 减速，松键保持巡航。A / D 转向，↑ / ↓ 抬头或俯冲，Q / E 滚转。Shift 加速，空格刹车。','W adds thrust, S slows down. A / D turn, ↑ / ↓ pitch and Q / E roll. Shift boosts, Space brakes.'],
       ['鼠标拖动调整航向。点击星球或按 M 打开星图选目的地，会自动飞行并降落。按 F 可手动降落，按方向键接管驾驶。','Drag to steer. Pick a world or press M for a flight plan and automatic landing. F lands when close. Steer to take over.'],
-      ['落地后用 WASD 行走，左右方向键转动视角，按 E 互动，R 登机。点击物件的标签也能自动走过去。','On foot, WASD moves, arrows turn the view, E interacts and R takes off. Select a label to walk there.'],
+      ['落地后按 B 切换第一、第三人称，用 WASD 行走，左右方向键转动视角，按 E 互动，R 登机。点击物件的标签也能自动走过去。','On foot, B switches camera views, WASD moves, arrows turn the view, E interacts and R takes off. Select a label to walk there.'],
       ['按 K 近看小王子和狐狸。着陆后按 C 合影，P 保存照片，移动即可拉远镜头。','K opens the portrait studio. On foot, C poses, P saves a photo. Move to pull back.'],
       ['手机用左侧摇杆，按右侧推力键。拖动空白处也能转向。每颗星球的金色旗杆会开启不同的天空奇观。','Use the left stick and right thrust button on touch screens. The flag on each planet triggers a different sky event.']
     ];
@@ -9978,6 +9992,9 @@ window.runCosmos=function({ui,planets,t,visited,close,toMap,album,fail,blocked,a
     setControl(t('继续','Resume'),null,true);setControl(t('更换角色 · V','Character · V'),cabinet.wardrobe);setControl(t('回到出发点 · 0','Reset position · 0'),reset);
     setControl(t('English','中文版'),()=>{language();uiText()});
     setControl(audible?t('关闭提示音 · U','Mute · U'):t('开启提示音 · U','Chimes · U'),sound);
+    if(ground.world&&!viewScope){
+      setControl(ground.firstPerson?t('第三人称 · B','Third person · B'):t('第一人称 · B','First person · B'),ground.changeView);
+    }
     if(ground.world&&!viewScope)setControl(t('转身合影 · C','Pose · C'),pose);
     setControl(t('接听 B-612 来电','B-612 call'),()=>{close();document.getElementById('b612-trigger')?.click()});
     setControl(t('二维星图与挑战','2D chart & race'),toMap);
@@ -10006,6 +10023,7 @@ window.runCosmos=function({ui,planets,t,visited,close,toMap,album,fail,blocked,a
     else if(k==='g'&&ground.world&&!viewScope)places();
     else if(ground.world&&!viewScope&&/^[1-6]$/.test(k))ground.triggerAt(ground.stations[+k-1]);
     else if(k==='p')savePhoto();
+    else if(k==='b'&&ground.world&&!viewScope&&!changing)ground.changeView();
     else if(k==='c')pose();
     else if(k==='u')sound();
     else if(k==='0')reset();

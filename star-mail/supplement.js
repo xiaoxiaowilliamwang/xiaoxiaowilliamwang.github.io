@@ -3,7 +3,7 @@
  let pending;
  window.ensureStarMail=()=>pending ||= new Promise((resolve,reject)=>{
    const script=document.createElement('script');
-   script.src='star-mail/game.js?v=2';
+   script.src='star-mail/game.js?v=3';
    script.onload=()=>typeof window.runCosmos==='function'?resolve():(pending=null,script.remove(),reject(new Error('3D startup failed')));
    script.onerror=()=>{pending=null;script.remove();reject(new Error('3D engine unavailable'))};
    document.head.append(script);
@@ -1169,7 +1169,7 @@
     }else paragraph(t('这一趟完成了 '+count+' / 8 站。下次试着提前一点转向。',count+' of 8 deliveries made. Try turning a little earlier next time.'));
     action(t('自由飞行','Free flight'),unsheet);action(t('再飞一次','Race again'),startRace,true);
   }
-  function open(showPrince=false){
+  function open(showPrince=true){
     if(ui.open||reader.open||document.querySelector('dialog[open]'))return;
     portraitWanted=showPrince===true||location.hash==='#prince';
     localize();ui.showModal();document.documentElement.classList.add('in-flight');
