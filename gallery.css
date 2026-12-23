@@ -72,10 +72,10 @@
 .viewer-info .magnify{display:inline-flex;width:auto;height:auto;min-height:32px;padding:4px 9px;margin-left:12px;font:500 13px var(--sans);border:1px solid #fff6}
 @media(max-width:600px){.viewer-info .magnify{min-height:38px;margin-left:6px}}
 
-/* Awards column */
-[data-page=competitions] #art{margin-top:0}
-.award-menu nav{border-block:3px double var(--ink)}
-.award-menu button{
+/* Section indexes */
+:is([data-page=competitions],[data-page=projects]) #art{margin-top:0}
+.section-menu nav{border-block:3px double var(--ink)}
+.section-menu button{
  display:grid;
  grid-template-columns:auto minmax(0,1fr) auto;
  gap:clamp(7px,.85vw,16px);
@@ -84,32 +84,54 @@
  padding:clamp(5px,.8vh,12px) 0;
  line-height:1.2;
 }
-.award-menu button+button{border-top:1px solid #bab7ad}
-.award-menu button span:first-child{
+.section-menu button+button{border-top:1px solid #bab7ad}
+.section-menu button span:first-child{
  width:4.6em;
  font:500 clamp(10px,.82vw,14px)/1.2 var(--sans);
  color:var(--gray);
  font-variant-numeric:tabular-nums;
 }
-.award-menu button span:nth-child(2){font:italic 700 clamp(15px,min(1.3vw,2.2vh),22px)/1.15 var(--serif)}
-.award-menu button span:last-child{font:600 clamp(11px,.91vw,16px)/1.2 var(--sans);text-align:right}
-.award-menu button:is(:hover,[aria-current]){color:var(--red)}
-.award-menu button[aria-current] span:first-child{color:inherit;font-weight:700}
-.award-menu button:focus-visible{outline-offset:-2px}
+.section-menu button span:nth-child(2){font:italic 700 clamp(15px,min(1.3vw,2.2vh),22px)/1.15 var(--serif)}
+.section-menu button span:nth-child(3){font:600 clamp(11px,.91vw,16px)/1.2 var(--sans);text-align:right}
+.section-menu button:is(:hover,[aria-current]){color:var(--red)}
+.section-menu button[aria-current] span:first-child{color:inherit;font-weight:700}
+.section-menu button:focus-visible{outline-offset:-2px}
 #competitions article{scroll-margin-top:10px}
 @media(min-width:901px){
- .award-menu summary{display:none}
- [data-page=competitions] .folio{max-height:calc(100dvh - 140px);overflow-y:auto;scrollbar-width:thin}
- [data-page=competitions] #title{margin-block:1.8vh}
+ .section-menu summary{display:none}
+ :is([data-page=competitions],[data-page=projects]) .folio{max-height:calc(100dvh - 140px);overflow-y:auto;scrollbar-width:thin}
+ :is([data-page=competitions],[data-page=projects]) #title{margin-block:1.8vh}
 }
 @media(max-width:900px){
- [data-page=competitions] .folio{flex-wrap:wrap;padding-bottom:0}
- [data-page=competitions] #art{display:block;width:100%;order:2;margin-top:12px}
- .award-menu summary{font:600 14px/1.3 var(--sans);cursor:pointer;padding:12px 0;border-top:1px solid}
- .award-menu button{min-height:44px;align-items:center}
- .award-menu nav{border-bottom:0}
+ :is([data-page=competitions],[data-page=projects]) .folio{flex-wrap:wrap;padding-bottom:0}
+ :is([data-page=competitions],[data-page=projects]) #art{display:block;width:100%;order:2;margin-top:12px}
+ .section-menu summary{font:600 14px/1.3 var(--sans);cursor:pointer;padding:12px 0;border-top:1px solid}
+ .section-menu button{min-height:44px;align-items:center}
+ .section-menu nav{border-bottom:0}
 }
 
 /* Project screenshots use a wider, uncropped landscape spread. */
 #projects .copy .game-preview{width:100%;max-width:640px}
 #projects .copy .game-preview a{aspect-ratio:16/9}
+
+/* The project index follows the order and language of the articles. */
+.project-menu button{grid-template-columns:2em 1fr;padding:clamp(6px,1.1vh,12px) 0;align-items:center}
+.project-menu button span:first-child{width:auto;font-size:clamp(12px,1vw,16px)}
+.project-menu button span:nth-child(2){font-style:normal;line-height:1.3}
+.project-menu button:nth-child(5),.project-menu button:nth-child(8){border-top:2px solid var(--ink)}
+.project-menu button:nth-child(-n+4) span:nth-child(2){font-size:clamp(17px,1.55vw,25px)}
+#projects article{scroll-margin-top:12px;padding-block:1.75em}
+#projects article:first-child{padding-top:0}
+#projects article:nth-child(-n+4) small{color:var(--red)}
+#projects article:nth-child(4),#projects article:nth-child(7){border-bottom:3px double var(--ink)}
+#projects .role{font:500 .86em/1.55 var(--sans);color:var(--gray);margin:.6em 0 1em}
+#projects .copy .pitch{margin-top:1em}
+#projects .album .arrows{margin-right:0}
+#projects .tags{margin-top:1em}
+#projects .copy h3:focus{outline:none}
+@media(max-width:900px){
+ .project-menu summary::after{content:" +";float:right}
+ .project-menu[open] summary::after{content:" −"}
+ .project-menu summary{list-style:none}
+ .project-menu summary::-webkit-details-marker{display:none}
+}

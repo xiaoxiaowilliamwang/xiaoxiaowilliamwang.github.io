@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="assets/images/ww-touch-icon.png">
 <link rel="preload" href="assets/font-0.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="paper.css?v=woodcut1">
-<link rel="stylesheet" href="gallery.css?v=gamepreviews1">
+<link rel="stylesheet" href="gallery.css?v=projects2">
 <link rel="stylesheet" href="star-mail/supplement.css?v=1">
 </head>
 <body>
@@ -70,12 +70,12 @@
  </button>
  <button class="box project" data-open="projects">
   <span class="label"><span data-en="Projects">项目作品</span><small data-en="Page A4">第 4 版</small></span>
-  <strong class="paperheadline" data-en="From Lunch to Saturn">从食堂到土星环</strong>
-  <span class="paperdeck" data-en="AI film, campus dining and open-world games">AI 短片、校园饮食与开放世界游戏</span>
+  <strong class="paperheadline" data-en="Campus Life in Code">把校园写进代码</strong>
+  <span class="paperdeck" data-en="Dining, competitions and two campus games">选午餐、找比赛，也在游戏里逛交大</span>
   <span class="illustration"><img class="bowl" src="assets/illustrations/projects.webp?v=woodcut1" alt="">
   <span class="projectfoot" data-en="Also featured · SJTU GTA and 8 AM Simulator">新作 · 交大 GTA、早八模拟器</span></span>
-  <span class="projectBody"><strong class="screenhead" data-en="From Lunch to Saturn">从食堂到土星环</strong>
-  <span class="lede" data-en="Watch &lt;i&gt;Have You Seen Saturn’s Rings?&lt;/i&gt; and try FBTI, a campus dining app.">观看短片《你见过土星环吗？》，体验校园饮食助手「交我吃」。</span>
+  <span class="projectBody"><strong class="screenhead" data-en="Campus Life in Code">把校园写进代码</strong>
+  <span class="lede" data-en="Pick lunch with FBTI and explore 交我赛, a prototype for finding contests and teammates.">用「交我吃」选午餐，看看「交我赛」怎样帮你找比赛、找队友。</span>
   <span class="extra" data-en="Explore SJTU in 3D or race to class in 8 AM Simulator.">漫游三维交大，或挑战早八模拟器，赶在上课前打卡。</span>
   <span class="fulltext" data-en="The FBTI demo draws on 779 campus dishes. Try a recommendation, adjust the portion and log your lunch.">「交我吃」收录了 779 道校园菜品。在互动演示里，可以试着选午餐、调份量、记下这一餐。</span>
 </span>
@@ -268,65 +268,214 @@
 
 <section class="archive" id="projects"><aside><small>CH.02   /   PROJECTS</small><h2>项目作品</h2></aside><div class="copy" lang="zh-CN">
 
-<article class="movie"><small>PRJ / 01</small><div><h3>你见过土星环吗？</h3><div class="role">AI 短片 · 2026 年 12 月 11 日</div><button class="cinema" aria-expanded="false" aria-label="播放短片 · 你见过土星环吗？"><img src="assets/illustrations/saturn.webp" alt=""><span>▶　播放短片</span><time>04:22</time></button><div class="screening"></div><a href="https://www.bilibili.com/video/BV1bmCxzEEyE/" target="_blank" rel="noopener noreferrer">前往哔哩哔哩观看 →</a></div></article>
-
-<article class="dining"><small>PRJ / 02</small><div><h3>FBTI · 交我吃</h3><div class="role">校园饮食助手 · 初版独立开发，校园版负责技术与算法</div><button class="pitch" aria-controls="showcase"><span>体验交我吃 · 13 页互动演示</span> <span aria-hidden="true">→</span></button><div class="explain">AI for Health 终评演示 · 可选餐、调整份量和记餐</div><p>「下午有课，想吃清淡一点，最好离教室近。」同样是选午饭，今天赶不赶时间，往往比平时爱吃什么更重要。</p><p>我独立开发了初版「今日饭运」，从写前端、接入大模型到部署上线，根据口味、预算、距离和天气推荐餐食。后来我和队友做了校园版「交我吃」，我负责技术与算法。</p><p>这版演示收录了 779 道校园菜品。你可以试着选一道菜、修改份量，再一键记餐。食堂营业状态和拥挤度用的是历史示例。</p><p>初版获上海交大工研院青年 AI 创业者训练营一等奖，校园版获上海交通大学医学院 AI for Health 创意挑战一等奖。我还带着项目参加了第六届「海聚英才」路演和美团 NoCode 黑客松。</p><div class="tags"><span>个性化推荐</span><span>校园菜单</span><span>一键记餐</span></div><a href="https://fbtieat.pages.dev/" target="_blank" rel="noopener noreferrer">体验 V2.0 →</a><a href="https://fbtiv2.pages.dev/" target="_blank" rel="noopener noreferrer">体验 V1.0 →</a><button class="demo" data-lang="zh">播放实机演示</button><a class="video-link" href="https://www.bilibili.com/video/BV1HEja6MEjd/" target="_blank" rel="noopener noreferrer">在 Bilibili 观看 →</a><figure class="album">
+<article class="dining"><small>PRJ / 01</small><div>
+<h3 data-short="交我吃 FBTI">FBTI · 交我吃</h3>
+<div class="role">校园饮食助手 · 初版独立开发，校园版负责技术与算法</div>
+<p>「下午有课，想吃清淡一点，最好离教室近。」平时最喜欢的那碗麻辣烫，今天可能太辣，也离教室太远。</p>
+<p>我独立做了初版「今日饭运」，从写前端、接入大模型到部署上线。后来我和队友一起做交大校园版「交我吃」。我负责推荐逻辑，把长期口味和当下需求分开，再结合预算、距离和校园菜单筛选。</p>
+<button class="pitch" aria-controls="showcase"><span>体验交我吃 · 13 页互动演示</span> <span aria-hidden="true">→</span></button><div class="explain">AI for Health 终评演示 · 可选餐、调整份量和记餐</div>
+<p>这版演示收录了 779 道校园菜品。选中一道菜，调好份量，就能沿用刚才的菜品信息一键记餐。食堂营业状态和拥挤度展示的是历史样例。</p>
+<p>初版获上海交大工研院青年 AI 创业者训练营一等奖，校园版获上海交通大学医学院 AI for Health 创意挑战一等奖。我还带着项目参加了第六届「海聚英才」路演和美团 NoCode 黑客松。</p>
+<div class="tags"><span>个性化推荐</span><span>校园菜单</span><span>一键记餐</span></div><a href="https://fbtieat.pages.dev/" target="_blank" rel="noopener noreferrer">体验 V2.0 →</a><a href="https://fbtiv2.pages.dev/" target="_blank" rel="noopener noreferrer">体验 V1.0 →</a><button class="demo" data-lang="zh">播放实机演示</button><a class="video-link" href="https://www.bilibili.com/video/BV1HEja6MEjd/" target="_blank" rel="noopener noreferrer">在 Bilibili 观看 →</a><figure class="album">
   <a href="assets/images/AI-for-Health-2026-12-05-02.jpg"><img loading="lazy" src="assets/images/AI-for-Health-2026-12-05-02.jpg" alt="AI for Health · 一等奖领奖现场"></a>
   <a href="assets/images/AI-for-Health-2026-12-05-01.jpg"><img loading="lazy" src="assets/images/AI-for-Health-2026-12-05-01.jpg" alt="AI for Health · 获奖团队合影"></a>
   <a href="assets/images/AI-for-Health-2026-12-05-03.jpg"><img loading="lazy" src="assets/images/AI-for-Health-2026-12-05-03.jpg" alt="交我吃 · 现场答辩"></a>
-</figure></div></article>
+</figure>
+</div></article>
 
-<article class="campus-game"><small>PRJ / 03</small><div><h3>交大 GTA · 漫游交大</h3><div class="role">三维校园漫游 · WebGL 开放世界</div><p>以上海交通大学闵行校区为原型，构建可探索的三维校园：从思源门、思源湖到图书馆和食堂。可以步行、骑行、驾车或飞行，也可以邀请好友一起漫游。</p><p>项目包含校园三维模型、实时渲染与导航系统，并开放源码和模型。项目展示全网浏览量超过 2 万次。</p><div class="tags"><span>三维建模</span><span>WebGL 2</span><span>多人联机</span></div><a href="https://xiaoxiaowilliamwang.github.io/SJTU-Minhang/" target="_blank" rel="noopener noreferrer">在线漫游 →</a><a href="https://github.com/xiaoxiaowilliamwang/SJTU-Minhang" target="_blank" rel="noopener noreferrer">GitHub 源码 →</a><figure class="album game-preview">
+<article class="contest"><small>PRJ / 02</small><div>
+<h3 data-short="交我赛">交我赛 · 找比赛，也找队友</h3>
+<div class="role">赛事信息聚合与组队 · 团队项目，原型开发中</div>
+<p>你在同学的朋友圈刷到一场很想参加的比赛，点开推文才发现，明天就要截止报名，队里还缺两个人。</p>
+<p>学校、学院和主办方各有自己的公众号。「交我赛」从这些公众号抓取公开的赛事通知，汇总到同一份赛事列表里。原型把比赛和组队需求放在一起，让想参赛的同学也能看到谁在找队友。</p>
+<p>我们正在完善比赛推荐、截止提醒和队友招募。我最想知道的是，没关注主办方公众号、也没有固定队伍的同学，能不能在这里找到适合自己的比赛，赶在截止前组好队？</p>
+<div class="tags"><span>公众号赛事抓取</span><span>赛事信息汇总</span><span>队友招募</span></div>
+</div></article>
+
+<article class="campus-game"><small>PRJ / 03</small><div>
+<h3 data-short="交大 GTA · 漫游交大">交大 GTA · 漫游交大</h3>
+<div class="role">闵行校区三维建模 · WebGL 2 实时渲染</div>
+<p>从思源门进校，骑车去主图书馆找个座位，再去一餐排队点菜。这条熟悉的路线，现在可以在浏览器里走一遍。</p>
+<p>「漫游交大」把校园建筑、道路和室内空间连成一张三维地图。你可以步行、骑车、驾车或飞行，也可以邀请朋友一起逛校园。单人漫游时，走进图书馆还能借书、还书和留言。</p>
+<p>「交大 GTA」沿用这套校园模型和基础引擎，加入了虚构的剧情和任务。第一单委托从一餐南门开始。想和朋友一起玩，也可以开一个最多 6 人的对战房间。</p>
+<p>校园模型与源码已开放，项目展示在各平台累计获得超过 2 万次浏览。</p>
+<div class="tags"><span>三维建模</span><span>WebGL 2</span><span>多人联机</span></div><a href="https://xiaoxiaowilliamwang.github.io/SJTU-GTA/" target="_blank" rel="noopener noreferrer">进入交大 GTA →</a><a href="https://xiaoxiaowilliamwang.github.io/SJTU-Minhang/" target="_blank" rel="noopener noreferrer">在线漫游 →</a><a href="https://github.com/xiaoxiaowilliamwang/SJTU-Minhang" target="_blank" rel="noopener noreferrer">漫游版源码 →</a><figure class="album game-preview">
   <a href="assets/images/SJTU-GTA-Siyuan-Gate.jpg" class="uncropped"><img loading="lazy" src="assets/images/SJTU-GTA-Siyuan-Gate.jpg" alt="交大 GTA · 思源门实机漫游" width="1728" height="906"></a>
   <a href="assets/images/SJTU-GTA-Main-Library.jpg" class="uncropped"><img loading="lazy" src="assets/images/SJTU-GTA-Main-Library.jpg" alt="交大 GTA · 主图书馆三维模型离线渲染" width="900" height="400"></a>
-</figure></div></article>
+</figure>
+</div></article>
 
-<article class="morning-game"><small>PRJ / 04</small><div><h3>早八模拟器：闵行</h3><div class="role">校园通勤竞速 · 独立游戏</div><p>早上 7:20 出门，目标是 8:00 前赶到教室。玩家在校园里规划路线、管理体力、应对路上的突发事件，在有限的时间里完成打卡。</p><div class="tags"><span>校园模拟</span><span>限时挑战</span><span>网页游戏</span></div><a href="https://zbmnq.pages.dev/" target="_blank" rel="noopener noreferrer">开始游戏 →</a><figure class="album game-preview">
+<article class="morning-game"><small>PRJ / 04</small><div>
+<h3 data-short="早八模拟器">早八模拟器：闵行</h3>
+<div class="role">校园通勤竞速 · 独立网页游戏</div>
+<p>早上 7:20，距离打卡还有 40 分钟。选好宿舍、教学楼，填上教室号，这局游戏就有了你自己的早八路线。</p>
+<p>挤电梯还是走楼梯？扫到故障车要花多久换一辆？我把出门路上的小麻烦做成了一连串操作。骑上车后，游戏沿着校内路网自动过弯，你得左右避让，还得掂量剩下的体力够不够冲刺。</p>
+<p>骑到楼下还没完。找空位、停好车，再步行到入口打卡，才算赶上这堂课。正式完赛后可以在排行榜比较用时和均速。想慢慢逛，也可以切到自由探索。</p>
+<div class="tags"><span>校园模拟</span><span>限时挑战</span><span>网页游戏</span></div><a href="https://zbmnq.pages.dev/" target="_blank" rel="noopener noreferrer">开始游戏 →</a><figure class="album game-preview">
   <a href="assets/images/8AM-Simulator-Dorm.jpg" class="uncropped"><img loading="lazy" src="assets/images/8AM-Simulator-Dorm.jpg" alt="早八模拟器 · 清晨的 403 宿舍" width="1728" height="906"></a>
   <a href="assets/images/8AM-Simulator-Cycling.jpg" class="uncropped"><img loading="lazy" src="assets/images/8AM-Simulator-Cycling.jpg" alt="早八模拟器 · 校园骑行实机画面" width="1728" height="906"></a>
-</figure></div></article>
+</figure>
+</div></article>
 
-<article class="contest"><small>PRJ / 05</small><div><h3>交我赛 · 找比赛，也找队友</h3><div class="role">团队项目 · 原型开发中</div><p>比赛通知散在不同的公众号里。好不容易看到一场想参加的比赛，离报名截止只剩几天，队友还没找齐。</p><p>我们把赛事信息和组队需求放在同一个原型里，正在完善比赛推荐、截止提醒和队友招募功能。</p></div></article>
+<article class="movie"><small>PRJ / 05</small><div>
+<h3 data-short="你见过土星环吗？">你见过土星环吗？</h3>
+<div class="role">AI 科幻短片 · 视频制作 · 2026 年 12 月 11 日</div>
+<p>小雨第一次拍到土星环，把照片发进群聊。朋友们回得很快，可每条消息下方都有一行小字，写着「由 Agent 代回」。</p>
+<p>后来，AI 为他找到了一个匹配度高达 97% 的人。隔着一轮又一轮提问，他始终没能跟对方说上一句话。</p>
+<p>这是我们五个人在「超级交子」活动中共同创作的 4 分 22 秒短片，我参与了视频制作。如果是你，看见土星环的那一刻，最想亲口告诉谁？</p>
+<button class="cinema" aria-expanded="false" aria-label="播放短片 · 你见过土星环吗？"><img src="assets/illustrations/saturn.webp" alt=""><span>▶　播放短片</span><time>04:22</time></button><div class="screening"></div><a href="https://www.bilibili.com/video/BV1bmCxzEEyE/" target="_blank" rel="noopener noreferrer">前往哔哩哔哩观看 →</a>
+</div></article>
 
-<article><small>PRJ / 06</small><div><h3>Summary Pilot</h3><div class="role">高考英语练习 · 独立开发</div><p>英语主观题拿到一个分数之后，下一稿该怎么改？我找高中英语老师和学生聊了聊他们批改和订正的过程，并做了一个 AI 辅助批改小程序原型。</p><p>我想验证两件事。同一份答案重复提交，评分是否稳定？学生看完反馈，能否自己写出更好的一稿？</p><div class="tags"><span>教师与学生访谈</span><span>AI 辅助批改</span><span>原型</span></div></div></article>
+<article><small>PRJ / 06</small><div>
+<h3 data-short="RoboCup SRC">RoboCup SRC 技术挑战赛</h3>
+<div class="role">机器人软件 · 程序设计、开发与实机调试</div>
+<p>写算法题时，提交代码就能看到测试结果。调机器人时，程序顺利跑完了，我还得抬头看看，车到底走到了哪里。</p>
+<p>在交大 RoboCup SRC 暑期集训中，我负责机器人程序的设计、开发和调试。我和队友一起观察实机动作，对照程序预期，找出从哪一步开始出现偏差，改完代码再让机器人跑一遍。</p>
+<p>我们在 2026 年上海交通大学 RoboCup SRC 暑期集训暨校内技术挑战赛中获得团队季军。</p>
+<div class="tags"><span>程序设计</span><span>调试</span><span>团队季军</span></div>
+<figure class="album game-preview"><a href="assets/images/RoboCup-SRC-2026-Trophy.webp" class="uncropped"><img loading="lazy" src="assets/images/RoboCup-SRC-2026-Trophy.webp" width="2048" height="1152" alt="上海交通大学 RoboCup SRC 校内技术挑战赛 · 季军奖杯"></a></figure>
+</div></article>
 
-<article><small>PRJ / 07</small><div><h3>HBTI · 医院人格测试</h3><div class="role">趣味问卷 · 网站独立开发</div><p>如果把医院里的日常情境做成一份人格测试，你会怎么选？我借鉴 MBTI 的互动形式，独立搭建了 HBTI 网站，做了后续问卷、答题数据存储和摘要导出。</p><p>这项工作是我在医疗健康创业团队中的一次产品实践。相关项目获浦东新区 AI 创新应用竞赛医疗健康专场训练营二等奖。</p><div class="tags"><span>情境选择</span><span>互动问卷</span><span>摘要导出</span></div><a href="https://hbti.pages.dev/" target="_blank" rel="noopener noreferrer">查看项目 →</a></div></article>
+<article><small>PRJ / 07</small><div>
+<h3 data-short="Summary Pilot">Summary Pilot</h3>
+<div class="role">高考英语主观题 · 独立开发的小程序原型</div>
+<p>一份英语答案拿到分数后，学生往往还想知道，下一稿该从哪一句改起？</p>
+<p>我找了几位高中英语老师和学生，分别了解老师怎么批改、学生怎么订正。在这些访谈的基础上，我做了一个 AI 辅助批改小程序原型，把注意力放在学生拿到评语之后会做什么。</p>
+<p>我想先验证评分是否可靠。同一份答案反复提交，分数会有多大变化？另一个问题更难衡量。学生看过反馈，能不能自己发现问题，独立写出更好的一稿？</p>
+<div class="tags"><span>教师与学生访谈</span><span>AI 辅助批改</span><span>原型</span></div>
+</div></article>
 
-<article><small>PRJ / 08</small><div><h3>NBATI · 你是哪位 NBA 球星？</h3><div class="role">篮球趣味测试 · 独立开发</div><p>打球时，你和朋友眼中的你，球风一样吗？我把对篮球的兴趣写成了 32 道题。答完就能得到一位匹配的 NBA 球星，拿给队友看看，听听他们认不认同。</p><div class="tags"><span>篮球</span><span>32 道题</span><span>已上线</span></div><a href="https://nbati.pages.dev/" target="_blank" rel="noopener noreferrer">查看项目 →</a></div></article>
+<article><small>PRJ / 08</small><div>
+<h3 data-short="HBTI · 医院人格测试">HBTI · 医院人格测试</h3>
+<div class="role">医疗健康创业团队 · 网站独立开发</div>
+<p>去医院复查时，你最需要帮忙的是理清就诊流程，还是把想问的问题整理好？HBTI 用一组就医情境题，让人回想自己在哪一步最容易遇到困难。</p>
+<p>我独立搭建了网站，把趣味测试接到一份后续问卷。用户可以逐题补充就诊阶段、科室方向和陪诊需求，确认授权后生成一份可以复制、转交给陪诊人员的资料摘要。我负责问卷交互、答题数据存储和摘要导出。</p>
+<p>这是我在医疗健康创业团队中的一次产品实践。相关项目获浦东新区 AI 创新应用竞赛医疗健康专场训练营二等奖。</p>
+<div class="tags"><span>情境选择</span><span>互动问卷</span><span>摘要导出</span></div><a href="https://hbti.pages.dev/" target="_blank" rel="noopener noreferrer">查看项目 →</a>
+</div></article>
 
-<article><small>PRJ / 09</small><div><h3>肝癌预测技术的应用探索</h3><div class="role">上海市青少年明日科技之星</div><p>在瑞金医院老师的指导下，我参与了肝癌预测技术的应用探索，并参加上海市青少年明日科技之星比赛。这是我早期接触医学与计算交叉问题的一次经历。</p><div class="tags"><span>医学与计算</span><span>预测模型</span></div></div></article>
+<article><small>PRJ / 09</small><div>
+<h3 data-short="NBATI · 篮球人格测试">NBATI · 你是哪位 NBA 球星？</h3>
+<div class="role">篮球趣味测试 · 独立开发</div>
+<p>比分落后时，你会站出来喊队友换防、带起节奏，还是先把自己的状态找回来？我把打球时见过的这些选择写成了 32 道题。</p>
+<p>我独立开发了这个测试网站。答题结果会对应到 16 种篮球人格中的一种，给出主、副两位匹配球星，还会从组织欲等方面描述你的球风。</p>
+<p>最好玩的环节留在球场上。把结果拿给常一起打球的人看，问问他们：“最后一攻，我真的会传球吗？”</p>
+<div class="tags"><span>篮球</span><span>32 道题</span><span>已上线</span></div><a href="https://nbati.pages.dev/" target="_blank" rel="noopener noreferrer">查看项目 →</a>
+</div></article>
 
-<article><small>PRJ / 10</small><div><h3>RoboCup SRC 技术挑战赛</h3><div class="role">机器人软件 · 团队项目</div><p>我负责机器人的程序设计、开发和调试。程序跑通之后，还要和队友一起看机器人的实际动作，再回到代码里找原因。我们在 2026 年上海交通大学 RoboCup SRC 暑期集训暨校内技术挑战赛中获得季军。</p><div class="tags"><span>程序设计</span><span>调试</span><span>团队季军</span></div></div></article></div><div class="copy" lang="en" hidden>
-
-<article class="movie"><small>PRJ / 01</small><div><h3>Have You Seen Saturn’s Rings?</h3><div class="role">你见过土星环吗？  ·  AI short film  ·  Dec. 11, 2026</div><button class="cinema" aria-expanded="false" aria-label="Play film · Have You Seen Saturn’s Rings?"><img src="assets/illustrations/saturn.webp" alt=""><span>▶　Play film</span><time>04:22</time></button><div class="screening"></div><a href="https://www.bilibili.com/video/BV1bmCxzEEyE/" target="_blank" rel="noopener noreferrer">Watch on Bilibili →</a></div></article>
-
-<article class="dining"><small>PRJ / 02</small><div><h3>FBTI · 交我吃</h3><div class="role">Campus dining · Solo prototype and team-built app</div><button class="pitch" aria-controls="showcase"><span>Try the interactive demo</span> <span aria-hidden="true">→</span></button><div class="explain">AI for Health finals · 13 slides in Chinese with English captions</div><p>“I have class soon. What’s light and close by?” Lunch depends as much on the next hour as it does on what you usually like.</p><p>I built and launched the first version, Food Fortune, using a language model to weigh taste, budget, distance and weather. A teammate and I then adapted it for SJTU dining halls. I led the technical work and designed the recommendation logic.</p><p>The demo draws on 779 campus dishes. Try a sample recommendation, adjust the portion and log your meal. Hours and crowd levels are examples from past visits.</p><p>The original won first prize at SJTU’s Youth AI Entrepreneurship Camp. The campus edition won first prize in the School of Medicine’s AI for Health Challenge. I also presented FBTI at the sixth Haiju Yingcai competition and took part in the Meituan NoCode Hackathon.</p><div class="tags"><span>Recommendations</span><span>Campus menus</span><span>Meal logging</span></div><a href="https://fbtieat.pages.dev/" target="_blank" rel="noopener noreferrer">Try V2.0 →</a><a href="https://fbtiv2.pages.dev/" target="_blank" rel="noopener noreferrer">Try V1.0 →</a><button class="demo" data-lang="en">Play demo</button><a class="video-link" href="https://www.bilibili.com/video/BV1HEja6MEjd/" target="_blank" rel="noopener noreferrer">Watch on Bilibili →</a><figure class="album">
+<article><small>PRJ / 10</small><div>
+<h3 data-short="肝癌预测技术的应用探索">肝癌预测技术的应用探索</h3>
+<div class="role">瑞金医院老师指导 · 上海市青少年明日科技之星</div>
+<p>在瑞金医院老师的指导下，我参与了肝癌预测技术的应用探索，并带着这个课题参加了上海市青少年明日科技之星比赛。这是我较早接触医学与计算交叉问题的一次经历。</p>
+<p>现在回看这个课题，我会先问，模型要在哪个时间点做出预测？在那个时间点，医生手中已经有哪些信息，又有哪些检查结果要到后来才知道？</p>
+<p>带着这些问题再去读医学 AI 论文时，我会特别留意研究者如何划分训练和测试数据，以及他们如何判断模型在另一家医院是否仍然适用。</p>
+<div class="tags"><span>医学与计算</span><span>预测模型</span></div>
+</div></article>
+</div><div class="copy" lang="en" hidden>
+<article class="dining"><small>PRJ / 01</small><div>
+<h3 data-short="FBTI · Campus Dining">FBTI · 交我吃</h3>
+<div class="role">Solo prototype · Technology and recommendation logic for the campus edition</div>
+<p>“I have class soon. What’s light and close by?” My usual bowl of malatang might be too spicy today, and the stall might be too far from class.</p>
+<p>I built and launched Food Fortune on my own, from the interface to the language model integration. For the SJTU edition, I worked with a teammate and designed the recommendation logic. It considers what you usually like separately from what you need today, then checks the campus menu, distance and budget.</p>
+<button class="pitch" aria-controls="showcase"><span>Try the interactive demo</span> <span aria-hidden="true">→</span></button><div class="explain">AI for Health finals · 13 slides in Chinese with English captions</div>
+<p>The demo includes 779 dishes. Choose one, adjust the portion and log it without searching for it again. Opening hours and crowd levels are historical examples.</p>
+<p>The prototype won first prize at SJTU’s Youth AI Entrepreneurship Camp. The campus edition won first prize in the School of Medicine’s AI for Health Challenge. I also presented FBTI at the sixth Haiju Yingcai roadshow and took part in the Meituan NoCode Hackathon.</p>
+<div class="tags"><span>Recommendations</span><span>Campus menus</span><span>Meal logging</span></div><a href="https://fbtieat.pages.dev/" target="_blank" rel="noopener noreferrer">Try V2.0 →</a><a href="https://fbtiv2.pages.dev/" target="_blank" rel="noopener noreferrer">Try V1.0 →</a><button class="demo" data-lang="en">Play demo</button><a class="video-link" href="https://www.bilibili.com/video/BV1HEja6MEjd/" target="_blank" rel="noopener noreferrer">Watch on Bilibili →</a><figure class="album">
   <a href="assets/images/AI-for-Health-2026-12-05-02.jpg"><img loading="lazy" src="assets/images/AI-for-Health-2026-12-05-02.jpg" alt="AI for Health · First prize"></a>
   <a href="assets/images/AI-for-Health-2026-12-05-01.jpg"><img loading="lazy" src="assets/images/AI-for-Health-2026-12-05-01.jpg" alt="AI for Health · Award recipients"></a>
   <a href="assets/images/AI-for-Health-2026-12-05-03.jpg"><img loading="lazy" src="assets/images/AI-for-Health-2026-12-05-03.jpg" alt="FBTI · Project presentation"></a>
-</figure></div></article>
+</figure>
+</div></article>
 
-<article class="campus-game"><small>PRJ / 03</small><div><h3>SJTU GTA · Campus Roaming</h3><div class="role">3D campus exploration · WebGL open world</div><p>An explorable 3D recreation of SJTU’s Minhang campus, from Siyuan Gate and the lake to the library and dining halls. Visitors can walk, cycle, drive, fly or explore together with friends.</p><p>The project combines 3D campus models, real-time rendering and navigation, with open-source code and downloadable models. Project showcases have received over 20,000 views across platforms.</p><div class="tags"><span>3D modeling</span><span>WebGL 2</span><span>Multiplayer</span></div><a href="https://xiaoxiaowilliamwang.github.io/SJTU-Minhang/" target="_blank" rel="noopener noreferrer">Explore online →</a><a href="https://github.com/xiaoxiaowilliamwang/SJTU-Minhang" target="_blank" rel="noopener noreferrer">GitHub source →</a><figure class="album game-preview">
+<article class="contest"><small>PRJ / 02</small><div>
+<h3 data-short="交我赛 · Competitions">交我赛 · Contests and Teammates</h3>
+<div class="role">Competition listings and team formation · Team prototype in development</div>
+<p>A friend shares a competition that sounds perfect for you. You open the announcement. Registration closes tomorrow, and you still need two teammates.</p>
+<p>Our prototype collects public competition announcements from the WeChat accounts of universities, departments and organizers. It brings those notices into a single list alongside requests from teams looking for members.</p>
+<p>We’re developing recommendations, deadline reminders and recruitment tools. My test for the product is simple. Can a student who follows none of the organizers and has no regular team find a competition and put a team together in time?</p>
+<div class="tags"><span>WeChat notices</span><span>Competition listings</span><span>Team recruitment</span></div>
+</div></article>
+
+<article class="campus-game"><small>PRJ / 03</small><div>
+<h3 data-short="SJTU GTA · Campus Roaming">SJTU GTA · Campus Roaming</h3>
+<div class="role">Minhang campus in 3D · Real-time rendering with WebGL 2</div>
+<p>Enter through Siyuan Gate, cycle to the main library to find a seat, then join the lunch line at Dining Hall No. 1. You can take that familiar route in a browser.</p>
+<p>Campus Roaming connects buildings, streets and interiors in a 3D map. Walk, cycle, drive, fly or invite friends to explore together. In solo mode you can go inside the library to borrow books, return them or leave a note.</p>
+<p>SJTU GTA uses the same campus model and engine for a fictional story. The first assignment starts at the south entrance to Dining Hall No. 1. You can also host a match for up to six players.</p>
+<p>The code and campus models are open to explore. Project showcases have received over 20,000 views across platforms.</p>
+<div class="tags"><span>3D modeling</span><span>WebGL 2</span><span>Multiplayer</span></div><a href="https://xiaoxiaowilliamwang.github.io/SJTU-GTA/" target="_blank" rel="noopener noreferrer">Play SJTU GTA →</a><a href="https://xiaoxiaowilliamwang.github.io/SJTU-Minhang/" target="_blank" rel="noopener noreferrer">Explore online →</a><a href="https://github.com/xiaoxiaowilliamwang/SJTU-Minhang" target="_blank" rel="noopener noreferrer">Roaming source →</a><figure class="album game-preview">
   <a href="assets/images/SJTU-GTA-Siyuan-Gate.jpg" class="uncropped"><img loading="lazy" src="assets/images/SJTU-GTA-Siyuan-Gate.jpg" alt="SJTU GTA · In-game view near Siyuan Gate" width="1728" height="906"></a>
   <a href="assets/images/SJTU-GTA-Main-Library.jpg" class="uncropped"><img loading="lazy" src="assets/images/SJTU-GTA-Main-Library.jpg" alt="SJTU GTA · Offline render of the Main Library model" width="900" height="400"></a>
-</figure></div></article>
+</figure>
+</div></article>
 
-<article class="morning-game"><small>PRJ / 04</small><div><h3>8 AM Simulator: Minhang</h3><div class="role">Campus commute challenge · Independent game</div><p>Leave home at 7:20 AM and reach class before 8:00 AM. Plan a route across campus, manage stamina and handle unexpected events along the way in this race against the clock.</p><div class="tags"><span>Campus simulation</span><span>Time challenge</span><span>Browser game</span></div><a href="https://zbmnq.pages.dev/" target="_blank" rel="noopener noreferrer">Play now →</a><figure class="album game-preview">
+<article class="morning-game"><small>PRJ / 04</small><div>
+<h3 data-short="8 AM Simulator">8 AM Simulator: Minhang</h3>
+<div class="role">Campus commute challenge · Independent browser game</div>
+<p>It’s 7:20 AM. You have 40 minutes to check in. Pick your dorm and teaching building, enter your classroom number and try your own morning commute.</p>
+<p>Squeeze into the elevator or take the stairs? What if the bike you just unlocked is broken? I turned these little delays into playable decisions. The bike follows campus roads automatically through turns while you dodge obstacles and decide when to spend stamina on a sprint.</p>
+<p>You still have to find a parking spot, leave the bike and walk to the entrance to check in. Compare times and average speeds on the leaderboard, or slow down and explore in free-roam mode.</p>
+<div class="tags"><span>Campus simulation</span><span>Time challenge</span><span>Browser game</span></div><a href="https://zbmnq.pages.dev/" target="_blank" rel="noopener noreferrer">Play now →</a><figure class="album game-preview">
   <a href="assets/images/8AM-Simulator-Dorm.jpg" class="uncropped"><img loading="lazy" src="assets/images/8AM-Simulator-Dorm.jpg" alt="8 AM Simulator · Dorm room 403 at sunrise" width="1728" height="906"></a>
   <a href="assets/images/8AM-Simulator-Cycling.jpg" class="uncropped"><img loading="lazy" src="assets/images/8AM-Simulator-Cycling.jpg" alt="8 AM Simulator · In-game campus cycling" width="1728" height="906"></a>
-</figure></div></article>
+</figure>
+</div></article>
 
-<article class="contest"><small>PRJ / 05</small><div><h3>交我赛 · Contests and Teammates</h3><div class="role">Team project · Prototype</div><p>By the time you spot a competition in one of several WeChat feeds, registration may be closing and you still need a team.</p><p>Our prototype puts listings and team recruitment in one place. We’re working on contest recommendations, deadline reminders and a board for finding teammates.</p></div></article>
+<article class="movie"><small>PRJ / 05</small><div>
+<h3 data-short="Saturn’s Rings">Have You Seen Saturn’s Rings?</h3>
+<div class="role">AI science fiction short · Video production · Dec. 11, 2026</div>
+<p>Xiaoyu photographs Saturn’s rings for the first time and shares the picture in a group chat. His friends reply almost instantly. Each message carries the same little note. An AI agent answered on their behalf.</p>
+<p>Later, an AI finds him a 97% match. He answers a string of interview questions and never gets to speak to the person on the other side.</p>
+<p>Five of us made this four-minute, 22-second film at AI Builder School. I worked on video production. If you saw Saturn’s rings, who would you want to tell in your own voice?</p>
+<button class="cinema" aria-expanded="false" aria-label="Play film · Have You Seen Saturn’s Rings?"><img src="assets/illustrations/saturn.webp" alt=""><span>▶　Play film</span><time>04:22</time></button><div class="screening"></div><a href="https://www.bilibili.com/video/BV1bmCxzEEyE/" target="_blank" rel="noopener noreferrer">Watch on Bilibili →</a>
+</div></article>
 
-<article><small>PRJ / 06</small><div><h3>Summary Pilot</h3><div class="role">English exam practice · Independent project</div><p>After you get a score on a writing exercise, what do you change in the next draft? I interviewed high school English teachers and students and built a prototype that gives feedback on written exam answers.</p><p>I’m testing whether the same answer receives a consistent score and whether students can use the feedback to revise on their own.</p><div class="tags"><span>Interviews</span><span>AI feedback</span><span>Prototype</span></div></div></article>
+<article><small>PRJ / 06</small><div>
+<h3 data-short="RoboCup SRC">RoboCup SRC Challenge</h3>
+<div class="role">Robot software · Design, implementation and testing</div>
+<p>In a programming contest I submit my code and wait for the test results. With a robot I have to look up from the screen and see where the machine actually went.</p>
+<p>I designed, wrote and debugged the software during SJTU’s RoboCup SRC summer training. My teammates and I watched the robot move, compared each step with the behavior we expected and traced the first deviation back to the code. Then we ran it again.</p>
+<p>Our team placed third in the 2026 SJTU RoboCup SRC Campus Technical Challenge.</p>
+<div class="tags"><span>Programming</span><span>Debugging</span><span>Third place</span></div>
+<figure class="album game-preview"><a href="assets/images/RoboCup-SRC-2026-Trophy.webp" class="uncropped"><img loading="lazy" src="assets/images/RoboCup-SRC-2026-Trophy.webp" width="2048" height="1152" alt="SJTU RoboCup SRC Campus Technical Challenge · Third-place trophy"></a></figure>
+</div></article>
 
-<article><small>PRJ / 07</small><div><h3>HBTI · Hospital Personas</h3><div class="role">Interactive quiz · Sole web developer</div><p>How would you respond to everyday situations in a hospital? I built this personality quiz, including a follow-up questionnaire, response storage and an exportable summary.</p><p>I developed the site as part of my work with a healthcare startup. The related project won second prize in the healthcare track of Pudong’s AI innovation training camp.</p><div class="tags"><span>Scenarios</span><span>Follow-up quiz</span><span>Summary export</span></div><a href="https://hbti.pages.dev/" target="_blank" rel="noopener noreferrer">Visit project →</a></div></article>
+<article><small>PRJ / 07</small><div>
+<h3 data-short="Summary Pilot">Summary Pilot</h3>
+<div class="role">English exam practice · Independently developed prototype</div>
+<p>After a student gets a score on a written English answer, a question remains. Which sentence should they revise first?</p>
+<p>I interviewed high school English teachers about marking exam papers and students about revising them. Those conversations shaped a mini app I built to explore how AI feedback could help students write a second draft.</p>
+<p>I want to test it in two ways. Does the same answer get a consistent score across repeated submissions? Can a student use the feedback to spot a problem and write a better answer independently?</p>
+<div class="tags"><span>Interviews</span><span>AI feedback</span><span>Prototype</span></div>
+</div></article>
 
-<article><small>PRJ / 08</small><div><h3>NBATI · Which NBA Player Are You?</h3><div class="role">Basketball quiz · Independent project</div><p>Do your teammates see your game the way you do? I turned my love of basketball into a 32-question quiz. Get your NBA player match and see if the people you play with agree.</p><div class="tags"><span>Basketball</span><span>32 questions</span><span>Live</span></div><a href="https://nbati.pages.dev/" target="_blank" rel="noopener noreferrer">Visit project →</a></div></article>
+<article><small>PRJ / 08</small><div>
+<h3 data-short="HBTI · Hospital Personas">HBTI · Hospital Personas</h3>
+<div class="role">Healthcare startup · Sole web developer</div>
+<p>On a follow-up visit, would you appreciate help finding your way around or organizing questions for the doctor? HBTI uses everyday scenarios to help people identify where they need support.</p>
+<p>I built the website, including the quiz, follow-up questionnaire, response storage and summary export. Users can describe the stage of their visit, the department and the help they need. After confirming consent, they can copy a summary to share with someone accompanying them.</p>
+<p>I developed HBTI as part of a healthcare startup team. The related project won second prize in the healthcare track of Pudong’s AI innovation training camp.</p>
+<div class="tags"><span>Scenarios</span><span>Follow-up quiz</span><span>Summary export</span></div><a href="https://hbti.pages.dev/" target="_blank" rel="noopener noreferrer">Visit project →</a>
+</div></article>
 
-<article><small>PRJ / 09</small><div><h3>Exploring Liver Cancer Prediction</h3><div class="role">Shanghai Tomorrow’s Science Star competition</div><p>With guidance from a mentor at Ruijin Hospital, I explored applications of liver cancer prediction technology and entered Shanghai’s Tomorrow’s Science Star competition. This was one of my first encounters with computing in medicine.</p><div class="tags"><span>Medical computing</span><span>Prediction models</span></div></div></article>
+<article><small>PRJ / 09</small><div>
+<h3 data-short="NBATI · Basketball Quiz">NBATI · Which NBA Player Are You?</h3>
+<div class="role">Basketball personality quiz · Independent project</div>
+<p>When your team falls behind, do you call out switches to get everyone moving or quietly find your rhythm again? I turned choices like these into 32 questions.</p>
+<p>I built the quiz to match your answers to one of 16 basketball personalities. You get two NBA player matches and a breakdown of tendencies such as how much you like to organize the offense.</p>
+<p>My favorite part happens back on the court. Show the result to your teammates and ask them if you’d really pass on the last possession.</p>
+<div class="tags"><span>Basketball</span><span>32 questions</span><span>Live</span></div><a href="https://nbati.pages.dev/" target="_blank" rel="noopener noreferrer">Visit project →</a>
+</div></article>
 
-<article><small>PRJ / 10</small><div><h3>RoboCup SRC Challenge</h3><div class="role">Robot software · Team project</div><p>I wrote and debugged the robot’s software. Once the code ran, my teammates and I watched how the robot moved and traced unexpected behavior back to the program. We placed third in SJTU’s 2026 RoboCup SRC summer challenge.</p><div class="tags"><span>Programming</span><span>Debugging</span><span>Third place</span></div></div></article></div></section>
+<article><small>PRJ / 10</small><div>
+<h3 data-short="Liver Cancer Prediction">Exploring Liver Cancer Prediction</h3>
+<div class="role">Mentored at Ruijin Hospital · Shanghai Tomorrow’s Science Star competition</div>
+<p>With guidance from a mentor at Ruijin Hospital, I explored applications of liver cancer prediction technology and entered the Shanghai Tomorrow’s Science Star competition. It was one of my first experiences with computing in medicine.</p>
+<p>Looking back, I’d start by asking when the model is supposed to make a prediction. What would the physician know at that moment? Which test results would only become available later?</p>
+<p>Those questions now shape how I read medical AI papers. I look at how researchers split training and test data and how they evaluate whether a model still works at a different hospital.</p>
+<div class="tags"><span>Medical computing</span><span>Prediction models</span></div>
+</div></article>
+</div></section>
 
 <section class="archive" id="research"><aside><small>CH.03   /   RESEARCH</small><h2>科研探索</h2></aside><div class="copy" lang="zh-CN">
 
@@ -485,7 +634,7 @@
 </dialog>
 
 <script src="moments.js"></script>
-<script src="paper.js?v=woodcut1"></script>
+<script src="paper.js?v=projects2"></script>
 <script src="gallery.js?v=2"></script>
 <script src="star-mail/supplement.js?v=3"></script>
 </body><!--

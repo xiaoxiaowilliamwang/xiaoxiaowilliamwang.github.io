@@ -74,30 +74,30 @@ $('#lang').onclick=()=>{
 };
 press.forEach(b=>{b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls','reader')});
 $$('.box svg').forEach(svg=>svg.setAttribute('aria-hidden','true'));
-let awardRows = [];
-function showAwards(container) {
- const entries = [...document.querySelectorAll('#competitions .copy:not([hidden]) article')];
+let indexRows = [];
+function showIndex(container, section) {
+ const projects = section.id === 'projects';
+ const entries = section.querySelectorAll('.copy:not([hidden]) article');
  const menu = document.createElement('details');
- menu.className = 'award-menu';
+ menu.className = projects ? 'section-menu project-menu' : 'section-menu';
  menu.open = matchMedia('(min-width:901px)').matches;
  const summary = document.createElement('summary');
- summary.textContent = english ? 'All awards' : '全部奖项';
+ summary.textContent = projects ? (english ? 'Project index' : '项目目录') : (english ? 'All awards' : '全部奖项');
  const nav = document.createElement('nav');
  nav.setAttribute('aria-label',summary.textContent);
  menu.append(summary,nav);
  container.append(menu);
- awardRows = [];
  for (const article of entries) {
   const result = article.querySelector('p');
-  if (!result) continue;
+  if (!projects && !result) continue;
   const heading = article.querySelector('h3');
-  const date = article.querySelector('small').textContent;
-  const prize = result.firstChild.textContent.trim().split(' · ')[0];
+  const label = article.querySelector('small').textContent.replace('PRJ / ', '');
+  const detail = projects ? [] : [result.firstChild.textContent.trim().split(' · ')[0]];
   const row = document.createElement('button');
   row.type = 'button';
   row.title = heading.textContent;
-  row.setAttribute('aria-label',[date,heading.textContent,prize].join(' · '));
-  for (const value of [date,heading.dataset.short || heading.textContent,prize]) {
+  row.setAttribute('aria-label',[label,heading.textContent,...detail].join(' · '));
+  for (const value of [label,heading.dataset.short || heading.textContent,...detail]) {
    const cell = document.createElement('span');
    cell.textContent = value;
    row.append(cell);
@@ -106,38 +106,41 @@ function showAwards(container) {
    if (matchMedia('(max-width:900px)').matches) menu.open = false;
    heading.tabIndex = -1;
    heading.focus({preventScroll:true});
+   requestAnimationFrame(highlightEntry);
    article.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
    if (!reduced.matches) article.animate([{backgroundColor:'#9e261d12'},{backgroundColor:'transparent'}],1000);
   };
   nav.append(row);
-  awardRows.push({article,row});
+  indexRows.push({article,row});
  }
- requestAnimationFrame(highlightAward);
+ requestAnimationFrame(highlightEntry);
 }
-function highlightAward() {
- if (index !== 0 || !awardRows.length) return;
+function highlightEntry() {
+ if (!indexRows.length) return;
  const line = scroller.getBoundingClientRect().top + 48;
- let current = awardRows[0];
- for (const item of awardRows) {
+ let current = indexRows[0];
+ for (const item of indexRows) {
   if (item.article.getBoundingClientRect().top <= line) current = item;
  }
  if (scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2) {
-  const focused = awardRows.find(item=>item.article.contains(document.activeElement));
+  const focused = indexRows.find(item=>item.article.contains(document.activeElement));
   if (focused) current = focused;
+  else if (reader.dataset.page === "projects") current = indexRows[indexRows.length - 1];
  }
- for (const item of awardRows) {
+ for (const item of indexRows) {
   if (item === current) item.row.setAttribute('aria-current','location');
   else item.row.removeAttribute('aria-current');
  }
 }
-scroller.addEventListener('scroll',highlightAward,{passive:true});
+scroller.addEventListener('scroll',highlightEntry,{passive:true});
 matchMedia('(min-width:901px)').addEventListener('change',event=>{
- const menu = document.querySelector('.award-menu');
+ const menu = document.querySelector('.section-menu');
  if (menu) menu.open = event.matches;
 });
 function art(i){
  const art=$('#art');art.textContent='';
- if(i===0){showAwards(art);return}
+ indexRows = [];
+ if(keys[i]==='competitions'||keys[i]==='projects'){showIndex(art,sections[i]);return}
  if(i===6){art.appendChild($('.photo img').cloneNode(true));return}
  const illustration=new Image();
  illustration.className='spot';
